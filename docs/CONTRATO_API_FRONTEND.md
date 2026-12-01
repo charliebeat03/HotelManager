@@ -27,8 +27,31 @@ La lista/detalle de hotel devuelve `id_hotel`, `nombre`, `direccion`, `telefono`
 
 - `GET /reservations?hotel_id={id}&status=PENDIENTE&limit=50&offset=0`
 - `GET /reservations/{reservationId}`
+- `POST /reservations` crea una reserva y sus habitaciones, huéspedes y asignaciones en una sola transacción.
 
-El detalle incluye `rooms[]` y `guests[]`. Por ahora solo están implementadas operaciones de lectura; no construir formularios de creación suponiendo que el POST ya existe.
+Payload de creación:
+
+```json
+{
+  "id_hotel": 1,
+  "id_cliente": 1,
+  "id_moneda": 1,
+  "codigo_reserva": "HM-2026-0001",
+  "observaciones": "Llegada por la tarde",
+  "rooms": [
+    {
+      "id_habitacion": 101,
+      "fecha_entrada": "2026-12-10",
+      "fecha_salida": "2026-12-13",
+      "precio_noche_acordado": "85.00"
+    }
+  ],
+  "guests": [{ "id_persona": 12, "es_titular": true }],
+  "assignments": [{ "id_habitacion": 101, "id_persona": 12 }]
+}
+```
+
+`rooms` y `guests` requieren al menos un elemento. Las fechas de salida deben ser posteriores a las de entrada. La habitación debe pertenecer al hotel y la moneda debe estar habilitada. La base de datos comprueba claves foráneas, unicidad y solapamientos. HTTP 201 devuelve el encabezado de la reserva; HTTP 409 indica conflicto de integridad/disponibilidad; HTTP 422 indica datos o relaciones inválidas. El detalle incluye `rooms[]`, `guests[]` y `assignments[]`.
 
 ## Convenciones
 
