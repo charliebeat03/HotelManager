@@ -57,7 +57,8 @@ uvicorn app.main:app --reload
 | GET | `/api/v1/hotels/{id}/rooms` | Habitaciones de hotel |
 | GET | `/api/v1/hotels/{id}/currencies` | Monedas habilitadas |
 | GET | `/api/v1/reservations` | Listar reservas, filtros hotel/estado |
-| GET | `/api/v1/reservations/{id}` | Reserva con habitaciones y huéspedes |
+| GET | `/api/v1/reservations/{id}` | Reserva con habitaciones, huéspedes y asignaciones |
+| POST | `/api/v1/reservations` | Crear reserva y detalles en una transacción |
 
 ## Estado y límites
 
