@@ -5,7 +5,7 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 ## Estado actual
 
 - Base de datos de referencia: ZIP `HotelManager_Diseno_Base_Datos.zip` (36 tablas, 206 atributos, restricciones y diagramas). Su script `hotelmanager.sql` aún debe ejecutarse en PostgreSQL real.
-- Backend inicial: FastAPI + psycopg 3, con endpoints de lectura para hoteles, habitaciones, monedas y reservas.
+- Backend inicial: FastAPI + psycopg 3, con endpoints para consultar hoteles, habitaciones, monedas y reservas, y crear reservas con sus detalles en una transacción.
 - API versionada en `/api/v1`; documentación interactiva en `/docs`.
 - La autenticación, escrituras de reservas, servicios, facturación y pruebas de integración siguen pendientes.
 
