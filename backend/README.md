@@ -1,6 +1,6 @@
 # Backend HotelManager
 
-Backend REST inicial construido con **FastAPI + psycopg 3 + PostgreSQL**. Se eligió esta combinación como decisión de implementación para ofrecer una API OpenAPI consumible por el frontend; el motor de datos confirmado por el equipo sigue siendo PostgreSQL.
+Backend REST inicial construido con **FastAPI + psycopg 3 + PostgreSQL**. FastAPI es la elección técnica de implementación para exponer OpenAPI; PostgreSQL es el motor confirmado por el equipo.
 
 ## Requisitos
 
@@ -10,22 +10,34 @@ Backend REST inicial construido con **FastAPI + psycopg 3 + PostgreSQL**. Se eli
 
 ## Preparación
 
+Desde la raíz del repositorio:
+
 ```bash
 cd backend
 python -m venv .venv
-# Windows: .venv\\Scripts\\activate
+# Windows CMD: .venv\\Scripts\\activate.bat
+# PowerShell: .venv\\Scripts\\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env  # Windows CMD; en PowerShell: Copy-Item .env.example .env
+copy .env.example .env
 ```
 
-Ajusta `DATABASE_URL` en `.env`. Crea una base de datos vacía y ejecuta el esquema:
+Edita `.env` y configura `DATABASE_URL` para tu PostgreSQL local.
+
+### Importar el esquema entregado
+
+El ZIP de diseño contiene el archivo original `HotelManager_Diseno_Base_Datos/hotelmanager.sql`. Extrae el ZIP y ejecuta ese archivo contra una base de datos vacía (no ejecutes el esquema en una BD con datos):
 
 ```bash
-psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f database/schema.sql
+createdb hotelmanager
+psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f RUTA/HotelManager_Diseno_Base_Datos/hotelmanager.sql
 ```
 
-Inicia la API desde `backend/`:
+El esquema no se duplicó ni se reconstruyó parcialmente en este repositorio: el SQL del ZIP sigue siendo la fuente de verdad hasta que el equipo valide PostgreSQL real y lo incorpore íntegramente.
+
+## Iniciar API
+
+Desde la carpeta `backend/`:
 
 ```bash
 uvicorn app.main:app --reload
@@ -47,6 +59,8 @@ uvicorn app.main:app --reload
 | GET | `/api/v1/reservations` | Listar reservas, filtros hotel/estado |
 | GET | `/api/v1/reservations/{id}` | Reserva con habitaciones y huéspedes |
 
-## Estado y límites conocidos
+## Estado y límites
 
-Esta es la primera entrega ejecutable de la capa API, no el backend completo. Aún no se implementan escritura de reservas, autenticación/autorización, clientes, tarifas, servicios, facturación ni mantenimiento. No se debe conectar un frontend productivo ni exponer la API públicamente hasta incorporar autenticación y completar pruebas de integración. Los errores SQL detallados no se exponen deliberadamente al cliente.
+Esta es una primera base ejecutable de API, no el backend completo. Todavía faltan escritura de reservas, autenticación/autorización, CRUD de clientes, tarifas, servicios y facturación, así como los módulos 3 y 6 asignados al compañero. No se debe exponer públicamente ni conectar a producción hasta añadir seguridad y pruebas de integración.
+
+**Validación pendiente:** el README del ZIP indica expresamente que `hotelmanager.sql`, los datos de prueba y las pruebas negativas aún no se ejecutaron contra PostgreSQL real. Esa verificación es un paso obligatorio antes de considerar estable la persistencia.
