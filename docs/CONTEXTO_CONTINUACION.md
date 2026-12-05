@@ -94,12 +94,11 @@ Validación registrada en GitHub Actions:
 - Se verificaron los conteos de objetos principales del esquema.
 - Los filtros opcionales que pasaban NULL sin tipo explícito se reescribieron con cláusulas SQL estáticas y parámetros enlazados.
 - Se corrigió la semántica 404 para subrecursos de hotel inexistente.
+- Se sustituyó `httpx` por `httpx2` en dependencias de desarrollo para el TestClient.
 
 Pendiente:
-- Prueba concurrente real con dos conexiones simultáneas reservando la misma habitación.
 - Comparación individual de todas las restricciones contra el diccionario.
 - Actualización de clientes y otras operaciones aún no implementadas, si el alcance las requiere.
-- Las dependencias de desarrollo usan `httpx2` para evitar la advertencia de Starlette TestClient.
 - Skills locales versión 0.1 aún sin evaluación independiente de varios agentes.
 - No existe autenticación ni autorización. No desplegar públicamente.
 
