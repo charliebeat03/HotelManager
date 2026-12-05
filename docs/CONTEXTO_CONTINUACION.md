@@ -52,6 +52,7 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - El SQL se ejecutó con éxito en PostgreSQL 16 de GitHub Actions. La CI corrió esquema, seed, consultas, pruebas negativas y 35 pruebas Python.
 - La CI verifica 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
 - El paquete de referencia tiene manifiesto SHA-256; la copia restaurada se valida antes de ejecutar.
+- `database/design-reference/VALIDACION_DICCIONARIO.md` registra la comparación del diccionario: 206/206 atributos y tipos/tamaños coinciden; SQL, DBML y Mermaid tienen 36 tablas; quedan por revisar restricciones individualmente.
 - No cambiar reglas de negocio PD-01 a PD-08 sin acuerdo documentado.
 
 ## 4. Reparto de responsabilidades
