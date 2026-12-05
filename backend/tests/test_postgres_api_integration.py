@@ -1,0 +1,91 @@
+from datetime import date
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.main import app
+from app.db import pool
+
+
+@pytest.fixture(scope="session")
+def api_client():
+    with TestClient(app) as client:
+        yield client
+
+
+def test_api_lifespan_and_database_health(api_client):
+    response = api_client.get("/api/v1/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok", "database": "connected"}
+
+
+def test_hotel_subresources_distinguish_missing_hotel(api_client):
+    rooms = api_client.get("/api/v1/hotels/2147483647/rooms")
+    currencies = api_client.get("/api/v1/hotels/2147483647/currencies")
+
+    assert rooms.status_code == 404
+    assert currencies.status_code == 404
+
+
+def test_reservation_creation_exclusion_and_transaction_rollback(api_client):
+    with pool.connection() as conn:
+        source = conn.execute(
+            """
+            SELECT hm.id_hotel, hm.id_moneda, hab.id_habitacion,
+                   (SELECT id_cliente FROM cliente ORDER BY id_cliente LIMIT 1) AS id_cliente,
+                   (SELECT id_persona FROM persona ORDER BY id_persona LIMIT 1) AS id_persona
+            FROM hotel_moneda hm
+            JOIN habitacion hab ON hab.id_hotel = hm.id_hotel
+            ORDER BY hm.id_hotel, hab.id_habitacion
+            LIMIT 1
+            """
+        ).fetchone()
+
+    assert source is not None, "Los datos de prueba deben incluir hotel, moneda y habitación"
+    reservation_code = f"TST{uuid4().hex[:16]}"
+    payload = {
+        "id_hotel": source["id_hotel"],
+        "id_cliente": source["id_cliente"],
+        "id_moneda": source["id_moneda"],
+        "codigo_reserva": reservation_code,
+        "observaciones": "Prueba de integración PostgreSQL",
+        "rooms": [
+            {
+                "id_habitacion": source["id_habitacion"],
+                "fecha_entrada": "2099-01-01",
+                "fecha_salida": "2099-01-03",
+                "precio_noche_acordado": "1.00",
+            }
+        ],
+        "guests": [{"id_persona": source["id_persona"], "es_titular": True}],
+        "assignments": [
+            {
+                "id_habitacion": source["id_habitacion"],
+                "id_persona": source["id_persona"],
+            }
+        ],
+    }
+
+    created = api_client.post("/api/v1/reservations", json=payload)
+    assert created.status_code == 201, created.text
+    reservation_id = created.json()["id_reserva"]
+
+    detail = api_client.get(f"/api/v1/reservations/{reservation_id}")
+    assert detail.status_code == 200
+    assert len(detail.json()["rooms"]) == 1
+    assert len(detail.json()["guests"]) == 1
+    assert len(detail.json()["assignments"]) == 1
+
+    conflicting_payload = {**payload, "codigo_reserva": f"TST{uuid4().hex[:16]}"}
+    conflict = api_client.post("/api/v1/reservations", json=conflicting_payload)
+    assert conflict.status_code == 409
+
+    with pool.connection() as conn:
+        partial = conn.execute(
+            "SELECT count(*) AS total FROM reserva WHERE codigo_reserva=%s",
+            (conflicting_payload["codigo_reserva"],),
+        ).fetchone()
+
+    assert partial["total"] == 0, "La transacción debe revertir el encabezado si falla la asignación de habitación"
