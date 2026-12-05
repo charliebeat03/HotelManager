@@ -1,24 +1,46 @@
 # Estado de implementación
 
-## Integrado en `main`
+Última revisión documental y de GitHub: **2026-12-05**.
+
+## Integrado en main
 
 - Estructura inicial FastAPI y configuración por variables de entorno.
 - Pool PostgreSQL compartido con filas como diccionarios.
 - Endpoint de salud.
-- Lecturas de hoteles, habitaciones, monedas y reservas.
-- Creación transaccional de reservas con habitaciones, huéspedes y asignaciones; valida hotel/moneda/habitaciones y deja que PostgreSQL aplique restricciones de integridad y solapamiento.
-- Documentación de ejecución, contrato inicial para frontend, decisiones pendientes y reparto de trabajo.
+- Lecturas iniciales de hoteles, habitaciones, monedas y reservas.
+- Creación preliminar de reservas con habitaciones, huéspedes y asignaciones dentro de una transacción.
+- Documentación inicial de ejecución, contrato frontend, decisiones pendientes y reparto de trabajo.
+- Lista maestra TODO, historial de trabajo y guía de continuidad.
+
+## Estado de validación
+
+- Los archivos de backend y documentación existen en main.
+- No consta que se hayan instalado las dependencias en un entorno de ejecución.
+- No consta arranque verificado de FastAPI.
+- No consta conexión probada contra PostgreSQL real.
+- No consta ejecución del SQL del ZIP ni de los scripts de pruebas.
+- Las consultas y nombres de columnas de hotels.py y reservations.py deben cotejarse contra el SQL real.
+- La creación de reservas es preliminar; sus reglas de disponibilidad, restricciones y comportamiento concurrente no se consideran validados.
+- No constan pruebas automatizadas ni de integración ejecutadas.
+- No existe autenticación ni autorización.
+
+## Actividad de colaboración revisada el 2026-12-05
+
+- Búsqueda de ramas: solo main; la página siguiente no devolvió más resultados.
+- Pull Requests: no se encontraron PR en ningún estado.
+- Último commit devuelto por la búsqueda: dc1b0d6, del 2026-12-01.
+- No hay contribuciones de compañeros visibles en ramas o PR. Esto no permite descartar trabajo local no subido.
 
 ## En desarrollo / siguiente iteración
 
-- Ejecutar el SQL del ZIP en PostgreSQL real y corregir cualquier incompatibilidad observada.
-- Pruebas automatizadas de API y conexión.
-- Escritura transaccional de reservas y gestión de personas/clientes.
-- Tarifas y servicios (módulo 4).
-- Facturación y pagos (módulo 5).
-- Autenticación, autorización y roles (no definidos aún).
-- Módulos 3 y 6: asignados al compañero backend.
+1. Recuperar el ZIP original y ejecutar el SQL en PostgreSQL real.
+2. Verificar/corregir las consultas y columnas de hoteles y reservas.
+3. Configurar entorno, arrancar API y añadir pruebas automatizadas.
+4. Completar personas/clientes y robustecer el ciclo de vida de reservas.
+5. Implementar módulos 4 y 5.
+6. Integrar módulos 3 y 6 del compañero backend y frontend mediante PR.
+7. Definir e implementar autenticación, autorización y roles antes de cualquier despliegue público.
 
 ## Advertencia
 
-La API actual no es apta para producción: todavía no cuenta con autenticación ni autorización y solo expone un subconjunto de lecturas.
+La API actual no es apta para producción: no tiene autenticación/autorización y no ha sido validada contra PostgreSQL real. El contrato frontend también es provisional hasta cotejarlo con la ejecución real del esquema.
