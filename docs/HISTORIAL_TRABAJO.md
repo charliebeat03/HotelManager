@@ -214,7 +214,7 @@ Se abrió `Diccionario_Datos.xlsx` desde el ZIP y se comparó contra el SQL:
 - Mermaid ER: 36 entidades; sus nombres coinciden con SQL.
 - El manifiesto SHA-256 del XLSX original quedó registrado en `database/design-reference/VALIDACION_DICCIONARIO.md`.
 
-No se ha completado todavía la comparación individual de PK/FK/UNIQUE/CHECK/EXCLUDE e índices. El informe, normalización y todos los diagramas originales se leyeron como parte de la fuente, pero aún no se han incorporado como archivos individuales al repositorio.
+No se ha completado todavía la comparación individual de PK/FK/UNIQUE/CHECK/EXCLUDE e índices. El informe, la normalización y los demás diagramas se identificaron en el ZIP, pero no se revisaron en detalle ni se incorporaron como archivos individuales al repositorio.
 
 ### Próximo trabajo
 
