@@ -109,3 +109,36 @@ def test_hotel_and_reservation_read_queries_execute_against_postgres(api_client)
     reservations = api_client.get("/api/v1/reservations")
     assert reservations.status_code == 200, reservations.text
     assert isinstance(reservations.json(), list)
+
+
+def test_postgresql_schema_matches_documented_object_counts():
+    with pool.connection() as conn:
+        counts = conn.execute(
+            """
+            SELECT
+                (SELECT count(*) FROM information_schema.tables
+                 WHERE table_schema='public' AND table_type='BASE TABLE') AS tables,
+                (SELECT count(*) FROM information_schema.columns
+                 WHERE table_schema='public') AS columns,
+                (SELECT count(*) FROM information_schema.table_constraints
+                 WHERE table_schema='public' AND constraint_type='FOREIGN KEY') AS foreign_keys,
+                (SELECT count(*) FROM pg_proc p
+                 JOIN pg_namespace n ON n.oid=p.pronamespace
+                 WHERE n.nspname='public' AND p.proname LIKE 'fn_%') AS functions,
+                (SELECT count(*) FROM pg_trigger t
+                 JOIN pg_class c ON c.oid=t.tgrelid
+                 JOIN pg_namespace n ON n.oid=c.relnamespace
+                 WHERE n.nspname='public' AND NOT t.tgisinternal) AS triggers,
+                (SELECT count(*) FROM information_schema.views
+                 WHERE table_schema='public') AS views
+            """
+        ).fetchone()
+
+    assert counts == {
+        "tables": 36,
+        "columns": 206,
+        "foreign_keys": 56,
+        "functions": 8,
+        "triggers": 8,
+        "views": 4,
+    }
