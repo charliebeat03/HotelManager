@@ -26,7 +26,7 @@
 
 - Los archivos de backend y documentación existen en main.
 - GitHub Actions instaló dependencias, levantó PostgreSQL 16 y ejecutó el esquema, datos, consultas y pruebas negativas con éxito.
-- La suite Python más reciente ejecutó 35 pruebas y todas pasaron (GitHub Actions run 47570973447, commit de código `a47d9dad`).
+- La suite Python más reciente ejecutó 36 pruebas y todas pasaron (GitHub Actions run [47571379329](https://github.com/charliebeat03/HotelManager/actions/runs/47571379329), commit `1c589cd7`).
 - TestClient comprobó lifespan, health/database connection, listados de hoteles/habitaciones/monedas/reservas, creación y detalle de reserva, exclusión de fechas solapadas, rollback de escritura parcial y rechazo de habitación de otro hotel.
 - Se implementó módulo inicial de clientes: schemas Pydantic, repository, service, GET listado/búsqueda, GET detalle y POST para persona o empresa, con transacción y respuestas tipadas.
 - Se probaron creación, búsqueda, detalle, duplicado de documento/identificador y rollback cuando falla FK de nacionalidad.
@@ -36,7 +36,7 @@
 - Se corrigió el filtro opcional con NULL sin tipo explícito en hoteles, habitaciones y reservas, construyendo cláusulas SQL estáticas según filtros presentes y manteniendo parámetros para valores.
 - Se corrigió 404 en subrecursos de hotel inexistente.
 - Se sustituyó `httpx` por `httpx2` en dependencias de desarrollo para evitar la advertencia de Starlette TestClient.
-- No se ha probado concurrencia simultánea real con dos conexiones independientes; la restricción EXCLUDE sí se verificó con dos reservas secuenciales solapadas.
+- Se probó concurrencia simultánea real con dos conexiones independientes: una reserva se confirmó y la segunda fue rechazada con 409 por la restricción EXCLUDE.
 - No existe autenticación ni autorización.
 
 ## Limitaciones del entorno de validación
