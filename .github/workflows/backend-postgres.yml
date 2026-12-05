@@ -68,4 +68,4 @@ jobs:
 
       - name: Run Python unit tests
         working-directory: backend
-        run: pytest -q
+        run: PYTHONPATH=. python -m pytest -q
