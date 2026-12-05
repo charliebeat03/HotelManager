@@ -30,23 +30,23 @@ Las siguientes skills públicas se pueden instalar en el entorno de cada compañ
 Comandos de instalación desde la raíz del repositorio:
 
 ~~~bash
-npx skills add obra/superpowers --skill brainstorming
-npx skills add obra/superpowers --skill writing-plans
-npx skills add obra/superpowers --skill executing-plans
-npx skills add obra/superpowers --skill test-driven-development
-npx skills add obra/superpowers --skill systematic-debugging
-npx skills add obra/superpowers --skill verification-before-completion
-npx skills add obra/superpowers --skill requesting-code-review
-npx skills add obra/superpowers --skill subagent-driven-development
+npx skills@latest add obra/superpowers --skill brainstorming
+npx skills@latest add obra/superpowers --skill writing-plans
+npx skills@latest add obra/superpowers --skill executing-plans
+npx skills@latest add obra/superpowers --skill test-driven-development
+npx skills@latest add obra/superpowers --skill systematic-debugging
+npx skills@latest add obra/superpowers --skill verification-before-completion
+npx skills@latest add obra/superpowers --skill requesting-code-review
+npx skills@latest add obra/superpowers --skill subagent-driven-development
 
-npx skills add anthropics/skills --skill frontend-design
-npx skills add anthropics/skills --skill webapp-testing
+npx skills@latest add anthropics/skills --skill frontend-design
+npx skills@latest add anthropics/skills --skill webapp-testing
 
-npx skills add mattpocock/skills --skill tdd
-npx skills add mattpocock/skills --skill diagnosing-bugs
-npx skills add mattpocock/skills --skill code-review
-npx skills add mattpocock/skills --skill grill-with-docs
-npx skills add mattpocock/skills --skill domain-modeling
+npx skills@latest add mattpocock/skills --skill tdd
+npx skills@latest add mattpocock/skills --skill diagnosing-bugs
+npx skills@latest add mattpocock/skills --skill code-review
+npx skills@latest add mattpocock/skills --skill grill-with-docs
+npx skills@latest add mattpocock/skills --skill domain-modeling
 ~~~
 
 No es necesario instalar todas en cada entorno. Como mínimo: Superpowers TDD, debugging, planning y verification para backend; frontend-design y webapp-testing para frontend. Si una IA no tiene soporte de subagentes, debe ejecutar los roles uno a uno usando las skills locales.
