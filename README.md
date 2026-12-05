@@ -5,9 +5,9 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 ## Estado actual
 
 - Base de datos de referencia: fuente SQL original preservada en `database/source/` (36 tablas, 206 atributos, 56 FK, 8 funciones/triggers y 4 vistas, según el diseño). El SQL se ejecutó en PostgreSQL 16 en GitHub Actions junto con datos, consultas y pruebas negativas.
-- Backend inicial: FastAPI + psycopg 3, con endpoints iniciales para salud, consulta de hoteles, habitaciones, monedas y reservas, además de creación preliminar transaccional de reservas.
+- Backend: FastAPI + psycopg 3, con endpoints validados para salud, hoteles, habitaciones, monedas, reservas y alta/listado/búsqueda/detalle inicial de clientes persona y empresa; incluye transacciones y pruebas de concurrencia de reservas.
 - API versionada en /api/v1; documentación interactiva en /docs.
-- CI validó esquema, datos, consultas y pruebas negativas; 35 pruebas Python pasaron en la ejecución registrada. La API incluye alta/listado/búsqueda/detalle inicial de clientes persona y empresa. No hay autenticación/autorización. No desplegar públicamente.
+- CI validó esquema, datos, consultas y pruebas negativas; 36 pruebas Python pasaron en la ejecución registrada. La API incluye alta/listado/búsqueda/detalle inicial de clientes persona y empresa. No hay autenticación/autorización. No desplegar públicamente.
 - Se revisó la actividad del repositorio el 2026-12-05: solo se encontró la rama main y no aparecieron Pull Requests. No se encontraron aportes de compañeros posteriores al 2026-12-01; los commits posteriores corresponden a la documentación creada por el responsable principal.
 
 ## Puesta en marcha
