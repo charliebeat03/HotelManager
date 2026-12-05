@@ -62,7 +62,10 @@ uvicorn app.main:app --reload
 | GET | /api/v1/hotels/{id}/currencies | Monedas habilitadas |
 | GET | /api/v1/reservations | Listar reservas, filtros hotel/estado |
 | GET | /api/v1/reservations/{id} | Reserva con habitaciones, huéspedes y asignaciones |
-| POST | /api/v1/reservations | Creación preliminar de reserva y detalles en una transacción |
+| POST | /api/v1/reservations | Creación de reserva y detalles en una transacción |
+| GET | /api/v1/clients | Listar/buscar clientes persona y empresa |
+| GET | /api/v1/clients/{id} | Detalle de cliente |
+| POST | /api/v1/clients | Crear cliente persona o empresa en una transacción |
 
 ## Pruebas
 
@@ -72,12 +75,12 @@ Desde la carpeta backend/, después de instalar requirements-dev.txt:
 python -m pytest
 ~~~
 
-La CI PostgreSQL registró 35 pruebas aprobadas en la última ejecución completada antes de añadir los modelos de respuesta tipados. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema. La suite incluye validación Pydantic, hoteles, reservas, clientes persona/empresa, unicidad y rollback.
+La CI PostgreSQL registró 35 pruebas aprobadas en la última ejecución completada. La ejecución posterior a los modelos de respuesta tipados está pendiente de revisar. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema. La suite incluye validación Pydantic, hoteles, reservas, clientes persona/empresa, unicidad y rollback.
 
 ## Estado y límites
 
-Esta es una primera base de API, no el backend completo. Los endpoints actuales de lectura y el flujo básico de creación de reservas se validaron en CI contra PostgreSQL 16, incluida la exclusión de solapamientos y rollback. Todavía faltan edición/cancelación de reservas, CRUD de personas/clientes, tarifas, servicios, facturación y pagos, así como los módulos 3 y 6 asignados al compañero.
+Esta es una primera base de API, no el backend completo. Los endpoints actuales de lectura y el flujo básico de creación de reservas se validaron en CI contra PostgreSQL 16, incluida la exclusión de solapamientos y rollback. Todavía faltan edición/cancelación de reservas, actualización/eliminación de clientes, búsqueda avanzada y paginación completa, tarifas, servicios, facturación y pagos, así como los módulos 3 y 6 asignados al compañero.
 
 No se debe exponer públicamente ni conectar a producción hasta añadir autenticación/autorización y pruebas.
 
-**Validación:** se añadió `.github/workflows/backend-postgres.yml`, que ejecuta el esquema, seed, consultas, pruebas negativas y pytest sobre un servicio PostgreSQL 16. Revisa la ejecución real de GitHub Actions antes de marcar la persistencia como validada.
+**Validación:** se añadió `.github/workflows/backend-postgres.yml`, que ejecuta el esquema, seed, consultas, pruebas negativas y pytest sobre un servicio PostgreSQL 16. La ejecución de GitHub Actions del 2026-12-05 validó el esquema y los flujos incluidos en la suite; revisa la última ejecución tras cambios futuros.
