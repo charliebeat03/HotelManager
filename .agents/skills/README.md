@@ -17,9 +17,41 @@ The project has a portable, repository-local Agent Skills pack under `.agents/sk
 
 Read `/AGENTS.md` first. It routes each task to the mandatory specialist skill(s). A runtime with Agent Skills support should load the relevant `SKILL.md`; otherwise, the agent must read it as a project instruction file before work.
 
-## Third-party skill compatibility
+## Third-party skills gratuitas recomendadas
 
-The current ChatGPT workspace has access to optional third-party Superpowers skills (brainstorming, writing plans, TDD, systematic debugging, verification, and code review) and UI/UX Designer skills. These are not bundled or guaranteed for teammates. Project-local skills contain the portable baseline and must always be followed. Do not copy third-party skill text or assume a license; use them only through the runtime that has them installed.
+Las siguientes skills públicas se pueden instalar en el entorno de cada compañero. Se verificaron las licencias publicadas en sus repositorios/catálogos:
+
+| Paquete | Skills recomendadas | Licencia |
+|---|---|---|
+| [obra/superpowers](https://github.com/obra/superpowers) | brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, subagent-driven-development | MIT |
+| [anthropics/skills](https://github.com/anthropics/skills) | frontend-design, webapp-testing | Apache-2.0 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | tdd, diagnosing-bugs, code-review, grill-with-docs, domain-modeling | MIT |
+
+Comandos de instalación desde la raíz del repositorio:
+
+~~~bash
+npx skills add obra/superpowers --skill brainstorming
+npx skills add obra/superpowers --skill writing-plans
+npx skills add obra/superpowers --skill executing-plans
+npx skills add obra/superpowers --skill test-driven-development
+npx skills add obra/superpowers --skill systematic-debugging
+npx skills add obra/superpowers --skill verification-before-completion
+npx skills add obra/superpowers --skill requesting-code-review
+npx skills add obra/superpowers --skill subagent-driven-development
+
+npx skills add anthropics/skills --skill frontend-design
+npx skills add anthropics/skills --skill webapp-testing
+
+npx skills add mattpocock/skills --skill tdd
+npx skills add mattpocock/skills --skill diagnosing-bugs
+npx skills add mattpocock/skills --skill code-review
+npx skills add mattpocock/skills --skill grill-with-docs
+npx skills add mattpocock/skills --skill domain-modeling
+~~~
+
+No es necesario instalar todas en cada entorno. Como mínimo: Superpowers TDD, debugging, planning y verification para backend; frontend-design y webapp-testing para frontend. Si una IA no tiene soporte de subagentes, debe ejecutar los roles uno a uno usando las skills locales.
+
+Las skills externas son complementos y no sustituyen las ocho skills locales. No se copian sus textos al repositorio; cada compañero las instala directamente desde el proyecto fuente y conserva sus avisos/licencias. El plugin UI/UX Designer disponible en este ChatGPT puede ayudar a esta sesión, pero no se considera dependencia portátil del equipo.
 
 ## Status
 
