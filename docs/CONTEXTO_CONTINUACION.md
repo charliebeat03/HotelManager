@@ -79,7 +79,8 @@ Sin embargo, a la fecha de esta revisión:
 
 - No se ha verificado ejecución del SQL en PostgreSQL real.
 - No se han confirmado las consultas SQL del backend contra el esquema ejecutado.
-- No se ha confirmado instalación de dependencias, arranque local ni pruebas automatizadas.
+- No se ha confirmado instalación de dependencias ni arranque local.
+- Se añadieron pruebas unitarias de validación del esquema Pydantic de reservas y dependencias de desarrollo, pero aún no se ejecutaron.
 - No se ha probado concurrencia ni disponibilidad real de habitaciones.
 - No existe autenticación ni autorización.
 - No se debe desplegar públicamente ni considerar listo para producción.
@@ -113,7 +114,7 @@ El endpoint POST de reservas y los contratos son provisionales hasta cotejar tab
 1. Cotejar hotels.py y reservations.py con las tablas y columnas reales.
 2. Revisar integridad transaccional y reglas de disponibilidad.
 3. Configurar entorno Python y ejecutar la API.
-4. Añadir pruebas unitarias e integración.
+4. Ejecutar backend/tests/test_reservation_schemas.py y ampliar pruebas unitarias e integración.
 
 **Bloque C: completar el producto**
 1. Personas y clientes.
