@@ -19,7 +19,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Preservar el paquete SQL de referencia original y utilidad de restauración.
 - [x] Añadir workflow CI con servicio PostgreSQL para validar esquema y scripts.
 - [ ] Probar las skills con agentes independientes y registrar resultados.
-- [x] Revisar la ejecución de GitHub Actions PostgreSQL: esquema, seed, consultas, pruebas negativas y 19 pruebas Python aprobadas.
+- [x] Revisar la ejecución de GitHub Actions PostgreSQL: esquema, seed, consultas, pruebas negativas y 35 pruebas Python aprobadas.
 
 - [x] Crear repositorio y rama principal main.
 - [x] Documentar la división de responsabilidades entre los tres integrantes.
@@ -100,9 +100,11 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Endpoint preliminar de creación transaccional de reserva y detalles.
 - [x] Verificar flujo básico de creación y detalle en PostgreSQL, incluidas FK y EXCLUDE para habitación solapada.
 - [x] Documentar regla persona/empresa exclusiva según `ck_cli_un_tipo`.
-- [ ] Verificar en CI creación de persona/empresa y rollback por FK.
-- [ ] Implementar CRUD/búsqueda de personas y clientes.
-- [ ] Validar titularidad, asignaciones huésped-habitación y duplicados.
+- [x] Verificar en CI creación de persona/empresa y rollback por FK.
+- [x] Implementar alta, listado, búsqueda y detalle inicial de clientes persona/empresa.
+- [ ] Implementar actualización y borrado de clientes si el alcance lo requiere; respetar FK RESTRICT.
+- [x] Validar duplicados de huéspedes/habitaciones y pertenencia de asignaciones en payload Pydantic.
+- [x] Rechazar habitación de otro hotel en reserva.
 - [ ] Validar capacidad máxima de habitación según decisión PD-06.
 - [ ] Verificar conflictos de disponibilidad concurrentes en PostgreSQL real.
 - [ ] Aclarar estados y ciclo de vida de una reserva.
@@ -110,8 +112,8 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Resolver decisiones PD-01 y PD-08 antes de cambiar el modelo de fechas/tramos.
 - [x] Añadir pruebas de integración de creación, detalle, solapamiento y rollback.
 - [ ] Añadir prueba concurrente real con dos conexiones intentando reservar la misma habitación.
-- [ ] Revisar códigos HTTP y mensajes de error.
-- [ ] Actualizar contrato frontend cuando los endpoints estén validados.
+- [x] Revisar códigos HTTP y mensajes de error en los flujos probados; ampliar casos de error por módulo.
+- [x] Actualizar `docs/CONTRATO_API_FRONTEND.md` para hoteles, reservas y clientes validados en CI.
 
 ## 5. Backend módulo 3: empleados y organización (compañero backend)
 
