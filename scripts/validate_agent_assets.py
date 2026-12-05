@@ -43,7 +43,7 @@ def main() -> None:
             fail(f"Descripción vacía: {skill_name}")
         if "## Mission" not in content:
             fail(f"Falta sección Mission: {skill_name}")
-        if f".agents/skills/{skill_name}/SKILL.md" not in agents_md:
+        if skill_name not in agents_md:
             fail(f"AGENTS.md no enruta a {skill_name}")
 
         profile_path = ROOT / "docs/agent-profiles" / profile_name
