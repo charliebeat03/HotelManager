@@ -149,6 +149,70 @@ Se escribieron cuatro pruebas: 404 en ambas subrutas y lista vacía para hotel e
 6. Continuar con CRUD de personas/clientes y módulo 1/2; después módulos 4/5.
 7. Revisar las skills con los agentes de los compañeros y cerrar huecos reales.
 
+## 2026-12-05: PostgreSQL CI, correcciones de API y módulo inicial de clientes
+
+### Validación real de la base de datos
+
+Se restauró el paquete SQL desde GitHub y se ejecutó en un servicio PostgreSQL 16 de GitHub Actions:
+- `hotelmanager.sql`: éxito con `ON_ERROR_STOP=1`.
+- `datos_prueba.sql`: éxito.
+- `consultas_prueba.sql`: éxito.
+- `pruebas_restricciones.sql`: éxito, sin fallos inesperados.
+- El restaurador verificó SHA-256 de los seis archivos fuente.
+- Se comprobó el catálogo: 36 tablas, 206 columnas de tablas base, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
+- El conteo de índices se reconcilió: 37 `CREATE INDEX` + 2 `CREATE UNIQUE INDEX` = 39.
+
+### Fallos encontrados y corregidos mediante CI
+
+1. El paquete SQL codificado quedó truncado en el primer intento. La CI lo detectó; se reempaquetó y dividió el contenido correctamente. El restaurador ahora resuelve rutas desde la raíz del repositorio y verifica hashes.
+2. `GET /hotels/{id}/rooms` y `GET /hotels/{id}/currencies` no diferenciaban hotel inexistente de colección vacía. Ahora devuelven 404 para hotel inexistente.
+3. Filtros opcionales de hoteles, habitaciones y reservas enviaban NULL sin tipo inferible. Se reemplazaron por cláusulas SQL estáticas según filtros presentes y valores parametrizados.
+4. La prueba de lectura ejecutó consultas reales de hoteles, habitaciones, monedas y reservas en PostgreSQL.
+5. Se añadió prueba de reserva con habitación de otro hotel; la API la rechaza con 422.
+6. Se sustituyó `httpx` por `httpx2` para el TestClient de Starlette.
+
+### Módulo 2: clientes persona y empresa
+
+Se diseñó `docs/architecture/CLIENTS_API_DESIGN.md` y se implementó una primera versión por capas:
+- `backend/app/schemas/clients.py`: validación Pydantic de persona/empresa, tipos de documento, email y IDs; modelos de respuesta tipados.
+- `backend/app/repositories/clients.py`: SQL parametrizado de lectura, búsqueda e inserción.
+- `backend/app/services/clients.py`: alta transaccional de persona/empresa y vínculo cliente.
+- `backend/app/api/v1/endpoints/clients.py`: GET lista/búsqueda, GET detalle y POST alta.
+- Router registrado bajo `/api/v1/clients`.
+- Contrato frontend actualizado con ejemplos de request/response.
+
+Pruebas de clientes: creación de persona, creación de empresa, búsqueda, detalle, duplicados y rollback cuando falla FK de nacionalidad.
+
+### Skills y agentes
+
+Se añadieron ocho skills locales y ocho perfiles de agentes especializados. El Project Lead es la IA principal que coordina el repositorio en cada sesión. Se agregaron puentes de instrucciones para AGENTS, Claude y GitHub Copilot. Las skills de terceros recomendadas son opcionales, gratuitas y con licencias MIT o Apache-2.0 verificadas por skill; el contenido no se copia al repo. Las skills locales están en versión 0.1 y falta probarlas con subagentes independientes.
+
+### Evidencia CI final de esta iteración
+
+- Workflow: [GitHub Actions 47570973447](https://github.com/charliebeat03/HotelManager/actions/runs/47570973447).
+- Commit de código validado: [a47d9dad](https://github.com/charliebeat03/HotelManager/commit/a47d9dada9c732f383d3fc0c9623e308083f76b0).
+- Resultado: **35 pruebas Python aprobadas**, además de esquema, seed, consultas y pruebas negativas PostgreSQL.
+- Python 3.12 y PostgreSQL 16.
+- El test concurrente simultáneo aún no existe; la exclusión se verificó con dos intentos secuenciales solapados.
+
+### Commits funcionales relevantes
+
+- Corrección 404 en subrecursos hotel: revisar historial de commits de esta fecha.
+- Filtros opcionales sin NULL sin tipo: commits `e2d335` y `ff488` en el historial de main.
+- Alta inicial de clientes y capas: [a016f44](https://github.com/charliebeat03/HotelManager/commit/a016f44bae01c21b1f1d8b188dc3fa07fd4d3dea) y [4d150fbd](https://github.com/charliebeat03/HotelManager/commit/4d150fbd6537f21b7afddab93f867f9450da99ed).
+- Modelos de respuesta tipados: [a47d9dad](https://github.com/charliebeat03/HotelManager/commit/a47d9dada9c732f383d3fc0c9623e308083f76b0).
+- Prueba habitación de otro hotel: [ddebb8bd](https://github.com/charliebeat03/HotelManager/commit/ddebb8bd4fc837c020c91d0ce2318dc395cab697).
+
+### Próximo trabajo
+
+1. Añadir prueba de concurrencia real con dos conexiones simultáneas intentando reservar la misma habitación.
+2. Revisar el diccionario Excel y comparar individualmente restricciones/índices.
+3. Completar tarifas y disponibilidad de habitaciones.
+4. Completar ciclo de vida de reservas y cancelación.
+5. Continuar módulos 4 y 5 (servicios y facturación/pagos).
+6. Revisar PRs de compañeros de módulos 3/6 y frontend.
+7. Añadir seguridad y aislamiento por hotel antes de cualquier despliegue público.
+
 ## Plantilla para futuras iteraciones
 
 Añadir al inicio una sección nueva con:
