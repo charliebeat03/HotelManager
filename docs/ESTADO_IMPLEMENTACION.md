@@ -28,7 +28,8 @@
 
 - Búsqueda de ramas: solo main; la página siguiente no devolvió más resultados.
 - Pull Requests: no se encontraron PR en ningún estado.
-- Último commit devuelto por la búsqueda: dc1b0d6, del 2026-12-01.
+- El último commit previo a esta iteración documental era dc1b0d6, del 2026-12-01.
+- Los commits posteriores del 2026-12-05 corresponden a la actualización documental realizada por el responsable principal en esta sesión.
 - No hay contribuciones de compañeros visibles en ramas o PR. Esto no permite descartar trabajo local no subido.
 
 ## En desarrollo / siguiente iteración
