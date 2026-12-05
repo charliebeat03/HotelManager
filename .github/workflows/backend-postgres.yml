@@ -6,6 +6,11 @@ on:
     paths:
       - "backend/**"
       - "database/**"
+      - "scripts/**"
+      - ".agents/**"
+      - "AGENTS.md"
+      - "docs/agent-profiles/**"
+      - "docs/CONTEXT_PROMPT_*"
       - ".github/workflows/backend-postgres.yml"
   pull_request:
     paths:
