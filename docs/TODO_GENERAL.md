@@ -19,7 +19,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Preservar el paquete SQL de referencia original y utilidad de restauración.
 - [x] Añadir workflow CI con servicio PostgreSQL para validar esquema y scripts.
 - [ ] Probar las skills con agentes independientes y registrar resultados.
-- [ ] Revisar el resultado de la primera ejecución de GitHub Actions PostgreSQL.
+- [x] Revisar la ejecución de GitHub Actions PostgreSQL: esquema, seed, consultas, pruebas negativas y 19 pruebas Python aprobadas.
 
 - [x] Crear repositorio y rama principal main.
 - [x] Documentar la división de responsabilidades entre los tres integrantes.
@@ -40,16 +40,19 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Preservar en `database/source/` el paquete original SQL y notas de validación.
 - [x] Añadir `database/restore_reference.py` para restaurar los archivos originales.
 - [ ] Recuperar el ZIP completo de diseño (diagramas, diccionario Excel, informe) como artefacto de referencia del equipo si se decide versionarlo.
-- [ ] Ejecutar el SQL original en PostgreSQL real y registrar versión y resultado.
-- [ ] Revisar el SQL original completo, datos de prueba, pruebas negativas, diccionario y diagramas.
-- [ ] Crear una instancia/base PostgreSQL vacía para validación.
-- [ ] Instalar/verificar la extensión btree_gist.
-- [ ] Ejecutar hotelmanager.sql con detención ante el primer error.
-- [ ] Registrar versión de PostgreSQL, entorno y resultado de ejecución.
-- [ ] Ejecutar datos_prueba.sql.
-- [ ] Ejecutar consultas_prueba.sql y guardar resultados.
-- [ ] Ejecutar pruebas_restricciones.sql y comprobar cada restricción.
-- [ ] Comparar tablas, columnas, PK, FK, UNIQUE, CHECK, EXCLUDE, índices, vistas, funciones y triggers contra el diccionario.
+- [x] Ejecutar el SQL original en PostgreSQL 16 de CI y registrar resultado.
+- [x] Inspeccionar el SQL, datos, consultas, pruebas negativas, README y checklist.
+- [ ] Revisar en detalle el diccionario Excel, informe, normalización y diagramas.
+- [x] Crear una base PostgreSQL desechable en GitHub Actions.
+- [x] Verificar `btree_gist` al ejecutar el esquema original en PostgreSQL 16.
+- [x] Ejecutar `hotelmanager.sql` con `ON_ERROR_STOP=1`.
+- [x] Registrar ejecución en PostgreSQL 16 sobre GitHub Actions (la imagen usa el tag mayor `postgres:16`; el parche exacto no está fijado).
+- [x] Ejecutar `datos_prueba.sql`.
+- [x] Ejecutar `consultas_prueba.sql`.
+- [x] Ejecutar `pruebas_restricciones.sql`; todas las pruebas negativas finalizaron correctamente.
+- [x] Verificar conteos PostgreSQL: 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
+- [x] Reconciliar conteo de índices: 37 `CREATE INDEX` + 2 `CREATE UNIQUE INDEX` = 39.
+- [ ] Comparar individualmente cada PK, FK, UNIQUE, CHECK, EXCLUDE e índice con el diccionario.
 - [ ] Resolver discrepancias entre SQL, documentación y consultas del backend.
 - [ ] Decidir cómo versionar el esquema validado dentro del repositorio sin perder la trazabilidad del ZIP.
 - [ ] Preparar migraciones/versionado de cambios de esquema.
@@ -62,17 +65,18 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Crear pool compartido de psycopg 3 con filas tipo diccionario.
 - [x] Crear endpoint de salud.
 - [x] Crear router versionado bajo /api/v1.
-- [ ] Verificar arranque real de la aplicación en Python 3.11+.
-- [ ] Verificar conexión real contra PostgreSQL validado.
+- [x] Verificar lifespan/arranque FastAPI con TestClient en CI (Python 3.12).
+- [x] Verificar conexión PostgreSQL mediante endpoint health y TestClient.
 - [ ] Revisar CORS para desarrollo y despliegue.
 - [ ] Añadir manejo uniforme de errores y respuestas.
 - [ ] Añadir logging estructurado sin exponer secretos ni datos sensibles.
 - [ ] Añadir configuración separada development/test/production.
 - [ ] Añadir límites de paginación y validación coherentes en todos los listados.
-- [ ] Añadir pruebas automatizadas de configuración, pool y health.
+- [x] Añadir prueba de health/conexión y ejecución del pool en integración.
+- [ ] Añadir pruebas unitarias específicas de configuración y ciclo de vida del pool.
 - [x] Añadir dependencias de desarrollo y pruebas unitarias de validación del payload de reservas.
-- [ ] Ejecutar las pruebas unitarias y registrar el resultado.
-- [ ] Añadir CI para ejecutar lint/tests en cada PR.
+- [x] Ejecutar la suite Python en CI: 19 passed.
+- [x] Añadir CI PostgreSQL que se ejecuta en cambios de backend/base de datos y Pull Requests.
 
 ## 3. Backend módulo 1: hoteles, monedas y habitaciones
 
@@ -80,13 +84,13 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Endpoint inicial de detalle de hotel.
 - [x] Endpoint inicial de habitaciones por hotel.
 - [x] Endpoint inicial de monedas habilitadas por hotel.
-- [ ] Verificar todos los nombres de columnas y joins contra el SQL ejecutado.
-- [ ] Añadir validación de existencia del hotel en listados dependientes cuando corresponda.
+- [x] Ejecutar en PostgreSQL real los listados/detalles de hoteles, habitaciones, monedas y reservas.
+- [x] Devolver 404 para hotel inexistente y `[]` para colección vacía de hotel existente.
 - [ ] Añadir CRUD de categorías/tipos de habitación si el alcance de la interfaz lo requiere.
 - [ ] Añadir lectura de tarifas de habitación por hotel/tipo/fecha.
 - [ ] Definir reglas de vigencia y solapamiento de tarifas con el equipo.
 - [ ] Añadir filtros, paginación y ordenación documentados.
-- [ ] Añadir pruebas unitarias e integración.
+- [x] Añadir pruebas de lectura de hoteles, reservas y flujo transaccional; ampliar filtros y casos de borde pendientes.
 
 ## 4. Backend módulo 2: personas, clientes y reservas
 
@@ -94,7 +98,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Endpoint inicial de detalle de reserva con habitaciones, huéspedes y asignaciones.
 - [x] Modelo Pydantic preliminar para crear reserva.
 - [x] Endpoint preliminar de creación transaccional de reserva y detalles.
-- [ ] Verificar cada tabla, columna, FK y restricción asumida por reservations.py contra el SQL real.
+- [x] Verificar flujo básico de creación y detalle en PostgreSQL, incluidas FK y EXCLUDE para habitación solapada.
 - [ ] Verificar reglas de cliente persona/empresa y creación/selección de persona.
 - [ ] Implementar CRUD/búsqueda de personas y clientes.
 - [ ] Validar titularidad, asignaciones huésped-habitación y duplicados.
@@ -103,7 +107,8 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Aclarar estados y ciclo de vida de una reserva.
 - [ ] Implementar modificación/cancelación de reservas con reglas auditables.
 - [ ] Resolver decisiones PD-01 y PD-08 antes de cambiar el modelo de fechas/tramos.
-- [ ] Añadir pruebas de integración y concurrencia para reservas.
+- [x] Añadir pruebas de integración de creación, detalle, solapamiento y rollback.
+- [ ] Añadir prueba concurrente real con dos conexiones intentando reservar la misma habitación.
 - [ ] Revisar códigos HTTP y mensajes de error.
 - [ ] Actualizar contrato frontend cuando los endpoints estén validados.
 
