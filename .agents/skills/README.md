@@ -24,7 +24,7 @@ Las siguientes skills públicas se pueden instalar en el entorno de cada compañ
 | Paquete | Skills recomendadas | Licencia |
 |---|---|---|
 | [obra/superpowers](https://github.com/obra/superpowers) | brainstorming, writing-plans, executing-plans, test-driven-development, systematic-debugging, verification-before-completion, requesting-code-review, subagent-driven-development | MIT |
-| [anthropics/skills](https://github.com/anthropics/skills) | frontend-design, webapp-testing | Apache-2.0 |
+| [anthropics/skills](https://github.com/anthropics/skills) | frontend-design, webapp-testing | Apache-2.0 por skill (cada carpeta contiene su LICENSE.txt; el repositorio completo no debe tratarse como una licencia única) |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | tdd, diagnosing-bugs, code-review, grill-with-docs, domain-modeling | MIT |
 
 Comandos de instalación desde la raíz del repositorio:
