@@ -203,6 +203,18 @@ Se añadieron ocho skills locales y ocho perfiles de agentes especializados. El 
 - Modelos de respuesta tipados: [a47d9dad](https://github.com/charliebeat03/HotelManager/commit/a47d9dada9c732f383d3fc0c9623e308083f76b0).
 - Prueba habitación de otro hotel: [ddebb8bd](https://github.com/charliebeat03/HotelManager/commit/ddebb8bd4fc837c020c91d0ce2318dc395cab697).
 
+### Revisión del diccionario y modelos editables
+
+Se abrió `Diccionario_Datos.xlsx` desde el ZIP y se comparó contra el SQL:
+- 206 filas de atributos en el diccionario y 206 columnas SQL.
+- 206/206 coincidencias de nombres tabla/atributo.
+- 206/206 coincidencias de tipos y tamaños.
+- DBML: 36 tablas y 56 referencias; sus nombres de tablas coinciden con SQL.
+- Mermaid ER: 36 entidades; sus nombres coinciden con SQL.
+- El manifiesto SHA-256 del XLSX original quedó registrado en `database/design-reference/VALIDACION_DICCIONARIO.md`.
+
+No se ha completado todavía la comparación individual de PK/FK/UNIQUE/CHECK/EXCLUDE e índices. El informe, normalización y todos los diagramas originales se leyeron como parte de la fuente, pero aún no se han incorporado como archivos individuales al repositorio.
+
 ### Próximo trabajo
 
 1. Añadir prueba de concurrencia real con dos conexiones simultáneas intentando reservar la misma habitación.
