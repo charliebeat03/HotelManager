@@ -188,3 +188,71 @@ def test_reservation_rejects_room_from_another_hotel(api_client):
 
     response = api_client.post("/api/v1/reservations", json=payload)
     assert response.status_code == 422, response.text
+
+
+def test_concurrent_reservations_for_same_room_allow_only_one(api_client):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+    from fastapi import HTTPException
+
+    from app.api.v1.endpoints.reservations import ReservationCreate, create_reservation
+
+    with pool.connection() as conn:
+        source = conn.execute(
+            """
+            SELECT hm.id_hotel, hm.id_moneda, hab.id_habitacion,
+                   (SELECT id_cliente FROM cliente ORDER BY id_cliente LIMIT 1) AS id_cliente,
+                   (SELECT id_persona FROM persona ORDER BY id_persona LIMIT 1) AS id_persona
+            FROM hotel_moneda hm
+            JOIN habitacion hab ON hab.id_hotel = hm.id_hotel
+            ORDER BY hm.id_hotel, hab.id_habitacion
+            LIMIT 1
+            """
+        ).fetchone()
+
+    assert source is not None
+    payloads = []
+    for _ in range(2):
+        payloads.append(
+            ReservationCreate.model_validate(
+                {
+                    "id_hotel": source["id_hotel"],
+                    "id_cliente": source["id_cliente"],
+                    "id_moneda": source["id_moneda"],
+                    "codigo_reserva": f"RACE{uuid4().hex[:14]}",
+                    "rooms": [
+                        {
+                            "id_habitacion": source["id_habitacion"],
+                            "fecha_entrada": "2099-04-01",
+                            "fecha_salida": "2099-04-04",
+                            "precio_noche_acordado": "1.00",
+                        }
+                    ],
+                    "guests": [{"id_persona": source["id_persona"], "es_titular": True}],
+                    "assignments": [
+                        {
+                            "id_habitacion": source["id_habitacion"],
+                            "id_persona": source["id_persona"],
+                        }
+                    ],
+                }
+            )
+        )
+
+    barrier = Barrier(2)
+
+    def attempt(payload):
+        barrier.wait(timeout=10)
+        try:
+            result = create_reservation(payload)
+            return ("created", result)
+        except HTTPException as exc:
+            return ("rejected", exc.status_code)
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        futures = [executor.submit(attempt, payload) for payload in payloads]
+        results = [future.result(timeout=30) for future in futures]
+
+    assert sorted(result[0] for result in results) == ["created", "rejected"]
+    rejected = next(result for result in results if result[0] == "rejected")
+    assert rejected[1] == 409
