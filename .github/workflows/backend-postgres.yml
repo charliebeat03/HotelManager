@@ -51,6 +51,9 @@ jobs:
           pip install -r backend/requirements.txt
           pip install -r backend/requirements-dev.txt
 
+      - name: Validate agent skills and teammate prompts
+        run: python scripts/validate_agent_assets.py
+
       - name: Restore exact SQL source files
         run: python database/restore_reference.py --output-dir database/source/restored
 
