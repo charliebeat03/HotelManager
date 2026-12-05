@@ -61,6 +61,15 @@ Registro cronológico de cambios y acuerdos verificables. El historial resume qu
 - No se ejecutaron pruebas Python ni SQL en esta iteración.
 - No se modificó código funcional del backend.
 
+### Commits documentales de esta iteración
+
+- Lista maestra TODO: [7b916a5](https://github.com/charliebeat03/HotelManager/commit/7b916a520673321554713e0bafdc87ae0a7dff2a).
+- Guía de continuidad: [d30dcdd](https://github.com/charliebeat03/HotelManager/commit/d30dcdd821680dfcfae03046cc1a2fd05f1ffe09).
+- Historial y registro de colaboración: [1f08f59](https://github.com/charliebeat03/HotelManager/commit/1f08f59051a60114f7714a22d8c56beea5109e27).
+- Prompt IA frontend: [7ed0e34](https://github.com/charliebeat03/HotelManager/commit/7ed0e34f730ce865724093809d8ebf8d53e8ab2e).
+- Plantilla de Pull Request: [b6feb96](https://github.com/charliebeat03/HotelManager/commit/b6feb96769c737ae5bba264c786ce62e15c42038).
+- También se actualizaron README, estado de implementación, plan de backend, README backend y contrato frontend.
+
 ### Próximo trabajo
 
 1. Recuperar el ZIP y validar el SQL en PostgreSQL real.
