@@ -89,3 +89,24 @@ def test_reservation_creation_exclusion_and_transaction_rollback(api_client):
         ).fetchone()
 
     assert partial["total"] == 0, "La transacción debe revertir el encabezado si falla la asignación de habitación"
+
+
+def test_hotel_and_reservation_read_queries_execute_against_postgres(api_client):
+    hotels_response = api_client.get("/api/v1/hotels")
+    assert hotels_response.status_code == 200, hotels_response.text
+    hotels = hotels_response.json()
+    assert isinstance(hotels, list)
+
+    if hotels:
+        hotel_id = hotels[0]["id_hotel"]
+        detail = api_client.get(f"/api/v1/hotels/{hotel_id}")
+        rooms = api_client.get(f"/api/v1/hotels/{hotel_id}/rooms")
+        currencies = api_client.get(f"/api/v1/hotels/{hotel_id}/currencies")
+
+        assert detail.status_code == 200, detail.text
+        assert rooms.status_code == 200, rooms.text
+        assert currencies.status_code == 200, currencies.text
+
+    reservations = api_client.get("/api/v1/reservations")
+    assert reservations.status_code == 200, reservations.text
+    assert isinstance(reservations.json(), list)
