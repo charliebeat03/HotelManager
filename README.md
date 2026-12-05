@@ -27,6 +27,8 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. El 
 - docs/HISTORIAL_TRABAJO.md: historial cronológico de avances, validaciones y pendientes.
 - docs/PLAN_TRABAJO_BACKEND.md: responsabilidades y reglas de integración.
 - docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md: prompt listo para la IA del compañero backend.
+- docs/CONTEXT_PROMPT_FRONTEND_COMPANERO.md: prompt listo para la IA del compañero frontend.
 - docs/DECISIONES_PENDIENTES.md: decisiones PD-01 a PD-08 aún no confirmadas.
 - docs/ESTADO_IMPLEMENTACION.md: avance real y próximos pasos.
 - docs/CONTRATO_API_FRONTEND.md: contrato inicial, provisional hasta validación con PostgreSQL.
+- .github/pull_request_template.md: checklist obligatorio de revisión e integración.
