@@ -4,15 +4,15 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 
 ## Estado actual
 
-- Base de datos de referencia: ZIP HotelManager_Diseno_Base_Datos.zip (36 tablas, 206 atributos, restricciones y diagramas, según la documentación del diseño). El SQL original aún debe ejecutarse y validarse en PostgreSQL real.
+- Base de datos de referencia: fuente SQL original preservada en `database/source/` (36 tablas, 206 atributos, 56 FK, 8 funciones/triggers y 4 vistas, según el diseño). El SQL aún debe ejecutarse y validarse en PostgreSQL real.
 - Backend inicial: FastAPI + psycopg 3, con endpoints iniciales para salud, consulta de hoteles, habitaciones, monedas y reservas, además de creación preliminar transaccional de reservas.
 - API versionada en /api/v1; documentación interactiva en /docs.
-- El backend y sus consultas aún no se han validado contra la base PostgreSQL real. No hay autenticación/autorización ni pruebas de integración confirmadas. No desplegar públicamente.
+- Se añadió CI con PostgreSQL 16 para ejecutar esquema, datos, consultas, pruebas negativas y pytest. El resultado de CI debe revisarse antes de afirmar validación. No hay autenticación/autorización. No desplegar públicamente.
 - Se revisó la actividad del repositorio el 2026-12-05: solo se encontró la rama main y no aparecieron Pull Requests. No se encontraron aportes de compañeros posteriores al 2026-12-01; los commits posteriores corresponden a la documentación creada por el responsable principal.
 
 ## Puesta en marcha
 
-Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. El SQL completo de referencia está en el ZIP entregado, no en un archivo parcial dentro del repositorio.
+Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La fuente original se restaura con `python database/restore_reference.py` y se documenta en database/README.md.
 
 ## División del equipo
 
@@ -22,6 +22,10 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. El 
 
 ## Documentación principal
 
+- AGENTS.md: instrucciones obligatorias para agentes de IA.
+- .agents/skills/: skills locales especializadas para líder, base de datos, backend, frontend, UI/UX, QA, seguridad y documentación.
+- docs/architecture/BACKEND_BASELINE_DESIGN.md: diseño de agentes y backend.
+- docs/superpowers/plans/2026-12-05-backend-baseline.md: plan de validación y mejoras.
 - docs/CONTEXTO_CONTINUACION.md: punto de entrada obligatorio para nuevas conversaciones e IAs.
 - docs/TODO_GENERAL.md: lista maestra de tareas de todo el proyecto.
 - docs/HISTORIAL_TRABAJO.md: historial cronológico de avances, validaciones y pendientes.
