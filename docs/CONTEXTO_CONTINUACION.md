@@ -49,7 +49,7 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - Configuración mediante variables de entorno en backend/app/core/config.py.
 - Frontend debe usar VITE_API_BASE_URL.
 - La fuente SQL original y scripts de validación están preservados en `database/source/design-sql.tar.gz.b64`; restaurar con `python database/restore_reference.py`.
-- El SQL se ejecutó con éxito en PostgreSQL 16 de GitHub Actions. La CI corrió esquema, seed, consultas, pruebas negativas y 19 pruebas Python.
+- El SQL se ejecutó con éxito en PostgreSQL 16 de GitHub Actions. La CI corrió esquema, seed, consultas, pruebas negativas y 35 pruebas Python.
 - La CI verifica 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
 - El paquete de referencia tiene manifiesto SHA-256; la copia restaurada se valida antes de ejecutar.
 - No cambiar reglas de negocio PD-01 a PD-08 sin acuerdo documentado.
@@ -80,12 +80,14 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 
 ## 5. Estado funcional real, no sobrestimar
 
-En main hay estructura FastAPI, configuración, pool PostgreSQL, health check, lecturas de hoteles/habitaciones/monedas/reservas y creación transaccional de reservas.
+En main hay estructura FastAPI, configuración, pool PostgreSQL, health check, lecturas de hoteles/habitaciones/monedas/reservas y clientes, creación transaccional de reservas y alta inicial de clientes persona/empresa.
 
 Validación registrada en GitHub Actions:
 - PostgreSQL 16: esquema, datos de prueba, consultas y pruebas negativas finalizaron correctamente.
-- 19 pruebas Python pasaron.
+- 35 pruebas Python pasaron en GitHub Actions run [47570973447](https://github.com/charliebeat03/HotelManager/actions/runs/47570973447).
 - TestClient comprobó arranque/lifespan, conexión health, consultas de hoteles/habitaciones/monedas/reservas, creación/detalle de reserva, rechazo de solapamiento y rollback de escritura parcial.
+- El módulo de clientes incluye schemas Pydantic, repository, service, GET listado/búsqueda, GET detalle y POST persona/empresa, con respuestas tipadas.
+- Se probaron creación, búsqueda, detalle, duplicados de documento/identificador, rollback por FK y rechazo de habitaciones de otro hotel.
 - Se verificaron los conteos de objetos principales del esquema.
 - Los filtros opcionales que pasaban NULL sin tipo explícito se reescribieron con cláusulas SQL estáticas y parámetros enlazados.
 - Se corrigió la semántica 404 para subrecursos de hotel inexistente.
@@ -93,8 +95,8 @@ Validación registrada en GitHub Actions:
 Pendiente:
 - Prueba concurrente real con dos conexiones simultáneas reservando la misma habitación.
 - Comparación individual de todas las restricciones contra el diccionario.
-- CRUD de personas/clientes y resto de módulos.
-- Advertencia deprecada de Starlette TestClient con httpx; revisar transición a httpx2.
+- Actualización de clientes y otras operaciones aún no implementadas, si el alcance las requiere.
+- Las dependencias de desarrollo usan `httpx2` para evitar la advertencia de Starlette TestClient.
 - Skills locales versión 0.1 aún sin evaluación independiente de varios agentes.
 - No existe autenticación ni autorización. No desplegar públicamente.
 
@@ -124,18 +126,18 @@ La CI valida el alcance probado, no convierte el backend completo en producto te
 4. Añadir prueba de concurrencia simultánea y revisar funciones/triggers financieros.
 
 **Bloque B: completar módulos 1 y 2**
-1. Implementar CRUD/búsqueda de personas y clientes.
+1. Añadir prueba de concurrencia real para dos reservas simultáneas de la misma habitación.
 2. Implementar tarifas de habitaciones y disponibilidad.
 3. Completar ciclo de vida de reservas, cancelación y auditoría.
-4. Mantener tests PostgreSQL y contrato OpenAPI actualizados.
+4. Añadir actualización de clientes solo si el alcance académico lo requiere.
+5. Mantener tests PostgreSQL y contrato OpenAPI actualizados.
 
 **Bloque C: completar el producto**
-1. Personas y clientes.
-2. Reservas y ciclo de vida.
-3. Servicios y tarifas.
-4. Facturación y pagos.
-5. Seguridad y roles.
-6. Integración de módulos 3 y 6 y del frontend.
+1. Completar reservas y ciclo de vida.
+2. Servicios y tarifas.
+3. Facturación y pagos.
+4. Seguridad y roles.
+5. Integración de módulos 3 y 6 y del frontend.
 
 ## 8. Instrucción para la IA que retome el trabajo
 
