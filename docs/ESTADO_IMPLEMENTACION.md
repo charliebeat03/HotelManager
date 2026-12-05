@@ -25,16 +25,21 @@
 
 - Los archivos de backend y documentación existen en main.
 - GitHub Actions instaló dependencias, levantó PostgreSQL 16 y ejecutó el esquema, datos, consultas y pruebas negativas con éxito.
-- La suite Python más reciente ejecutó 19 pruebas y todas pasaron.
-- TestClient comprobó lifespan, health/database connection, listados de hoteles/habitaciones/monedas/reservas, creación y detalle de reserva, exclusión de fechas solapadas y rollback de escritura parcial.
+- La suite Python más reciente ejecutó 35 pruebas y todas pasaron (GitHub Actions run 47570973447, commit de código `a47d9dad`).
+- TestClient comprobó lifespan, health/database connection, listados de hoteles/habitaciones/monedas/reservas, creación y detalle de reserva, exclusión de fechas solapadas, rollback de escritura parcial y rechazo de habitación de otro hotel.
+- Se implementó módulo inicial de clientes: schemas Pydantic, repository, service, GET listado/búsqueda, GET detalle y POST para persona o empresa, con transacción y respuestas tipadas.
+- Se probaron creación, búsqueda, detalle, duplicado de documento/identificador y rollback cuando falla FK de nacionalidad.
 - Se añadieron pruebas de metadatos para los conteos 36 tablas, 206 columnas, 56 FK, 8 funciones, 8 triggers y 4 vistas.
 - Se corrigió el filtro opcional con NULL sin tipo explícito en hoteles, habitaciones y reservas, construyendo cláusulas SQL estáticas según filtros presentes y manteniendo parámetros para valores.
 - Se corrigió 404 en subrecursos de hotel inexistente.
-- La ejecución de TestClient mostró una advertencia deprecada: Starlette recomienda `httpx2` en lugar de `httpx`; no afectó al resultado de las pruebas y queda pendiente de resolver.
+- Se sustituyó `httpx` por `httpx2` en dependencias de desarrollo para evitar la advertencia de Starlette TestClient.
 - No se ha probado concurrencia simultánea real con dos conexiones independientes; la restricción EXCLUDE sí se verificó con dos reservas secuenciales solapadas.
 - No existe autenticación ni autorización.
 
 ## Limitaciones del entorno de validación
+
+- La skill pack local y los perfiles de agentes están en versión 0.1. Se revisaron estáticamente y se aplicaron en esta iteración, pero todavía no se han sometido a pruebas independientes con varios agentes reales.
+- La ejecución CI comprobada: [GitHub Actions 47570973447](https://github.com/charliebeat03/HotelManager/actions/runs/47570973447).
 
 - No hay `psql`, servidor `postgres` ni Docker disponibles en el contenedor local. La validación PostgreSQL se ejecuta en GitHub Actions.
 - La suite pasa en CI con Python 3.12 y PostgreSQL 16; el contenedor local no pudo instalar psycopg por falta de resolución de red.
@@ -49,14 +54,14 @@
 
 ## En desarrollo / siguiente iteración
 
-1. Revisar la última ejecución CI después del ajuste de rutas del restaurador.
-2. Añadir prueba de concurrencia real para dos solicitudes simultáneas sobre la misma habitación.
-3. Ampliar reglas de filtros/paginación y modelos de respuesta.
-4. Completar personas/clientes y robustecer el ciclo de vida de reservas.
-5. Implementar módulos 4 y 5.
+1. Añadir prueba de concurrencia real para dos solicitudes simultáneas sobre la misma habitación.
+2. Ampliar filtros/paginación y pruebas de validación de parámetros.
+3. Completar actualización de clientes si el alcance académico la exige; no exponer borrado sin revisar FK RESTRICT.
+4. Robustecer ciclo de vida de reservas, cancelación y auditoría.
+5. Implementar módulos 4 y 5 (servicios, tarifas, facturación y pagos) después de revisar las reglas pendientes.
 6. Integrar módulos 3 y 6 del compañero backend y frontend mediante PR.
 7. Definir e implementar autenticación, autorización y roles antes de cualquier despliegue público.
 
 ## Advertencia
 
-La API actual no es apta para producción: no tiene autenticación/autorización y no ha sido validada contra PostgreSQL real. El contrato frontend también es provisional hasta cotejarlo con la ejecución real del esquema.
+La API actual no es apta para producción: no tiene autenticación/autorización. La base de datos y los flujos cubiertos por la CI sí se validaron contra PostgreSQL 16; los módulos y operaciones aún no implementados siguen fuera de esa validación. El contrato frontend es válido solo para los endpoints descritos y comprobados; el resto sigue siendo provisional.
