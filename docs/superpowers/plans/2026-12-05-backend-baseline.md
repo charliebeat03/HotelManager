@@ -114,3 +114,27 @@
 ## Execution note
 
 The current execution environment has Python/pytest but no local `psql`, `postgres`, or Docker executable. PostgreSQL-specific verification must therefore run in GitHub Actions or another real PostgreSQL environment. Do not substitute SQLite for the PostgreSQL release gate.
+
+---
+
+### Task 6: Implement persons and clients API
+
+**Design:** `docs/architecture/CLIENTS_API_DESIGN.md`
+
+**Files:**
+- Create: `backend/app/schemas/clients.py`
+- Create: `backend/app/repositories/clients.py`
+- Create: `backend/app/services/clients.py`
+- Create: `backend/app/api/v1/endpoints/clients.py`
+- Modify: `backend/app/api/v1/router.py`
+- Create: `backend/tests/test_clients_schemas.py`
+- Create: `backend/tests/test_clients_api_integration.py`
+- Update: `docs/CONTRATO_API_FRONTEND.md`
+
+- [ ] Write schema tests for person/company discriminator, required fields, document types, email and positive FK IDs.
+- [ ] Write PostgreSQL integration tests for create/list/detail/search of person clients and company clients.
+- [ ] Test unique document/fiscal identifiers and FK failure rollback.
+- [ ] Implement Pydantic schemas, repository, service and routes.
+- [ ] Register router and verify OpenAPI.
+- [ ] Run full PostgreSQL CI; all tests must pass.
+- [ ] Update API contract, TODO, history, implementation status and continuity guide.
