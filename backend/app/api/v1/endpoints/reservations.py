@@ -63,13 +63,23 @@ class ReservationCreate(BaseModel):
 
 @router.get("")
 def list_reservations(hotel_id: int | None = None, status_filter: str | None = Query(default=None, alias="status"), limit: int = Query(default=50, ge=1, le=200), offset: int = Query(default=0, ge=0)):
-    sql = """SELECT r.id_reserva, r.codigo_reserva, r.id_hotel, h.nombre AS hotel,
+    filters = []
+    params = []
+    if hotel_id is not None:
+        filters.append("r.id_hotel=%s")
+        params.append(hotel_id)
+    if status_filter is not None:
+        filters.append("r.estado=%s")
+        params.append(status_filter)
+    where_sql = f"WHERE {' AND '.join(filters)}" if filters else ""
+    sql = f"""SELECT r.id_reserva, r.codigo_reserva, r.id_hotel, h.nombre AS hotel,
                      r.id_cliente, r.id_moneda, r.fecha_creacion, r.estado, r.observaciones
               FROM reserva r JOIN hotel h ON h.id_hotel=r.id_hotel
-              WHERE (%s IS NULL OR r.id_hotel=%s) AND (%s IS NULL OR r.estado=%s)
+              {where_sql}
               ORDER BY r.fecha_creacion DESC LIMIT %s OFFSET %s"""
+    params.extend((limit, offset))
     with pool.connection() as conn:
-        rows = conn.execute(sql, (hotel_id, hotel_id, status_filter, status_filter, limit, offset)).fetchall()
+        rows = conn.execute(sql, params).fetchall()
     return [dict(row) for row in rows]
 
 
