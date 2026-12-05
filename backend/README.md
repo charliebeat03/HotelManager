@@ -72,7 +72,7 @@ Desde la carpeta backend/, después de instalar requirements-dev.txt:
 python -m pytest
 ~~~
 
-La CI PostgreSQL registró 19 pruebas aprobadas. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema. La suite incluye validación Pydantic, rutas de hoteles y flujo transaccional de reservas.
+La CI PostgreSQL registró 35 pruebas aprobadas en la última ejecución completada antes de añadir los modelos de respuesta tipados. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema. La suite incluye validación Pydantic, hoteles, reservas, clientes persona/empresa, unicidad y rollback.
 
 ## Estado y límites
 
