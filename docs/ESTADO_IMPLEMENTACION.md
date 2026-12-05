@@ -21,7 +21,8 @@
 - No consta ejecución del SQL del ZIP ni de los scripts de pruebas.
 - Las consultas y nombres de columnas de hotels.py y reservations.py deben cotejarse contra el SQL real.
 - La creación de reservas es preliminar; sus reglas de disponibilidad, restricciones y comportamiento concurrente no se consideran validados.
-- No constan pruebas automatizadas ni de integración ejecutadas.
+- Se añadió una suite de pruebas unitarias para validar el payload Pydantic de reservas, pero todavía no se ha ejecutado.
+- No constan pruebas de integración ejecutadas.
 - No existe autenticación ni autorización.
 
 ## Actividad de colaboración revisada el 2026-12-05
@@ -36,7 +37,7 @@
 
 1. Recuperar el ZIP original y ejecutar el SQL en PostgreSQL real.
 2. Verificar/corregir las consultas y columnas de hoteles y reservas.
-3. Configurar entorno, arrancar API y añadir pruebas automatizadas.
+3. Configurar entorno, arrancar API y ejecutar la suite unitaria añadida; después ampliar pruebas de integración.
 4. Completar personas/clientes y robustecer el ciclo de vida de reservas.
 5. Implementar módulos 4 y 5.
 6. Integrar módulos 3 y 6 del compañero backend y frontend mediante PR.
