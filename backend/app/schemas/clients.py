@@ -58,3 +58,41 @@ class ClientCreate(BaseModel):
         elif self.empresa is None or self.persona is not None:
             raise ValueError("Para tipo_cliente EMPRESA debe enviarse solo empresa")
         return self
+
+
+class PersonClientRead(BaseModel):
+    id_persona: int
+    nombres: str
+    apellidos: str
+    tipo_documento: str
+    numero_documento: str
+    fecha_nacimiento: date | None = None
+    id_pais_nacionalidad: int | None = None
+    email: str | None = None
+    telefono: str | None = None
+
+
+class CompanyClientRead(BaseModel):
+    id_empresa: int
+    razon_social: str
+    identificador_fiscal: str
+    email: str | None = None
+    telefono: str | None = None
+    direccion: str | None = None
+    id_ciudad: int | None = None
+
+
+class ClientRead(BaseModel):
+    id_cliente: int
+    tipo_cliente: Literal["PERSONA", "EMPRESA"]
+    fecha_registro: date
+    persona: PersonClientRead | None = None
+    empresa: CompanyClientRead | None = None
+
+
+class ClientCreated(BaseModel):
+    id_cliente: int
+    tipo_cliente: Literal["PERSONA", "EMPRESA"]
+    fecha_registro: date
+    id_persona: int | None = None
+    id_empresa: int | None = None
