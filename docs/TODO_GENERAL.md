@@ -59,6 +59,8 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Añadir configuración separada development/test/production.
 - [ ] Añadir límites de paginación y validación coherentes en todos los listados.
 - [ ] Añadir pruebas automatizadas de configuración, pool y health.
+- [x] Añadir dependencias de desarrollo y pruebas unitarias de validación del payload de reservas.
+- [ ] Ejecutar las pruebas unitarias y registrar el resultado.
 - [ ] Añadir CI para ejecutar lint/tests en cada PR.
 
 ## 3. Backend módulo 1: hoteles, monedas y habitaciones
