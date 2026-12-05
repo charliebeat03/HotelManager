@@ -11,16 +11,20 @@ Este documento es el punto de entrada para cualquier nueva conversación o IA qu
 
 Leer en este orden:
 
-1. README.md: resumen del proyecto y reparto de responsabilidades.
-2. docs/CONTEXTO_CONTINUACION.md: este documento.
-3. docs/HISTORIAL_TRABAJO.md: qué se ha hecho y cuándo.
-4. docs/TODO_GENERAL.md: tareas pendientes globales.
-5. docs/ESTADO_IMPLEMENTACION.md: estado real del backend.
-6. docs/PLAN_TRABAJO_BACKEND.md: límites de módulos y reglas de integración.
-7. docs/DECISIONES_PENDIENTES.md: reglas de negocio no confirmadas.
-8. docs/CONTRATO_API_FRONTEND.md: contrato provisional de integración.
-9. backend/README.md: ejecución y limitaciones del backend.
-10. Código actual de los archivos que se vayan a modificar.
+1. AGENTS.md: reglas obligatorias para cualquier IA.
+2. README.md: resumen del proyecto y reparto de responsabilidades.
+3. docs/CONTEXTO_CONTINUACION.md: este documento.
+4. docs/HISTORIAL_TRABAJO.md: qué se ha hecho y cuándo.
+5. docs/TODO_GENERAL.md: tareas pendientes globales.
+6. docs/ESTADO_IMPLEMENTACION.md: estado real del backend.
+7. docs/PLAN_TRABAJO_BACKEND.md: límites de módulos y reglas de integración.
+8. docs/DECISIONES_PENDIENTES.md: reglas de negocio no confirmadas.
+9. docs/CONTRATO_API_FRONTEND.md: contrato y endpoints actuales.
+10. docs/architecture/BACKEND_BASELINE_DESIGN.md: arquitectura de agentes y backend.
+11. docs/agent-profiles/README.md y `.agents/skills/README.md`: roles y skills.
+12. La skill especializada bajo `.agents/skills/` y el perfil bajo `docs/agent-profiles/` para la tarea.
+13. backend/README.md y database/README.md.
+14. Código actual de los archivos que se vayan a modificar.
 
 Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md y los README de cada módulo. Si se trabaja en frontend, leer docs/CONTEXT_PROMPT_FRONTEND_COMPANERO.md. Todo PR debe completar .github/pull_request_template.md.
 
@@ -44,7 +48,10 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - Pool de conexiones compartido en backend/app/db.py.
 - Configuración mediante variables de entorno en backend/app/core/config.py.
 - Frontend debe usar VITE_API_BASE_URL.
-- El SQL de referencia está en el ZIP original HotelManager_Diseno_Base_Datos.zip. No asumir que existe una copia completa y validada dentro del repositorio.
+- La fuente SQL original y scripts de validación están preservados en `database/source/design-sql.tar.gz.b64`; restaurar con `python database/restore_reference.py`.
+- El SQL se ejecutó con éxito en PostgreSQL 16 de GitHub Actions. La CI corrió esquema, seed, consultas, pruebas negativas y 19 pruebas Python.
+- La CI verifica 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
+- El paquete de referencia tiene manifiesto SHA-256; la copia restaurada se valida antes de ejecutar.
 - No cambiar reglas de negocio PD-01 a PD-08 sin acuerdo documentado.
 
 ## 4. Reparto de responsabilidades
@@ -73,19 +80,25 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 
 ## 5. Estado funcional real, no sobrestimar
 
-En main hay estructura inicial FastAPI, configuración, pool PostgreSQL, health check, lecturas iniciales y un POST preliminar transaccional de reservas.
+En main hay estructura FastAPI, configuración, pool PostgreSQL, health check, lecturas de hoteles/habitaciones/monedas/reservas y creación transaccional de reservas.
 
-Sin embargo, a la fecha de esta revisión:
+Validación registrada en GitHub Actions:
+- PostgreSQL 16: esquema, datos de prueba, consultas y pruebas negativas finalizaron correctamente.
+- 19 pruebas Python pasaron.
+- TestClient comprobó arranque/lifespan, conexión health, consultas de hoteles/habitaciones/monedas/reservas, creación/detalle de reserva, rechazo de solapamiento y rollback de escritura parcial.
+- Se verificaron los conteos de objetos principales del esquema.
+- Los filtros opcionales que pasaban NULL sin tipo explícito se reescribieron con cláusulas SQL estáticas y parámetros enlazados.
+- Se corrigió la semántica 404 para subrecursos de hotel inexistente.
 
-- No se ha verificado ejecución del SQL en PostgreSQL real.
-- No se han confirmado las consultas SQL del backend contra el esquema ejecutado.
-- No se ha confirmado instalación de dependencias ni arranque local.
-- Se añadieron pruebas unitarias de validación del esquema Pydantic de reservas y dependencias de desarrollo, pero aún no se ejecutaron.
-- No se ha probado concurrencia ni disponibilidad real de habitaciones.
-- No existe autenticación ni autorización.
-- No se debe desplegar públicamente ni considerar listo para producción.
+Pendiente:
+- Prueba concurrente real con dos conexiones simultáneas reservando la misma habitación.
+- Comparación individual de todas las restricciones contra el diccionario.
+- CRUD de personas/clientes y resto de módulos.
+- Advertencia deprecada de Starlette TestClient con httpx; revisar transición a httpx2.
+- Skills locales versión 0.1 aún sin evaluación independiente de varios agentes.
+- No existe autenticación ni autorización. No desplegar públicamente.
 
-El endpoint POST de reservas y los contratos son provisionales hasta cotejar tablas, columnas y restricciones del SQL real.
+La CI valida el alcance probado, no convierte el backend completo en producto terminado. La API todavía no está lista para producción.
 
 ## 6. Reglas para cada iteración
 
@@ -104,17 +117,17 @@ El endpoint POST de reservas y los contratos son provisionales hasta cotejar tab
 
 ## 7. Próxima secuencia recomendada
 
-**Bloque A: recuperar y validar la fuente de datos**
-1. Pedir/recuperar el ZIP original si no está adjunto en la conversación.
-2. Inspeccionar SQL, datos, consultas, pruebas negativas y diccionario.
-3. Ejecutar el SQL en una instancia PostgreSQL vacía.
-4. Registrar errores y corregir solo con evidencia.
+**Bloque A: cerrar la auditoría de base de datos**
+1. Revisar en detalle diccionario Excel, informe, normalización y diagramas.
+2. Comparar cada PK/FK/UNIQUE/CHECK/EXCLUDE/índice contra el diccionario.
+3. Revisar la última ejecución CI después de cambios del restaurador.
+4. Añadir prueba de concurrencia simultánea y revisar funciones/triggers financieros.
 
-**Bloque B: validar el backend existente**
-1. Cotejar hotels.py y reservations.py con las tablas y columnas reales.
-2. Revisar integridad transaccional y reglas de disponibilidad.
-3. Configurar entorno Python y ejecutar la API.
-4. Ejecutar backend/tests/test_reservation_schemas.py y ampliar pruebas unitarias e integración.
+**Bloque B: completar módulos 1 y 2**
+1. Implementar CRUD/búsqueda de personas y clientes.
+2. Implementar tarifas de habitaciones y disponibilidad.
+3. Completar ciclo de vida de reservas, cancelación y auditoría.
+4. Mantener tests PostgreSQL y contrato OpenAPI actualizados.
 
 **Bloque C: completar el producto**
 1. Personas y clientes.
