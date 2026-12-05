@@ -1,6 +1,6 @@
 # Diseño API: personas y clientes (módulo 2)
 
-**Estado:** propuesta técnica para implementar usando el esquema SQL validado en PostgreSQL 16. No modifica decisiones PD-01 a PD-08.
+**Estado:** implementado en `main` y validado en CI PostgreSQL 16 (36 pruebas aprobadas en la última ejecución exitosa de backend). No modifica decisiones PD-01 a PD-08.
 
 ## Fuente de datos verificada
 
@@ -87,3 +87,13 @@ Respuesta 201 con id_cliente, tipo_cliente, id_persona/id_empresa y fecha_regist
 - `api/v1/endpoints/clients.py`: HTTP y códigos de estado.
 - Integración desde router versionado.
 - Tests unitarios de validación y pruebas PostgreSQL de creación, búsqueda, unicidad y rollback.
+
+
+## Estado de implementación
+
+- Schemas Pydantic y modelos de respuesta tipados: implementados.
+- Repository SQL parametrizado: implementado.
+- Service con transacción: implementado.
+- GET lista/búsqueda, GET detalle y POST persona/empresa: implementados.
+- Pruebas de duplicados y rollback por FK: implementadas.
+- Actualización y borrado: no implementados; el borrado no se debe exponer sin revisar las FK RESTRICT.
