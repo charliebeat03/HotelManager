@@ -88,6 +88,67 @@ Registro cronológico de cambios y acuerdos verificables. El historial resume qu
 6. Integrar módulos 3 y 6 y frontend mediante PR.
 7. Mantener el TODO, la bitácora y la guía de continuidad al día.
 
+## 2026-12-05: incorporación de fuente SQL, skills especializadas y auditoría backend
+
+### Fuente de diseño recuperada
+
+Se volvió a adjuntar y abrir `HotelManager_Diseno_Base_Datos.zip`. Se inspeccionó el contenido y el SQL fuente:
+
+- `hotelmanager.sql`: 36 tablas y 206 atributos declarados en el README, 56 FK, 8 funciones y triggers, 4 vistas.
+- `datos_prueba.sql`, `consultas_prueba.sql` y `pruebas_restricciones.sql`.
+- `Diccionario_Datos.xlsx`, informe de diseño, modelo relacional, normalización 3FN y diagramas editables.
+- El README/Checklist confirman que no se ejecutó en PostgreSQL real; solo se hicieron verificaciones equivalentes en SQLite/Python.
+- El SQL contiene 37 sentencias explícitas CREATE INDEX, mientras README y Checklist mencionan 39 índices. Queda como discrepancia pendiente de reconciliar con el generador y catálogo PostgreSQL.
+
+Se preservó el paquete de SQL y notas de validación en `database/source/design-sql.tar.gz.b64`. Se añadió `database/restore_reference.py` y `database/README.md`. La copia de referencia no debe editarse; migraciones futuras van separadas.
+
+### Skills y coordinación de agentes
+
+Se añadieron skills locales portables en `.agents/skills/`:
+- project lead (IA principal coordinadora del repositorio).
+- database engineer.
+- backend engineer.
+- frontend engineer.
+- UI/UX designer.
+- QA engineer.
+- security engineer.
+- documentation engineer.
+
+Se añadieron `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md` y el registro de skills. Los prompts de los compañeros se actualizaron para exigir lectura de las skills correspondientes. Se documentó que las skills de terceros son opcionales y no se presume que estén instaladas en los entornos de los compañeros.
+
+Las skills locales se encuentran en versión 0.1 y todavía requieren pruebas independientes de presión con agentes reales. No se declara ese test completado.
+
+### Diseño y CI
+
+- Diseño de coordinación y backend: `docs/architecture/BACKEND_BASELINE_DESIGN.md`.
+- Plan de implementación: `docs/superpowers/plans/2026-12-05-backend-baseline.md`.
+- Workflow `.github/workflows/backend-postgres.yml`: PostgreSQL 16, restauración de SQL, esquema, seed, consultas, pruebas negativas y pytest.
+
+### Auditoría y corrección backend
+
+Se comprobó que los nombres y columnas consultados por los endpoints actuales de hoteles y reservas existen en el SQL fuente. No se detectó un nombre de columna incorrecto en esas consultas.
+
+Se detectó un problema de semántica HTTP: `GET /hotels/{id}/rooms` y `GET /hotels/{id}/currencies` devolvían lista vacía tanto para un hotel inexistente como para uno existente sin registros. Se añadió comprobación de existencia para devolver 404 en el primer caso.
+
+Se escribieron cuatro pruebas: 404 en ambas subrutas y lista vacía para hotel existente. Resultado: 4 passed en un arnés local aislado que utilizó una copia del módulo de endpoint y dobles de conexión. No se ejecutó la suite real del repositorio ni PostgreSQL.
+
+### Limitaciones verificadas
+
+- El contenedor no tiene psql, postgres ni Docker.
+- La instalación de psycopg desde pip falló por falta de resolución de red.
+- La primera ejecución de GitHub Actions debe revisarse; hasta entonces el SQL no se considera validado en PostgreSQL.
+- No se afirma que el backend completo arranque ni que las pruebas del repositorio pasen.
+
+### Próximo trabajo
+
+1. Revisar la ejecución de `.github/workflows/backend-postgres.yml` y corregir cualquier error real del SQL/scripts.
+2. Verificar la restauración exacta del paquete SQL y añadir hashes SHA-256 al registro de procedencia.
+3. Separar schemas Pydantic de los módulos HTTP si facilita probarlos sin importar dependencias de DB.
+4. Ampliar pruebas de API con PostgreSQL real: hotel, reserva, rollback, EXCLUDE, trigger de cancelación y concurrencia.
+5. Corregir cualquier incompatibilidad demostrada y mantener el contrato frontend sincronizado.
+6. Continuar con CRUD de personas/clientes y módulo 1/2; después módulos 4/5.
+7. Revisar las skills con los agentes de los compañeros y cerrar huecos reales.
+
 ## Plantilla para futuras iteraciones
 
 Añadir al inicio una sección nueva con:
