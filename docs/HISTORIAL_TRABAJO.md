@@ -4,11 +4,11 @@ Registro cronológico de cambios y acuerdos verificables. El historial resume qu
 
 ## 2026-12-01: base inicial del backend y colaboración
 
-### Trabajo integrado en `main`
+### Trabajo integrado en main
 
 - Se creó la estructura inicial del backend con FastAPI y psycopg 3.
 - Se añadió configuración por variables de entorno y ejemplo de configuración.
-- Se creó un pool PostgreSQL compartido con `dict_row`.
+- Se creó un pool PostgreSQL compartido con dict_row.
 - Se añadieron routers y endpoints iniciales para salud, hoteles, habitaciones, monedas y reservas.
 - Se añadió la creación transaccional preliminar de reservas, con habitaciones, huéspedes y asignaciones.
 - Se documentó el contrato inicial de API para frontend.
@@ -38,18 +38,28 @@ Registro cronológico de cambios y acuerdos verificables. El historial resume qu
 
 ### Comprobación de actividad de compañeros
 
-- Se consultaron ramas del repositorio: la búsqueda devolvió únicamente `main`; se consultó la siguiente página y no devolvió más ramas.
+- Se consultaron ramas del repositorio: la búsqueda devolvió únicamente main; se consultó la siguiente página y no devolvió más ramas.
 - Se consultaron Pull Requests en todos los estados: no aparecieron resultados.
-- La búsqueda de commits devolvió como commit más reciente `dc1b0d6`, fechado 2026-12-01 17:51:18 UTC.
+- La búsqueda de commits devolvió como commit más reciente dc1b0d6, fechado 2026-12-01 17:51:18 UTC.
 - Con la evidencia disponible no hay contribuciones de compañeros visibles en ramas o PR del repositorio. Esto no permite concluir si han trabajado localmente o en otro repositorio.
 
 ### Auditoría documental
 
-- Se detectó que `docs/PLAN_TRABAJO_BACKEND.md` mencionaba `backend/database/schema.sql` como si ya fuera el esquema de referencia derivado del ZIP. Ese archivo no está disponible como esquema validado. Debe mantenerse el SQL original del ZIP como fuente hasta su validación e incorporación completa.
+- Se detectó que docs/PLAN_TRABAJO_BACKEND.md mencionaba backend/database/schema.sql como si ya fuera el esquema de referencia derivado del ZIP. Ese archivo no está disponible como esquema validado. Se corrigió el documento para mantener el SQL original del ZIP como fuente hasta su validación e incorporación completa.
 - Se verificó que el backend actual sigue siendo preliminar y que las consultas SQL deben cotejarse contra el esquema real.
-- Se creó la lista maestra de tareas `docs/TODO_GENERAL.md`.
-- Se creó esta bitácora `docs/HISTORIAL_TRABAJO.md`.
-- Se creó la guía de continuidad `docs/CONTEXTO_CONTINUACION.md`.
+- Se creó la lista maestra de tareas docs/TODO_GENERAL.md.
+- Se creó esta bitácora docs/HISTORIAL_TRABAJO.md.
+- Se creó la guía de continuidad docs/CONTEXTO_CONTINUACION.md.
+- Se actualizó README.md, backend/README.md, docs/ESTADO_IMPLEMENTACION.md y docs/CONTRATO_API_FRONTEND.md para diferenciar código existente de funcionalidad probada.
+- Se creó docs/CONTEXT_PROMPT_FRONTEND_COMPANERO.md para que la IA del frontend conozca el contrato provisional y las reglas de trabajo.
+- Se creó .github/pull_request_template.md con checklist de alcance, pruebas, integración y documentación.
+
+### Validación
+
+- Se comprobaron ramas y PR mediante GitHub.
+- Se leyeron los documentos y archivos de código actuales.
+- No se ejecutaron pruebas Python ni SQL en esta iteración.
+- No se modificó código funcional del backend.
 
 ### Próximo trabajo
 
