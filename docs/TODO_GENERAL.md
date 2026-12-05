@@ -13,6 +13,14 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 0. Organización y control del proyecto
 
+- [x] Crear skills locales para project lead, database, backend, frontend, UI/UX, QA, seguridad y documentación.
+- [x] Añadir AGENTS.md y puentes de instrucciones para Claude y GitHub Copilot.
+- [x] Enlazar las skills obligatorias en los prompts de los dos compañeros.
+- [x] Preservar el paquete SQL de referencia original y utilidad de restauración.
+- [x] Añadir workflow CI con servicio PostgreSQL para validar esquema y scripts.
+- [ ] Probar las skills con agentes independientes y registrar resultados.
+- [ ] Revisar el resultado de la primera ejecución de GitHub Actions PostgreSQL.
+
 - [x] Crear repositorio y rama principal main.
 - [x] Documentar la división de responsabilidades entre los tres integrantes.
 - [x] Definir integración de cambios de compañeros mediante Pull Request.
@@ -29,7 +37,10 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 1. Base de datos PostgreSQL
 
-- [ ] Recuperar el ZIP original de diseño como fuente verificable del SQL.
+- [x] Preservar en `database/source/` el paquete original SQL y notas de validación.
+- [x] Añadir `database/restore_reference.py` para restaurar los archivos originales.
+- [ ] Recuperar el ZIP completo de diseño (diagramas, diccionario Excel, informe) como artefacto de referencia del equipo si se decide versionarlo.
+- [ ] Ejecutar el SQL original en PostgreSQL real y registrar versión y resultado.
 - [ ] Revisar el SQL original completo, datos de prueba, pruebas negativas, diccionario y diagramas.
 - [ ] Crear una instancia/base PostgreSQL vacía para validación.
 - [ ] Instalar/verificar la extensión btree_gist.
