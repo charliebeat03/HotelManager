@@ -1,16 +1,7 @@
 from uuid import uuid4
 
-import pytest
-from fastapi.testclient import TestClient
 
-from app.main import app
 from app.db import pool
-
-
-@pytest.fixture(scope="session")
-def api_client():
-    with TestClient(app) as client:
-        yield client
 
 
 def test_api_lifespan_and_database_health(api_client):
