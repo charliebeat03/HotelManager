@@ -30,7 +30,7 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - La búsqueda de ramas devolvió main; se consultó la página siguiente y no devolvió más ramas.
 - La búsqueda de Pull Requests en todos los estados no devolvió resultados.
 - El último commit anterior a la iteración documental era dc1b0d6 (2026-12-01 17:51:18 UTC).
-- Después se añadieron commits documentales propios el 2026-12-05; el más reciente al cierre de esta revisión es d30dcdd.
+- Después se añadieron varios commits documentales propios el 2026-12-05; entre ellos están la guía de continuidad (d30dcdd), la bitácora y el registro de commits.
 - No se encontraron entregas de compañeros visibles en ramas o PR en esta revisión.
 - Esto no demuestra que hayan trabajado localmente o en otro lugar.
 - No modificar ni integrar código de compañeros hasta localizar su rama/PR y revisar el contenido.
