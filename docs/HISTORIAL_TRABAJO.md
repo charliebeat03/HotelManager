@@ -98,7 +98,7 @@ Se volvió a adjuntar y abrir `HotelManager_Diseno_Base_Datos.zip`. Se inspeccio
 - `datos_prueba.sql`, `consultas_prueba.sql` y `pruebas_restricciones.sql`.
 - `Diccionario_Datos.xlsx`, informe de diseño, modelo relacional, normalización 3FN y diagramas editables.
 - El README/Checklist confirman que no se ejecutó en PostgreSQL real; solo se hicieron verificaciones equivalentes en SQLite/Python.
-- El SQL contiene 37 sentencias explícitas CREATE INDEX, mientras README y Checklist mencionan 39 índices. Queda como discrepancia pendiente de reconciliar con el generador y catálogo PostgreSQL.
+- El SQL contiene 37 sentencias `CREATE INDEX` y 2 `CREATE UNIQUE INDEX`, total 39. Coincide con README y Checklist; no hay discrepancia en el conteo.
 
 Se preservó el paquete de SQL y notas de validación en `database/source/design-sql.tar.gz.b64`. Se añadió `database/restore_reference.py` y `database/README.md`. La copia de referencia no debe editarse; migraciones futuras van separadas.
 
