@@ -19,6 +19,8 @@ python -m venv .venv
 # PowerShell: .venv\Scripts\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
+# Para ejecutar las pruebas unitarias:
+pip install -r requirements-dev.txt
 copy .env.example .env
 ~~~
 
@@ -59,6 +61,16 @@ uvicorn app.main:app --reload
 | GET | /api/v1/reservations | Listar reservas, filtros hotel/estado |
 | GET | /api/v1/reservations/{id} | Reserva con habitaciones, huéspedes y asignaciones |
 | POST | /api/v1/reservations | Creación preliminar de reserva y detalles en una transacción |
+
+## Pruebas
+
+Desde la carpeta backend/, después de instalar requirements-dev.txt:
+
+~~~bash
+pytest
+~~~
+
+Se añadieron pruebas unitarias de validación del payload de reservas. Aún deben ejecutarse en un entorno Python configurado; su existencia no significa que hayan pasado.
 
 ## Estado y límites
 
