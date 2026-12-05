@@ -16,6 +16,10 @@ Before planning, coding, reviewing, or answering project questions, the agent MU
 
 If a platform supports Agent Skills, load the matching `SKILL.md` as a skill. Otherwise, read the file as mandatory project instructions. Never assume the platform loaded it automatically.
 
+## Agent profiles
+
+When the runtime supports subagents, use the matching task profiles in `docs/agent-profiles/` and load their required project-local skills. The main agent remains Project Lead. Do not pretend subagents ran when the runtime lacks delegation support.
+
 ## Required specialist routing
 
 | Work | Required project skill |
