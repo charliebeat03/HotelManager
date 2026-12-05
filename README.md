@@ -4,24 +4,29 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 
 ## Estado actual
 
-- Base de datos de referencia: ZIP `HotelManager_Diseno_Base_Datos.zip` (36 tablas, 206 atributos, restricciones y diagramas). Su script `hotelmanager.sql` aún debe ejecutarse en PostgreSQL real.
-- Backend inicial: FastAPI + psycopg 3, con endpoints para consultar hoteles, habitaciones, monedas y reservas, y crear reservas con sus detalles en una transacción.
-- API versionada en `/api/v1`; documentación interactiva en `/docs`.
-- La autenticación, escrituras de reservas, servicios, facturación y pruebas de integración siguen pendientes.
+- Base de datos de referencia: ZIP HotelManager_Diseno_Base_Datos.zip (36 tablas, 206 atributos, restricciones y diagramas, según la documentación del diseño). El SQL original aún debe ejecutarse y validarse en PostgreSQL real.
+- Backend inicial: FastAPI + psycopg 3, con endpoints iniciales para salud, consulta de hoteles, habitaciones, monedas y reservas, además de creación preliminar transaccional de reservas.
+- API versionada en /api/v1; documentación interactiva en /docs.
+- El backend y sus consultas aún no se han validado contra la base PostgreSQL real. No hay autenticación/autorización ni pruebas de integración confirmadas. No desplegar públicamente.
+- Se revisó la actividad del repositorio el 2026-12-05: solo se encontró la rama main, sin Pull Requests listados y sin commits posteriores al 2026-12-01. Consultar el historial para el detalle.
 
 ## Puesta en marcha
 
-Consulta `backend/README.md` para instalar dependencias y conectar PostgreSQL. El SQL completo de referencia está en el ZIP entregado, no en un archivo parcial dentro del repositorio.
+Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. El SQL completo de referencia está en el ZIP entregado, no en un archivo parcial dentro del repositorio.
 
 ## División del equipo
 
 - Responsable principal: infraestructura API, módulos 1 y 2, integración y módulos 4 y 5.
 - Compañero backend: módulos 3 (Empleados y organización) y 6 (Instalaciones, equipamiento y mantenimiento).
-- Compañero frontend: interfaz y consumo del contrato publicado en `docs/CONTRATO_API_FRONTEND.md`.
+- Compañero frontend: interfaz y consumo del contrato publicado en docs/CONTRATO_API_FRONTEND.md.
 
-Documentos importantes:
+## Documentación principal
 
-- `docs/PLAN_TRABAJO_BACKEND.md`: responsabilidades y reglas de integración.
-- `docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md`: prompt listo para la IA del compañero.
-- `docs/DECISIONES_PENDIENTES.md`: decisiones PD-01 a PD-08 aún no confirmadas.
-- `docs/ESTADO_IMPLEMENTACION.md`: avance y próximos pasos.
+- docs/CONTEXTO_CONTINUACION.md: punto de entrada obligatorio para nuevas conversaciones e IAs.
+- docs/TODO_GENERAL.md: lista maestra de tareas de todo el proyecto.
+- docs/HISTORIAL_TRABAJO.md: historial cronológico de avances, validaciones y pendientes.
+- docs/PLAN_TRABAJO_BACKEND.md: responsabilidades y reglas de integración.
+- docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md: prompt listo para la IA del compañero backend.
+- docs/DECISIONES_PENDIENTES.md: decisiones PD-01 a PD-08 aún no confirmadas.
+- docs/ESTADO_IMPLEMENTACION.md: avance real y próximos pasos.
+- docs/CONTRATO_API_FRONTEND.md: contrato inicial, provisional hasta validación con PostgreSQL.
