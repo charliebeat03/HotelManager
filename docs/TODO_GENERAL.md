@@ -1,6 +1,6 @@
 # TODO general del proyecto HotelManager
 
-Este documento es la lista maestra de trabajo. No sustituye los documentos técnicos de cada módulo. Actualizar las casillas al cerrar tareas y registrar decisiones o cambios relevantes en `docs/HISTORIAL_TRABAJO.md`.
+Este documento es la lista maestra de trabajo. No sustituye los documentos técnicos de cada módulo. Actualizar las casillas al cerrar tareas y registrar decisiones o cambios relevantes en docs/HISTORIAL_TRABAJO.md.
 
 ## Cómo interpretar los estados
 
@@ -13,11 +13,13 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 0. Organización y control del proyecto
 
-- [x] Crear repositorio y rama principal `main`.
+- [x] Crear repositorio y rama principal main.
 - [x] Documentar la división de responsabilidades entre los tres integrantes.
 - [x] Definir integración de cambios de compañeros mediante Pull Request.
 - [x] Crear contrato inicial para el frontend.
 - [x] Crear prompt de contexto para la IA del compañero backend.
+- [x] Crear prompt de contexto para la IA del compañero frontend.
+- [x] Crear plantilla de Pull Request con checklist de pruebas e integración.
 - [x] Crear registro histórico y guía de continuidad entre chats.
 - [x] Crear esta lista maestra TODO.
 - [ ] Confirmar que ambos compañeros aceptaron sus responsabilidades.
@@ -30,12 +32,12 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Recuperar el ZIP original de diseño como fuente verificable del SQL.
 - [ ] Revisar el SQL original completo, datos de prueba, pruebas negativas, diccionario y diagramas.
 - [ ] Crear una instancia/base PostgreSQL vacía para validación.
-- [ ] Instalar/verificar la extensión `btree_gist`.
-- [ ] Ejecutar `hotelmanager.sql` con detención ante el primer error.
+- [ ] Instalar/verificar la extensión btree_gist.
+- [ ] Ejecutar hotelmanager.sql con detención ante el primer error.
 - [ ] Registrar versión de PostgreSQL, entorno y resultado de ejecución.
-- [ ] Ejecutar `datos_prueba.sql`.
-- [ ] Ejecutar `consultas_prueba.sql` y guardar resultados.
-- [ ] Ejecutar `pruebas_restricciones.sql` y comprobar cada restricción.
+- [ ] Ejecutar datos_prueba.sql.
+- [ ] Ejecutar consultas_prueba.sql y guardar resultados.
+- [ ] Ejecutar pruebas_restricciones.sql y comprobar cada restricción.
 - [ ] Comparar tablas, columnas, PK, FK, UNIQUE, CHECK, EXCLUDE, índices, vistas, funciones y triggers contra el diccionario.
 - [ ] Resolver discrepancias entre SQL, documentación y consultas del backend.
 - [ ] Decidir cómo versionar el esquema validado dentro del repositorio sin perder la trazabilidad del ZIP.
@@ -48,7 +50,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Configurar variables de entorno mediante Pydantic Settings.
 - [x] Crear pool compartido de psycopg 3 con filas tipo diccionario.
 - [x] Crear endpoint de salud.
-- [x] Crear router versionado bajo `/api/v1`.
+- [x] Crear router versionado bajo /api/v1.
 - [ ] Verificar arranque real de la aplicación en Python 3.11+.
 - [ ] Verificar conexión real contra PostgreSQL validado.
 - [ ] Revisar CORS para desarrollo y despliegue.
@@ -79,7 +81,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Endpoint inicial de detalle de reserva con habitaciones, huéspedes y asignaciones.
 - [x] Modelo Pydantic preliminar para crear reserva.
 - [x] Endpoint preliminar de creación transaccional de reserva y detalles.
-- [ ] Verificar cada tabla, columna, FK y restricción asumida por `reservations.py` contra el SQL real.
+- [ ] Verificar cada tabla, columna, FK y restricción asumida por reservations.py contra el SQL real.
 - [ ] Verificar reglas de cliente persona/empresa y creación/selección de persona.
 - [ ] Implementar CRUD/búsqueda de personas y clientes.
 - [ ] Validar titularidad, asignaciones huésped-habitación y duplicados.
@@ -102,12 +104,12 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Añadir filtros, paginación y validaciones.
 - [ ] Añadir schemas, servicios/repositorios y pruebas.
 - [ ] Documentar endpoints y payloads.
-- [ ] Abrir PR hacia `main`.
+- [ ] Abrir PR hacia main.
 - [ ] Revisar PR y resolver conflictos antes de integrar.
 
 ## 6. Backend módulo 4: servicios y tarifas (responsable principal)
 
-- [ ] Revisar tablas `categoria_servicio`, `servicio`, `hotel_servicio`, `tarifa_servicio`, `solicitud_servicio`.
+- [ ] Revisar tablas categoria_servicio, servicio, hotel_servicio, tarifa_servicio, solicitud_servicio.
 - [ ] Implementar catálogo de categorías y servicios.
 - [ ] Implementar disponibilidad de servicios por hotel.
 - [ ] Implementar tarifas y vigencias.
@@ -117,7 +119,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 7. Backend módulo 5: facturación y pagos (responsable principal)
 
-- [ ] Revisar tablas `metodo_pago`, `factura`, `detalle_factura`, `pago`.
+- [ ] Revisar tablas metodo_pago, factura, detalle_factura, pago.
 - [ ] Implementar métodos de pago.
 - [ ] Implementar emisión/consulta de facturas y detalles.
 - [ ] Implementar registro y consulta de pagos.
@@ -140,13 +142,13 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Validar exclusividad de ubicación y elemento afectado.
 - [ ] Añadir schemas, servicios/repositorios y pruebas.
 - [ ] Documentar endpoints y payloads.
-- [ ] Abrir PR hacia `main`.
+- [ ] Abrir PR hacia main.
 - [ ] Revisar PR y resolver conflictos antes de integrar.
 
 ## 9. Frontend (compañero frontend)
 
 - [ ] Confirmar framework, estructura y comandos del frontend.
-- [ ] Configurar `VITE_API_BASE_URL` por entorno.
+- [ ] Configurar VITE_API_BASE_URL por entorno.
 - [ ] Crear cliente HTTP común y manejo central de errores.
 - [ ] Implementar navegación y layout general.
 - [ ] Implementar selección de hotel/contexto de hotel.
@@ -195,7 +197,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 12. Decisiones de negocio pendientes
 
-Resolver y registrar en `docs/DECISIONES_PENDIENTES.md`:
+Resolver y registrar en docs/DECISIONES_PENDIENTES.md:
 
 - [ ] PD-01: fechas comunes o independientes por habitación en una reserva.
 - [ ] PD-02: anticipos, sobrepagos, propinas y política de cobro.
