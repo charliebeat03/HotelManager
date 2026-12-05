@@ -1,5 +1,7 @@
 from uuid import uuid4
 
+import pytest
+
 
 from app.db import pool
 
@@ -137,3 +139,52 @@ def test_postgresql_schema_matches_documented_object_counts():
         "triggers": 8,
         "views": 4,
     }
+
+
+def test_reservation_rejects_room_from_another_hotel(api_client):
+    with pool.connection() as conn:
+        source = conn.execute(
+            """
+            SELECT hm.id_hotel, hm.id_moneda,
+                   (SELECT id_habitacion FROM habitacion other_room
+                    WHERE other_room.id_hotel <> hm.id_hotel
+                    ORDER BY other_room.id_habitacion LIMIT 1) AS foreign_room_id,
+                   (SELECT id_cliente FROM cliente ORDER BY id_cliente LIMIT 1) AS id_cliente,
+                   (SELECT id_persona FROM persona ORDER BY id_persona LIMIT 1) AS id_persona
+            FROM hotel_moneda hm
+            WHERE EXISTS (
+                SELECT 1 FROM habitacion other_room
+                WHERE other_room.id_hotel <> hm.id_hotel
+            )
+            ORDER BY hm.id_hotel
+            LIMIT 1
+            """
+        ).fetchone()
+
+    if source is None:
+        pytest.skip("Los datos de prueba no incluyen habitaciones en hoteles distintos")
+
+    payload = {
+        "id_hotel": source["id_hotel"],
+        "id_cliente": source["id_cliente"],
+        "id_moneda": source["id_moneda"],
+        "codigo_reserva": f"XHOTEL{uuid4().hex[:12]}",
+        "rooms": [
+            {
+                "id_habitacion": source["foreign_room_id"],
+                "fecha_entrada": "2099-02-01",
+                "fecha_salida": "2099-02-03",
+                "precio_noche_acordado": "1.00",
+            }
+        ],
+        "guests": [{"id_persona": source["id_persona"], "es_titular": True}],
+        "assignments": [
+            {
+                "id_habitacion": source["foreign_room_id"],
+                "id_persona": source["id_persona"],
+            }
+        ],
+    }
+
+    response = api_client.post("/api/v1/reservations", json=payload)
+    assert response.status_code == 422, response.text
