@@ -37,7 +37,7 @@ psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restor
 psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restored/datos_prueba.sql
 ~~~
 
-Los archivos restaurados son la copia de referencia original. No los edites para cambios de esquema: las migraciones aprobadas deben ir en database/migrations/. El README original indica que la ejecución PostgreSQL real sigue pendiente.
+Los archivos restaurados son la copia de referencia original. No los edites para cambios de esquema: las migraciones aprobadas deben ir en database/migrations/. La ejecución automatizada del 2026-12-05 en PostgreSQL 16 completó esquema, seed, consultas y pruebas negativas.
 
 ## Iniciar API
 
@@ -69,14 +69,14 @@ uvicorn app.main:app --reload
 Desde la carpeta backend/, después de instalar requirements-dev.txt:
 
 ~~~bash
-pytest
+python -m pytest
 ~~~
 
-Se añadieron pruebas unitarias de validación del payload de reservas. Aún deben ejecutarse en un entorno Python configurado; su existencia no significa que hayan pasado.
+La CI PostgreSQL registró 19 pruebas aprobadas. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema. La suite incluye validación Pydantic, rutas de hoteles y flujo transaccional de reservas.
 
 ## Estado y límites
 
-Esta es una primera base de API, no el backend completo. El POST de reservas ya existe como implementación preliminar, pero no está validado contra PostgreSQL real. Todavía faltan edición/cancelación de reservas, CRUD de personas/clientes, tarifas, servicios, facturación y pagos, así como los módulos 3 y 6 asignados al compañero.
+Esta es una primera base de API, no el backend completo. Los endpoints actuales de lectura y el flujo básico de creación de reservas se validaron en CI contra PostgreSQL 16, incluida la exclusión de solapamientos y rollback. Todavía faltan edición/cancelación de reservas, CRUD de personas/clientes, tarifas, servicios, facturación y pagos, así como los módulos 3 y 6 asignados al compañero.
 
 No se debe exponer públicamente ni conectar a producción hasta añadir autenticación/autorización y pruebas.
 
