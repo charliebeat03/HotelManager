@@ -58,8 +58,10 @@ Registro cronológico de cambios y acuerdos verificables. El historial resume qu
 
 - Se comprobaron ramas y PR mediante GitHub.
 - Se leyeron los documentos y archivos de código actuales.
-- No se ejecutaron pruebas Python ni SQL en esta iteración.
-- No se modificó código funcional del backend.
+- Se añadieron backend/requirements-dev.txt y backend/tests/test_reservation_schemas.py para probar validaciones Pydantic sin depender de PostgreSQL.
+- Se documentó cómo instalar dependencias de desarrollo y ejecutar pytest.
+- Las pruebas se escribieron, pero no se ejecutaron en esta sesión; no se afirma que pasen.
+- No se modificó la lógica funcional del backend.
 
 ### Commits documentales de esta iteración
 
@@ -69,6 +71,12 @@ Registro cronológico de cambios y acuerdos verificables. El historial resume qu
 - Prompt IA frontend: [7ed0e34](https://github.com/charliebeat03/HotelManager/commit/7ed0e34f730ce865724093809d8ebf8d53e8ab2e).
 - Plantilla de Pull Request: [b6feb96](https://github.com/charliebeat03/HotelManager/commit/b6feb96769c737ae5bba264c786ce62e15c42038).
 - También se actualizaron README, estado de implementación, plan de backend, README backend y contrato frontend.
+
+### Commits adicionales de pruebas y documentación
+
+- Dependencias de desarrollo: [6d49d71](https://github.com/charliebeat03/HotelManager/commit/6d49d713e3fd596fcde3d080a4b18840c5c9f7af).
+- Pruebas de validación de reservas: [f27e290](https://github.com/charliebeat03/HotelManager/commit/f27e29066ce4aed2c76210f669446a6e7ba6644b).
+- Instrucciones de pruebas: [5bf8208](https://github.com/charliebeat03/HotelManager/commit/5bf820877bf9739973a004012d24e45e730878cd).
 
 ### Próximo trabajo
 
