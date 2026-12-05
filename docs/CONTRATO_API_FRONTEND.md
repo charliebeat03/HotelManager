@@ -18,6 +18,11 @@ Todas las respuestas son JSON. La documentación OpenAPI de desarrollo estará e
 
 ### Hoteles
 
+- `GET /hotels/{id}/rooms`: devuelve 404 si el hotel no existe; devuelve `[]` si el hotel existe y no tiene habitaciones.
+- `GET /hotels/{id}/currencies`: devuelve 404 si el hotel no existe; devuelve `[]` si existe y no tiene monedas habilitadas.
+
+
+
 - GET /hotels?active=true|false&limit=50&offset=0
 - GET /hotels/{hotelId}
 - GET /hotels/{hotelId}/rooms?state=DISPONIBLE
