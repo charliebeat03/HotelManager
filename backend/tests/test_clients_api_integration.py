@@ -1,16 +1,7 @@
 from uuid import uuid4
 
-import pytest
-from fastapi.testclient import TestClient
 
 from app.db import pool
-from app.main import app
-
-
-@pytest.fixture(scope="session")
-def api_client():
-    with TestClient(app) as client:
-        yield client
 
 
 def test_create_search_and_read_person_client(api_client):
