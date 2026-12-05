@@ -111,7 +111,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Validar duplicados de huéspedes/habitaciones y pertenencia de asignaciones en payload Pydantic.
 - [x] Rechazar habitación de otro hotel en reserva.
 - [ ] Validar capacidad máxima de habitación según decisión PD-06.
-- [ ] Verificar conflictos de disponibilidad concurrentes en PostgreSQL real.
+- [x] Verificar conflictos de disponibilidad concurrentes en PostgreSQL real con dos conexiones simultáneas.
 - [ ] Aclarar estados y ciclo de vida de una reserva.
 - [ ] Implementar modificación/cancelación de reservas con reglas auditables.
 - [ ] Resolver decisiones PD-01 y PD-08 antes de cambiar el modelo de fechas/tramos.
