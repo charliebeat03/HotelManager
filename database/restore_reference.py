@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import base64
 import io
+import hashlib
 import tarfile
 from pathlib import Path
 
@@ -13,6 +14,15 @@ EXPECTED = {
     "pruebas_restricciones.sql",
     "README.md",
     "Checklist_Validacion.md",
+}
+
+EXPECTED_SHA256 = {
+    "hotelmanager.sql": "1c45e4aed93ce36b9452ebb3ee4ce73a0589522811e1cf517be7d111c5876aea",
+    "datos_prueba.sql": "2d548eea3868da70ba8cd3403293799e1e143b2a0017158966081cac99957283",
+    "consultas_prueba.sql": "1d72da26b02bc8fb989bcbcce23ae629e543b689ac491d9a92b0cf7afabee7cc",
+    "pruebas_restricciones.sql": "2d97b98fce8f45623ffd328dcaab18db131e793be18f19d0095cabf7e10903c0",
+    "README.md": "5a6244dfc500afe98ca74204c2d7f351f045b0f992eefa88e869579da6ff8f5c",
+    "Checklist_Validacion.md": "67a72bd685942b759785668e766b9c72be2b2ac13f98474e3c1a37d7aac0a28d",
 }
 
 
@@ -33,7 +43,11 @@ def restore(archive_b64: Path, output_dir: Path) -> list[Path]:
             source = archive.extractfile(member)
             if source is None:
                 raise ValueError(f"No se pudo leer {name}")
-            target.write_bytes(source.read())
+            data = source.read()
+            digest = hashlib.sha256(data).hexdigest()
+            if digest != EXPECTED_SHA256[name]:
+                raise ValueError(f"SHA-256 no coincide para {name}: {digest}")
+            target.write_bytes(data)
             restored.append(target)
     return restored
 
