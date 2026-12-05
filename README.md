@@ -26,6 +26,7 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La 
 - .agents/skills/: skills locales especializadas para líder, base de datos, backend, frontend, UI/UX, QA, seguridad y documentación.
 - docs/architecture/BACKEND_BASELINE_DESIGN.md: diseño de agentes y backend.
 - docs/architecture/CLIENTS_API_DESIGN.md: diseño del módulo de clientes.
+- database/design-reference/VALIDACION_DICCIONARIO.md: comparación del diccionario y modelos DBML/Mermaid contra SQL.
 - docs/superpowers/plans/2026-12-05-backend-baseline.md: plan de validación y mejoras.
 - docs/CONTEXTO_CONTINUACION.md: punto de entrada obligatorio para nuevas conversaciones e IAs.
 - docs/TODO_GENERAL.md: lista maestra de tareas de todo el proyecto.
