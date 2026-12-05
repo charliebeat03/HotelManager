@@ -99,7 +99,8 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Modelo Pydantic preliminar para crear reserva.
 - [x] Endpoint preliminar de creación transaccional de reserva y detalles.
 - [x] Verificar flujo básico de creación y detalle en PostgreSQL, incluidas FK y EXCLUDE para habitación solapada.
-- [ ] Verificar reglas de cliente persona/empresa y creación/selección de persona.
+- [x] Documentar regla persona/empresa exclusiva según `ck_cli_un_tipo`.
+- [ ] Verificar en CI creación de persona/empresa y rollback por FK.
 - [ ] Implementar CRUD/búsqueda de personas y clientes.
 - [ ] Validar titularidad, asignaciones huésped-habitación y duplicados.
 - [ ] Validar capacidad máxima de habitación según decisión PD-06.
