@@ -189,10 +189,11 @@ Se añadieron ocho skills locales y ocho perfiles de agentes especializados. El 
 
 ### Evidencia CI final de esta iteración
 
-- Workflow: [GitHub Actions 47570973447](https://github.com/charliebeat03/HotelManager/actions/runs/47570973447).
-- Commit de código validado: [a47d9dad](https://github.com/charliebeat03/HotelManager/commit/a47d9dada9c732f383d3fc0c9623e308083f76b0).
+- Workflow: [GitHub Actions 47571379329](https://github.com/charliebeat03/HotelManager/actions/runs/47571379329).
+- Commit de código/configuración validado: [1c589cd7](https://github.com/charliebeat03/HotelManager/commit/1c589cd7444cc328ca27b8c78510cd661c5114c0).
 - Resultado: **36 pruebas Python aprobadas**, además de esquema, seed, consultas y pruebas negativas PostgreSQL.
 - Python 3.12 y PostgreSQL 16.
+- Validador de skills: OK, 8 skills, 8 perfiles y ambos prompts enlazados.
 - La prueba concurrente con dos conexiones independientes permite solo una reserva y rechaza la otra con 409.
 
 ### Commits funcionales relevantes
