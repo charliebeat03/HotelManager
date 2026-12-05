@@ -70,3 +70,55 @@ HTTP 201 devuelve el encabezado de la reserva; HTTP 409 se usa para conflictos d
 - El frontend debe contemplar errores de red, carga y listas vacías.
 - No hay autenticación todavía. Mantener las pantallas de administración fuera de un despliegue público hasta que se implemente.
 - Los nombres de campos siguen el esquema SQL esperado (snake_case), sujeto a cotejo con la fuente real.
+
+
+## Clientes y personas (módulo 2, implementación inicial)
+
+Estos endpoints se implementaron usando las tablas verificadas `cliente`, `persona` y `empresa`. La CI PostgreSQL debe pasar para confirmar su integración.
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/api/v1/clients` | Listar clientes; filtros `q`, `tipo_cliente`, `limit`, `offset` |
+| GET | `/api/v1/clients/{id_cliente}` | Detalle del cliente y su persona/empresa |
+| POST | `/api/v1/clients` | Crear cliente persona o empresa en una transacción |
+
+`POST /clients` persona:
+
+~~~json
+{
+  "tipo_cliente": "PERSONA",
+  "persona": {
+    "nombres": "Ana",
+    "apellidos": "Pérez",
+    "tipo_documento": "PASAPORTE",
+    "numero_documento": "X123456",
+    "fecha_nacimiento": "1990-04-12",
+    "id_pais_nacionalidad": 1,
+    "email": "ana@example.org",
+    "telefono": "+5350000000"
+  }
+}
+~~~
+
+`POST /clients` empresa:
+
+~~~json
+{
+  "tipo_cliente": "EMPRESA",
+  "empresa": {
+    "razon_social": "Ejemplo Hotel Services S.A.",
+    "identificador_fiscal": "FISCAL-001",
+    "email": "contact@example.org",
+    "telefono": "+5350000000",
+    "direccion": "Calle 1",
+    "id_ciudad": 1
+  }
+}
+~~~
+
+- Los dos tipos son excluyentes; no enviar ambos bloques.
+- `tipo_documento`: DNI, PASAPORTE, NIE, CARNE_IDENTIDAD, OTRO.
+- `id_pais_nacionalidad` e `id_ciudad` son opcionales y deben ser IDs positivos existentes.
+- Respuesta POST: `id_cliente`, `tipo_cliente`, `fecha_registro`, `id_persona`, `id_empresa`.
+- 201: creado. 409: documento/identificador duplicado o referencia FK inválida. 422: payload inválido. 404: cliente inexistente en detalle.
+- El borrado de clientes/personas no se expone; el diseño protege referencias históricas mediante FK RESTRICT.
