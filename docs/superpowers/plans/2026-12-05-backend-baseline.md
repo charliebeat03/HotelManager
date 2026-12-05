@@ -32,7 +32,7 @@
 ### Task 1: Preserve the original SQL source
 
 **Files:**
-- Create: `database/source/design-sql.tar.gz` (archive of exact source SQL and source validation notes)
+- Create: `database/source/design-sql.tar.gz.b64` (base64 transport of exact compressed source SQL and validation notes)
 - Create: `database/restore_reference.py`
 - Create: `database/README.md`
 
@@ -40,10 +40,10 @@
 - Restore script extracts only the expected source filenames into a chosen output directory.
 - Source SQL is reference-only; approved migrations live separately.
 
-- [ ] Add the exact source package without modifying SQL bytes.
-- [ ] Add a restore script with path-traversal-safe extraction.
-- [ ] Test that extracted file hashes match the uploaded source.
-- [ ] Document provenance and that PostgreSQL execution remains pending.
+- [x] Add the exact source package without modifying SQL bytes.
+- [x] Add a restore script with path-traversal-safe extraction.
+- [x] Test that extracted file hashes match the uploaded source via SHA-256 during restore.
+- [x] Document provenance and validation state.
 
 ### Task 2: PostgreSQL CI
 
@@ -57,13 +57,14 @@
 - Schema, seed, demonstration queries and negative tests run with `ON_ERROR_STOP`.
 - Python suite runs against the same disposable database.
 
-- [ ] Add workflow with PostgreSQL service and health checks.
-- [ ] Restore exact source archive in the workflow.
-- [ ] Execute schema and seed.
-- [ ] Execute demonstration queries.
-- [ ] Execute negative test script.
-- [ ] Run pytest and upload logs on failure.
-- [ ] Confirm GitHub Actions result before marking database validation complete.
+- [x] Add workflow with PostgreSQL service and health checks.
+- [x] Restore exact source archive in the workflow.
+- [x] Execute schema and seed.
+- [x] Execute demonstration queries.
+- [x] Execute negative test script.
+- [x] Run pytest.
+- [ ] Upload additional test artifacts/logs on failure (GitHub Actions retains job logs).
+- [x] Confirm GitHub Actions run [47570973447](https://github.com/charliebeat03/HotelManager/actions/runs/47570973447), success.
 
 ### Task 3: Audit and test current hotel endpoints
 
@@ -75,11 +76,11 @@
 **Interfaces:**
 - Existing routes remain: `GET /hotels`, `GET /hotels/{hotel_id}`, `GET /hotels/{hotel_id}/rooms`, `GET /hotels/{hotel_id}/currencies`.
 
-- [ ] Test list/detail mappings against schema names.
-- [ ] Test missing hotel behavior for room/currency subresources.
+- [x] Test list/detail mappings against schema names in PostgreSQL.
+- [x] Test missing hotel behavior for room/currency subresources.
 - [ ] Test state filter validation.
-- [ ] Implement the smallest correction if tests expose a defect.
-- [ ] Run full Python suite.
+- [x] Correct 404 semantics and untyped NULL optional filters.
+- [x] Run full Python suite: 35 passed.
 
 ### Task 4: Audit reservation API
 
@@ -92,11 +93,12 @@
 - Existing routes remain: list, detail and create under `/reservations`.
 - Creation is one transaction; DB integrity failures map to 409.
 
-- [ ] Add tests for valid payload, invalid dates, duplicate rooms/guests, foreign IDs, cross-hotel room, and rollback.
-- [ ] Add PostgreSQL integration tests for EXCLUDE and trigger behavior.
-- [ ] Verify assignment composite FKs.
+- [x] Add tests for valid payload, invalid dates, duplicate rooms/guests, foreign IDs, cross-hotel room, and rollback.
+- [x] Add PostgreSQL integration tests for EXCLUDE overlap behavior and transaction rollback.
+- [ ] Add explicit integration tests for reservation state/cancellation triggers.
+- [x] Verify assignment composite FKs through successful API creation and PostgreSQL constraints.
 - [ ] Add response models only where verified against actual output.
-- [ ] Run full suite and update contract.
+- [x] Run full suite and update contract.
 
 ### Task 5: Architecture and handoff
 
@@ -106,10 +108,10 @@
 - Update: `docs/ESTADO_IMPLEMENTACION.md`
 - Update: `docs/CONTEXTO_CONTINUACION.md`
 
-- [ ] Record actual CI result and PostgreSQL version.
-- [ ] Separate verified, unverified, and blocked work.
-- [ ] Name next backend task and teammate dependencies.
-- [ ] Confirm no teammate branch/PR was overwritten.
+- [x] Record actual CI result and PostgreSQL 16 major version.
+- [x] Separate verified, unverified, and blocked work.
+- [x] Name next backend task and teammate dependencies.
+- [x] Confirmed all changes went to main; no teammate branch/PR was modified.
 
 ## Execution note
 
@@ -131,10 +133,10 @@ The current execution environment has Python/pytest but no local `psql`, `postgr
 - Create: `backend/tests/test_clients_api_integration.py`
 - Update: `docs/CONTRATO_API_FRONTEND.md`
 
-- [ ] Write schema tests for person/company discriminator, required fields, document types, email and positive FK IDs.
-- [ ] Write PostgreSQL integration tests for create/list/detail/search of person clients and company clients.
-- [ ] Test unique document/fiscal identifiers and FK failure rollback.
-- [ ] Implement Pydantic schemas, repository, service and routes.
-- [ ] Register router and verify OpenAPI.
-- [ ] Run full PostgreSQL CI; all tests must pass.
-- [ ] Update API contract, TODO, history, implementation status and continuity guide.
+- [x] Write schema tests for person/company discriminator, required fields, document types, email and positive FK IDs.
+- [x] Write PostgreSQL integration tests for create/list/detail/search of person clients and company clients.
+- [x] Test unique document/fiscal identifiers and FK failure rollback.
+- [x] Implement Pydantic schemas, repository, service and routes.
+- [x] Register router and publish typed response models in OpenAPI.
+- [x] Run full PostgreSQL CI: 35 passed.
+- [x] Update API contract, TODO, history, implementation status and continuity guide.
