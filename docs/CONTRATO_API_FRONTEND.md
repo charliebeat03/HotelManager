@@ -74,7 +74,7 @@ HTTP 201 devuelve el encabezado de la reserva; HTTP 409 se usa para conflictos d
 
 ## Clientes y personas (módulo 2, implementación inicial)
 
-Estos endpoints se implementaron usando las tablas verificadas `cliente`, `persona` y `empresa`. La CI PostgreSQL debe pasar para confirmar su integración.
+Estos endpoints se implementaron usando las tablas verificadas `cliente`, `persona` y `empresa`. El contrato usa modelos de respuesta Pydantic tipados y la suite PostgreSQL incluye creación, búsqueda, detalle, duplicados y rollback.
 
 | Método | Ruta | Descripción |
 |---|---|---|
@@ -122,3 +122,30 @@ Estos endpoints se implementaron usando las tablas verificadas `cliente`, `perso
 - Respuesta POST: `id_cliente`, `tipo_cliente`, `fecha_registro`, `id_persona`, `id_empresa`.
 - 201: creado. 409: documento/identificador duplicado o referencia FK inválida. 422: payload inválido. 404: cliente inexistente en detalle.
 - El borrado de clientes/personas no se expone; el diseño protege referencias históricas mediante FK RESTRICT.
+
+
+Respuesta GET de un cliente persona (la clave `empresa` es null):
+
+~~~json
+{
+  "id_cliente": 15,
+  "tipo_cliente": "PERSONA",
+  "fecha_registro": "2026-12-05",
+  "persona": {
+    "id_persona": 42,
+    "nombres": "Ana",
+    "apellidos": "Pérez",
+    "tipo_documento": "PASAPORTE",
+    "numero_documento": "X123456",
+    "fecha_nacimiento": null,
+    "id_pais_nacionalidad": null,
+    "email": "ana@example.org",
+    "telefono": null
+  },
+  "empresa": null
+}
+~~~
+
+La respuesta de empresa usa `persona: null` y un objeto `empresa` con `id_empresa`, `razon_social`, `identificador_fiscal`, `email`, `telefono`, `direccion` e `id_ciudad`.
+
+La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_registro`, `id_persona` e `id_empresa`.
