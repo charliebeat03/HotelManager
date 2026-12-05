@@ -49,7 +49,7 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - Configuración mediante variables de entorno en backend/app/core/config.py.
 - Frontend debe usar VITE_API_BASE_URL.
 - La fuente SQL original y scripts de validación están preservados en `database/source/design-sql.tar.gz.b64`; restaurar con `python database/restore_reference.py`.
-- El SQL se ejecutó con éxito en PostgreSQL 16 de GitHub Actions. La CI corrió esquema, seed, consultas, pruebas negativas y 35 pruebas Python.
+- El SQL se ejecutó con éxito en PostgreSQL 16 de GitHub Actions. La CI corrió esquema, seed, consultas, pruebas negativas y 36 pruebas Python.
 - La CI verifica 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
 - El paquete de referencia tiene manifiesto SHA-256; la copia restaurada se valida antes de ejecutar.
 - `database/design-reference/VALIDACION_DICCIONARIO.md` registra la comparación del diccionario: 206/206 atributos y tipos/tamaños coinciden; SQL, DBML y Mermaid tienen 36 tablas; quedan por revisar restricciones individualmente.
@@ -85,10 +85,12 @@ En main hay estructura FastAPI, configuración, pool PostgreSQL, health check, l
 
 Validación registrada en GitHub Actions:
 - PostgreSQL 16: esquema, datos de prueba, consultas y pruebas negativas finalizaron correctamente.
-- 35 pruebas Python pasaron en GitHub Actions run [47570973447](https://github.com/charliebeat03/HotelManager/actions/runs/47570973447).
+- 36 pruebas Python pasaron en GitHub Actions run [47571379329](https://github.com/charliebeat03/HotelManager/actions/runs/47571379329).
 - TestClient comprobó arranque/lifespan, conexión health, consultas de hoteles/habitaciones/monedas/reservas, creación/detalle de reserva, rechazo de solapamiento y rollback de escritura parcial.
 - El módulo de clientes incluye schemas Pydantic, repository, service, GET listado/búsqueda, GET detalle y POST persona/empresa, con respuestas tipadas.
 - Se probaron creación, búsqueda, detalle, duplicados de documento/identificador, rollback por FK y rechazo de habitaciones de otro hotel.
+- Prueba concurrente: dos conexiones intentan reservar la misma habitación/fechas; solo una tiene éxito y la otra recibe 409.
+- La CI valida 8 skills locales, 8 perfiles y ambos prompts de compañeros.
 - Se verificaron los conteos de objetos principales del esquema.
 - Los filtros opcionales que pasaban NULL sin tipo explícito se reescribieron con cláusulas SQL estáticas y parámetros enlazados.
 - Se corrigió la semántica 404 para subrecursos de hotel inexistente.
@@ -127,11 +129,10 @@ La CI valida el alcance probado, no convierte el backend completo en producto te
 4. Añadir prueba de concurrencia simultánea y revisar funciones/triggers financieros.
 
 **Bloque B: completar módulos 1 y 2**
-1. Añadir prueba de concurrencia real para dos reservas simultáneas de la misma habitación.
-2. Implementar tarifas de habitaciones y disponibilidad.
-3. Completar ciclo de vida de reservas, cancelación y auditoría.
-4. Añadir actualización de clientes solo si el alcance académico lo requiere.
-5. Mantener tests PostgreSQL y contrato OpenAPI actualizados.
+1. Implementar tarifas de habitaciones y disponibilidad.
+2. Completar ciclo de vida de reservas, cancelación y auditoría.
+3. Añadir actualización de clientes solo si el alcance académico lo requiere.
+4. Mantener tests PostgreSQL y contrato OpenAPI actualizados.
 
 **Bloque C: completar el producto**
 1. Completar reservas y ciclo de vida.
