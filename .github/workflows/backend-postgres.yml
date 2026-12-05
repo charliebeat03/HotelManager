@@ -1,0 +1,71 @@
+name: Backend PostgreSQL validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - "database/**"
+      - ".github/workflows/backend-postgres.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "database/**"
+      - ".github/workflows/backend-postgres.yml"
+  workflow_dispatch:
+
+jobs:
+  backend-postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hotelmanager
+          POSTGRES_PASSWORD: hotelmanager_test
+          POSTGRES_DB: hotelmanager_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U hotelmanager -d hotelmanager_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://hotelmanager:hotelmanager_test@localhost:5432/hotelmanager_test
+      APP_ENV: test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+
+      - name: Install backend dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+          pip install -r backend/requirements-dev.txt
+
+      - name: Restore exact SQL source files
+        run: python database/restore_reference.py --output-dir database/source/restored
+
+      - name: Apply schema
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/hotelmanager.sql
+
+      - name: Load test data
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/datos_prueba.sql
+
+      - name: Run demonstration queries
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/consultas_prueba.sql
+
+      - name: Run negative constraint tests
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/pruebas_restricciones.sql
+
+      - name: Run Python unit tests
+        working-directory: backend
+        run: pytest -q
