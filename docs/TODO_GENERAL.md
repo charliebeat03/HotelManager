@@ -18,6 +18,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Enlazar las skills obligatorias en los prompts de los dos compañeros.
 - [x] Preservar el paquete SQL de referencia original y utilidad de restauración.
 - [x] Añadir workflow CI con servicio PostgreSQL para validar esquema y scripts.
+- [x] Añadir validador estructural de skills/perfiles/prompts y ejecutarlo en CI.
 - [ ] Probar las skills con agentes independientes y registrar resultados.
 - [x] Revisar la ejecución de GitHub Actions PostgreSQL: esquema, seed, consultas, pruebas negativas y 35 pruebas Python aprobadas.
 
