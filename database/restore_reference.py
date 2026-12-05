@@ -41,7 +41,7 @@ def restore(archive_b64: Path, output_dir: Path) -> list[Path]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Restaura los SQL originales de HotelManager.")
     parser.add_argument("--output-dir", type=Path, default=Path("database/source/restored"))
-    parser.add_argument("--archive", type=Path, default=Path("database/source/design-sql.tar.gz.b64"))
+    parser.add_argument("--archive", type=Path, default=Path("database/source/design-sql.part1.b64"))
     args = parser.parse_args()
     for path in restore(args.archive, args.output_dir):
         print(path)
