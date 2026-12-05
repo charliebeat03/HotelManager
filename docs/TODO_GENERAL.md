@@ -20,7 +20,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Añadir workflow CI con servicio PostgreSQL para validar esquema y scripts.
 - [x] Añadir validador estructural de skills/perfiles/prompts y ejecutarlo en CI.
 - [ ] Probar las skills con agentes independientes y registrar resultados.
-- [x] Revisar la ejecución de GitHub Actions PostgreSQL: esquema, seed, consultas, pruebas negativas y 35 pruebas Python aprobadas.
+- [x] Revisar la ejecución de GitHub Actions PostgreSQL: esquema, seed, consultas, pruebas negativas y 36 pruebas Python aprobadas.
 
 - [x] Crear repositorio y rama principal main.
 - [x] Documentar la división de responsabilidades entre los tres integrantes.
@@ -116,7 +116,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Implementar modificación/cancelación de reservas con reglas auditables.
 - [ ] Resolver decisiones PD-01 y PD-08 antes de cambiar el modelo de fechas/tramos.
 - [x] Añadir pruebas de integración de creación, detalle, solapamiento y rollback.
-- [ ] Añadir prueba concurrente real con dos conexiones intentando reservar la misma habitación.
+- [x] Añadir prueba concurrente real con dos conexiones intentando reservar la misma habitación; solo una transacción puede confirmarse.
 - [x] Revisar códigos HTTP y mensajes de error en los flujos probados; ampliar casos de error por módulo.
 - [x] Actualizar `docs/CONTRATO_API_FRONTEND.md` para hoteles, reservas y clientes validados en CI.
 
