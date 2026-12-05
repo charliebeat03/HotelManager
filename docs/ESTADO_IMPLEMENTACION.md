@@ -11,6 +11,7 @@
 - Workflow `.github/workflows/backend-postgres.yml` ejecutó con éxito esquema, datos, consultas, pruebas negativas y pytest con PostgreSQL 16.
 - El paquete SQL restaurado pasó la verificación SHA-256 de sus seis archivos.
 - La CI verificó 36 tablas, 206 columnas de tablas base, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
+- El diccionario Excel y SQL coinciden en 206/206 nombres de atributos y tipos/tamaños. SQL, DBML y Mermaid coinciden en sus 36 tablas; DBML declara 56 referencias. Informe en `database/design-reference/VALIDACION_DICCIONARIO.md`.
 - Se corrigió el comportamiento de habitaciones/monedas por hotel inexistente: debe devolver 404, diferenciándolo de un hotel válido sin registros.
 
 - Estructura inicial FastAPI y configuración por variables de entorno.
