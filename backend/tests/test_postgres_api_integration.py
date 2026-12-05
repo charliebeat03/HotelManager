@@ -119,7 +119,11 @@ def test_postgresql_schema_matches_documented_object_counts():
                 (SELECT count(*) FROM information_schema.tables
                  WHERE table_schema='public' AND table_type='BASE TABLE') AS tables,
                 (SELECT count(*) FROM information_schema.columns
-                 WHERE table_schema='public') AS columns,
+                 WHERE table_schema='public'
+                   AND table_name IN (
+                       SELECT table_name FROM information_schema.tables
+                       WHERE table_schema='public' AND table_type='BASE TABLE'
+                   )) AS columns,
                 (SELECT count(*) FROM information_schema.table_constraints
                  WHERE table_schema='public' AND constraint_type='FOREIGN KEY') AS foreign_keys,
                 (SELECT count(*) FROM pg_proc p
