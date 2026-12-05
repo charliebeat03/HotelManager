@@ -7,7 +7,7 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 - Base de datos de referencia: fuente SQL original preservada en `database/source/` (36 tablas, 206 atributos, 56 FK, 8 funciones/triggers y 4 vistas, según el diseño). El SQL se ejecutó en PostgreSQL 16 en GitHub Actions junto con datos, consultas y pruebas negativas.
 - Backend inicial: FastAPI + psycopg 3, con endpoints iniciales para salud, consulta de hoteles, habitaciones, monedas y reservas, además de creación preliminar transaccional de reservas.
 - API versionada en /api/v1; documentación interactiva en /docs.
-- CI validó esquema, datos, consultas y pruebas negativas; 19 pruebas Python pasaron en la ejecución registrada. No hay autenticación/autorización. No desplegar públicamente.
+- CI validó esquema, datos, consultas y pruebas negativas; 35 pruebas Python pasaron en la ejecución registrada. La API incluye alta/listado/búsqueda/detalle inicial de clientes persona y empresa. No hay autenticación/autorización. No desplegar públicamente.
 - Se revisó la actividad del repositorio el 2026-12-05: solo se encontró la rama main y no aparecieron Pull Requests. No se encontraron aportes de compañeros posteriores al 2026-12-01; los commits posteriores corresponden a la documentación creada por el responsable principal.
 
 ## Puesta en marcha
@@ -25,6 +25,7 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La 
 - AGENTS.md: instrucciones obligatorias para agentes de IA.
 - .agents/skills/: skills locales especializadas para líder, base de datos, backend, frontend, UI/UX, QA, seguridad y documentación.
 - docs/architecture/BACKEND_BASELINE_DESIGN.md: diseño de agentes y backend.
+- docs/architecture/CLIENTS_API_DESIGN.md: diseño del módulo de clientes.
 - docs/superpowers/plans/2026-12-05-backend-baseline.md: plan de validación y mejoras.
 - docs/CONTEXTO_CONTINUACION.md: punto de entrada obligatorio para nuevas conversaciones e IAs.
 - docs/TODO_GENERAL.md: lista maestra de tareas de todo el proyecto.
