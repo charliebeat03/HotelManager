@@ -4,6 +4,13 @@
 
 ## Integrado en main
 
+- Fuente SQL original preservada como paquete en `database/source/design-sql.tar.gz.b64`, con restaurador `database/restore_reference.py` y documentación de procedencia.
+- Skills locales en `.agents/skills/` para líder, base de datos, backend, frontend, UI/UX, QA, seguridad y documentación.
+- `AGENTS.md`, `CLAUDE.md` y `.github/copilot-instructions.md` establecen lectura obligatoria de las skills y documentación.
+- Prompts de los compañeros enlazan sus skills especializadas.
+- Workflow `.github/workflows/backend-postgres.yml` ejecuta esquema, datos, consultas, pruebas negativas y pytest con PostgreSQL 16.
+- Se corrigió el comportamiento de habitaciones/monedas por hotel inexistente: debe devolver 404, diferenciándolo de un hotel válido sin registros.
+
 - Estructura inicial FastAPI y configuración por variables de entorno.
 - Pool PostgreSQL compartido con filas como diccionarios.
 - Endpoint de salud.
@@ -22,8 +29,15 @@
 - Las consultas y nombres de columnas de hotels.py y reservations.py deben cotejarse contra el SQL real.
 - La creación de reservas es preliminar; sus reglas de disponibilidad, restricciones y comportamiento concurrente no se consideran validados.
 - Se añadió una suite de pruebas unitarias para validar el payload Pydantic de reservas, pero todavía no se ha ejecutado.
-- No constan pruebas de integración ejecutadas.
+- Se añadieron cuatro pruebas para distinguir hotel inexistente (404) de hotel existente con colección vacía. Se ejecutaron en un arnés local aislado con el módulo de endpoint copiado: 4 passed. No es una ejecución de la aplicación completa ni contra PostgreSQL.
+- La primera ejecución de CI PostgreSQL todavía debe revisarse.
 - No existe autenticación ni autorización.
+
+## Limitaciones del entorno de validación
+
+- No hay `psql`, servidor `postgres` ni Docker disponibles en el contenedor local.
+- La instalación de psycopg desde pip no pudo completarse porque el entorno no resolvió el índice de paquetes.
+- La verificación PostgreSQL se delega al workflow GitHub Actions añadido; hasta revisar su resultado, el esquema permanece no validado en PostgreSQL.
 
 ## Actividad de colaboración revisada el 2026-12-05
 
