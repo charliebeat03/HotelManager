@@ -4,6 +4,15 @@ from ....db import pool
 router = APIRouter()
 
 
+def _ensure_hotel_exists(conn, hotel_id: int) -> None:
+    row = conn.execute(
+        "SELECT 1 FROM hotel WHERE id_hotel=%s",
+        (hotel_id,),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Hotel no encontrado")
+
+
 @router.get("")
 def list_hotels(active: bool | None = Query(default=None), limit: int = Query(default=50, ge=1, le=200), offset: int = Query(default=0, ge=0)):
     sql = """SELECT h.id_hotel, h.nombre, h.direccion, h.telefono, h.email, h.activo,
@@ -42,6 +51,7 @@ def list_hotel_rooms(hotel_id: int, state: str | None = None):
               WHERE hab.id_hotel=%s AND (%s IS NULL OR hab.estado=%s)
               ORDER BY hab.numero"""
     with pool.connection() as conn:
+        _ensure_hotel_exists(conn, hotel_id)
         rows = conn.execute(sql, (hotel_id, state, state)).fetchall()
     return [dict(row) for row in rows]
 
@@ -53,5 +63,6 @@ def list_hotel_currencies(hotel_id: int):
               FROM hotel_moneda hm JOIN moneda m ON m.id_moneda=hm.id_moneda
               WHERE hm.id_hotel=%s ORDER BY hm.es_principal DESC, m.codigo_iso"""
     with pool.connection() as conn:
+        _ensure_hotel_exists(conn, hotel_id)
         rows = conn.execute(sql, (hotel_id,)).fetchall()
     return [dict(row) for row in rows]
