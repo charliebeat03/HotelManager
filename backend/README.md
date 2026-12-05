@@ -28,14 +28,16 @@ Edita .env y configura DATABASE_URL para tu PostgreSQL local.
 
 ### Importar el esquema entregado
 
-El ZIP de diseño contiene el archivo original HotelManager_Diseno_Base_Datos/hotelmanager.sql. Extrae el ZIP y ejecuta ese archivo contra una base de datos vacía (no ejecutes el esquema en una BD con datos):
+Restaura los scripts originales preservados en el repositorio y ejecútalos contra una base de datos vacía (no ejecutes el esquema en una BD con datos):
 
 ~~~bash
+python ../database/restore_reference.py
 createdb hotelmanager
-psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f RUTA/HotelManager_Diseno_Base_Datos/hotelmanager.sql
+psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restored/hotelmanager.sql
+psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restored/datos_prueba.sql
 ~~~
 
-El esquema no se duplicó ni se reconstruyó parcialmente en este repositorio: el SQL del ZIP sigue siendo la fuente de verdad hasta que el equipo valide PostgreSQL real y lo incorpore íntegramente.
+Los archivos restaurados son la copia de referencia original. No los edites para cambios de esquema: las migraciones aprobadas deben ir en database/migrations/. El README original indica que la ejecución PostgreSQL real sigue pendiente.
 
 ## Iniciar API
 
@@ -78,4 +80,4 @@ Esta es una primera base de API, no el backend completo. El POST de reservas ya 
 
 No se debe exponer públicamente ni conectar a producción hasta añadir autenticación/autorización y pruebas.
 
-**Validación pendiente:** el README del ZIP indica expresamente que hotelmanager.sql, los datos de prueba y las pruebas negativas aún no se ejecutaron contra PostgreSQL real. Esa verificación es un paso obligatorio antes de considerar estable la persistencia.
+**Validación:** se añadió `.github/workflows/backend-postgres.yml`, que ejecuta el esquema, seed, consultas, pruebas negativas y pytest sobre un servicio PostgreSQL 16. Revisa la ejecución real de GitHub Actions antes de marcar la persistencia como validada.
