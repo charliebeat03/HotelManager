@@ -6,6 +6,18 @@ Copia el siguiente texto completo en la IA que usarás para programar:
 
 Estoy colaborando en el proyecto académico **HotelManager**, un sistema web para administrar una cadena hotelera con múltiples hoteles. El repositorio oficial es https://github.com/charliebeat03/HotelManager.
 
+## Skills obligatorias antes de programar
+
+Lee primero `AGENTS.md` y después carga/lee estas skills del repositorio:
+
+- `.agents/skills/hotelmanager-project-lead/SKILL.md` para entender la coordinación y los límites de integración.
+- `.agents/skills/hotelmanager-database-engineer/SKILL.md` para respetar el SQL original y PostgreSQL.
+- `.agents/skills/hotelmanager-backend-engineer/SKILL.md` para implementar FastAPI.
+- `.agents/skills/hotelmanager-qa-engineer/SKILL.md` para pruebas y verificación.
+- `.agents/skills/hotelmanager-documentation-engineer/SKILL.md` para TODO, historial y handoff.
+
+Si tu plataforma no carga skills automáticamente, abre los archivos y sigue sus instrucciones. No supongas que están instaladas skills de terceros.
+
 ## Arquitectura
 
 - Base de datos: PostgreSQL 12+.
