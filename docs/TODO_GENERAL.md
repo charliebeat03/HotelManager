@@ -39,10 +39,12 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 - [x] Preservar en `database/source/` el paquete original SQL y notas de validación.
 - [x] Añadir `database/restore_reference.py` para restaurar los archivos originales.
-- [ ] Recuperar el ZIP completo de diseño (diagramas, diccionario Excel, informe) como artefacto de referencia del equipo si se decide versionarlo.
+- [ ] Incorporar al repositorio las fuentes DBML/Mermaid y el XLSX original para edición directa por compañeros.
+- [ ] Recuperar/archivar el ZIP completo de diseño (diagramas, diccionario, informe y fuentes) si el equipo decide versionarlo.
 - [x] Ejecutar el SQL original en PostgreSQL 16 de CI y registrar resultado.
 - [x] Inspeccionar el SQL, datos, consultas, pruebas negativas, README y checklist.
-- [ ] Revisar en detalle el diccionario Excel, informe, normalización y diagramas.
+- [x] Revisar estructura y contenido del diccionario Excel y fuentes editables DBML/Mermaid.
+- [ ] Revisar en detalle el informe, normalización y diagramas PDF/Excalidraw.
 - [x] Crear una base PostgreSQL desechable en GitHub Actions.
 - [x] Verificar `btree_gist` al ejecutar el esquema original en PostgreSQL 16.
 - [x] Ejecutar `hotelmanager.sql` con `ON_ERROR_STOP=1`.
@@ -52,6 +54,8 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Ejecutar `pruebas_restricciones.sql`; todas las pruebas negativas finalizaron correctamente.
 - [x] Verificar conteos PostgreSQL: 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
 - [x] Reconciliar conteo de índices: 37 `CREATE INDEX` + 2 `CREATE UNIQUE INDEX` = 39.
+- [x] Comparar los 206 nombres tabla/atributo y tipos/tamaños del diccionario contra el SQL: 206/206 coinciden.
+- [x] Comparar conjuntos de tablas SQL/DBML/Mermaid: 36/36 coinciden; DBML declara 56 refs.
 - [ ] Comparar individualmente cada PK, FK, UNIQUE, CHECK, EXCLUDE e índice con el diccionario.
 - [ ] Resolver discrepancias entre SQL, documentación y consultas del backend.
 - [ ] Decidir cómo versionar el esquema validado dentro del repositorio sin perder la trazabilidad del ZIP.
