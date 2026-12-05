@@ -15,7 +15,7 @@ La fuente declara:
 - PostgreSQL 12 o superior y extensión `btree_gist`.
 - 36 tablas, 206 atributos y 56 claves foráneas.
 - 8 funciones y 8 triggers, 4 vistas.
-- 37 sentencias explícitas `CREATE INDEX` encontradas en el SQL. README y checklist indican 39 índices; se deja como discrepancia documental por reconciliar, no se corrige sin revisar el generador y el catálogo real.
+- 39 sentencias explícitas de creación de índices: 37 `CREATE INDEX` y 2 `CREATE UNIQUE INDEX`. Coincide con README y checklist.
 - El propio README y Checklist indican que el SQL NO se ha ejecutado en PostgreSQL real. Los datos/reglas se verificaron en SQLite y Python equivalentes, lo cual no valida las particularidades de PostgreSQL.
 
 ## Arquitectura de skills
