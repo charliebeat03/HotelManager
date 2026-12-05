@@ -5,13 +5,13 @@ from psycopg import IntegrityError
 
 from ....db import pool
 from ....repositories.clients import get_client, list_clients
-from ....schemas.clients import ClientCreate
+from ....schemas.clients import ClientCreate, ClientCreated, ClientRead
 from ....services.clients import create_client
 
 router = APIRouter()
 
 
-@router.get("")
+@router.get("", response_model=list[ClientRead])
 def get_clients(
     q: str | None = Query(default=None, max_length=120),
     tipo_cliente: Literal["PERSONA", "EMPRESA"] | None = None,
@@ -22,7 +22,7 @@ def get_clients(
         return list_clients(conn, q, tipo_cliente, limit, offset)
 
 
-@router.get("/{client_id}")
+@router.get("/{client_id}", response_model=ClientRead)
 def get_client_detail(client_id: int):
     with pool.connection() as conn:
         client = get_client(conn, client_id)
@@ -32,7 +32,7 @@ def get_client_detail(client_id: int):
     return client
 
 
-@router.post("", status_code=201)
+@router.post("", status_code=201, response_model=ClientCreated)
 def post_client(payload: ClientCreate):
     try:
         with pool.connection() as conn:
