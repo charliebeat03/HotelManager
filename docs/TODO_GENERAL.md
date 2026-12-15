@@ -245,3 +245,16 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 5. Avanzar servicios y facturación.
 6. Integrar por PR los módulos 3 y 6 y el frontend.
 7. Implementar seguridad antes de cualquier despliegue público.
+
+
+## Frontend — paquete inicial recibido (2026-12-15)
+
+- [x] Recibir y revisar la integridad del ZIP inicial del frontend.
+- [x] Identificar tecnologías, pantallas incluidas y artefactos temporales que deben excluirse.
+- [x] Preparar una guía de integración y ejecución con npm en `frontend/README.md`.
+- [ ] Incorporar el código fuente extraído en `frontend/hotelmanager/` (el ZIP binario todavía no se ha podido adjuntar al repositorio desde esta sesión).
+- [ ] Ejecutar instalación, typecheck y build en un entorno con acceso al registro npm.
+- [ ] Alinear el adaptador API con `VITE_API_BASE_URL` y los endpoints reales del contrato; no usar endpoints CRUD genéricos inventados.
+- [ ] Completar CRUD y validaciones de módulos pendientes; mantener explícitos los estados no implementados.
+- [ ] Añadir pruebas de interfaz, accesibilidad y responsive.
+- [ ] Abrir/revisar PR de integración de código fuente cuando el paquete esté versionado.
