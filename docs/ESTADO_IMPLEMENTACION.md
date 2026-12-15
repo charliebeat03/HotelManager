@@ -67,3 +67,15 @@
 ## Advertencia
 
 La API actual no es apta para producción: no tiene autenticación/autorización. La base de datos y los flujos cubiertos por la CI sí se validaron contra PostgreSQL 16; los módulos y operaciones aún no implementados siguen fuera de esa validación. El contrato frontend es válido solo para los endpoints descritos y comprobados; el resto sigue siendo provisional.
+
+
+## Frontend — revisión del paquete recibido el 2026-12-15
+
+- Paquete inicial recibido y ZIP comprobado íntegro.
+- Se identificó React 18 + TypeScript + Vite; modo mock con `localStorage` como base de demostración.
+- Se revisó el contenido y se preparó una copia limpia que elimina `node_modules/.tmp` y cambia las instrucciones de instalación a npm.
+- El alcance visual es parcial: incluye pantallas de varios módulos, pero departamentos, cargos, horarios, mantenimiento, perfil y preferencias no son CRUD completos.
+- El adaptador REST no está integrado con el contrato real. El contrato vigente usa `VITE_API_BASE_URL` y rutas versionadas `/api/v1`; el adaptador genérico original no debe activarse.
+- Se creó `frontend/README.md` en la rama `frontend/mock-first-delivery`.
+- El ZIP binario todavía no está dentro del repositorio; no se debe considerar el frontend integrado ni compilado.
+- Pendiente: incorporar archivos fuente extraídos, alinear servicios con OpenAPI, añadir pruebas y ejecutar instalación/typecheck/build en un entorno con acceso a npm.
