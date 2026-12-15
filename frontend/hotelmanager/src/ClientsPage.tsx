@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Search, RefreshCw, Building2, UserRound } from 'lucide-react';
 import { ApiError, clientApi, type ApiClient } from './api';
 import ClientCreateModal from './ClientCreateModal';
+import ClientDetailsModal from './ClientDetailsModal';
 
 export default function ClientsPage() {
   const [items, setItems] = useState<ApiClient[]>([]);
@@ -9,6 +10,7 @@ export default function ClientsPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showCreate, setShowCreate] = useState(false);
+  const [detailId, setDetailId] = useState<number | null>(null);
   const apiEnabled = import.meta.env.VITE_DATA_MODE === 'api';
 
   async function loadClients(term = search) {
@@ -50,7 +52,7 @@ export default function ClientsPage() {
     {error && <div className="empty" role="alert"><p>{error}</p><button className="secondary" onClick={() => void loadClients()}>Reintentar</button></div>}
     {!loading && !error && items.length === 0 && <p className="no-results">No hay clientes para mostrar.</p>}
     {items.length > 0 && <div className="table-wrap"><table>
-      <thead><tr><th>Tipo</th><th>Nombre / Razón social</th><th>Documento / Identificador</th><th>Email</th><th>Teléfono</th><th>Registro</th></tr></thead>
+      <thead><tr><th>Tipo</th><th>Nombre / Razón social</th><th>Documento / Identificador</th><th>Email</th><th>Teléfono</th><th>Registro</th><th>Detalle</th></tr></thead>
       <tbody>{items.map(client => <tr key={client.id_cliente}>
         <td><span className="status info">{client.tipo_cliente}</span></td>
         <td>{client.persona ? `${client.persona.nombres} ${client.persona.apellidos}` : <><Building2 size={14}/> {client.empresa?.razon_social ?? '—'}</>}</td>
@@ -58,8 +60,10 @@ export default function ClientsPage() {
         <td>{client.persona?.email ?? client.empresa?.email ?? '—'}</td>
         <td>{client.persona?.telefono ?? client.empresa?.telefono ?? '—'}</td>
         <td>{client.fecha_registro}</td>
+        <td><button className="text-btn" onClick={() => setDetailId(client.id_cliente)}>Ver detalle</button></td>
       </tr>)}</tbody>
     </table></div>}
   {showCreate && <ClientCreateModal onClose={() => setShowCreate(false)} onCreated={() => { void loadClients(''); }}/>}
+  {detailId !== null && <ClientDetailsModal id={detailId} onClose={() => setDetailId(null)}/ >}
   </section>;
 }
