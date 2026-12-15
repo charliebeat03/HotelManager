@@ -36,7 +36,7 @@ export default function ClientsPage() {
     </section>;
   }
 
-  return <section className="panel table-panel">
+  return <><section className="panel table-panel">
     <div className="panel-title">
       <div><h2>Directorio de clientes</h2><p>{items.length} registros cargados desde la API</p></div>
       <div><button className="primary" onClick={() => setShowCreate(true)}>Nuevo cliente</button> <button className="secondary" onClick={() => void loadClients()} disabled={loading}><RefreshCw size={15}/> Actualizar</button></div>
