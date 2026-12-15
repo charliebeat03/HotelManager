@@ -86,3 +86,13 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 - Entorno de revisión: Node.js `v22.16.0`, npm `10.9.2`.
 - Comando ejecutado: `npm install --ignore-scripts --no-audit --no-fund --offline`.
 - Resultado: `ENOTCACHED` para `@types/react`; la caché local no contiene las dependencias. No se pudo completar instalación ni ejecutar typecheck/build. No interpretar este fallo de conectividad/caché como fallo de compilación.
+
+
+## Frontend — actualización del 2026-12-15
+
+- La rama `frontend/mock-first-delivery` contiene una aplicación inicial React 18 + TypeScript + Vite, navegación responsive, dashboard demo, alta local de hoteles y listado demo de reservas.
+- GitHub Actions run [49613719624](https://github.com/charliebeat03/HotelManager/actions/runs/49613719624), asociado al commit `2c8a617e90a5c3c1e4481b233099e589710423b1`, finalizó con `success` para el workflow de frontend (typecheck y build).
+- Se añadió `frontend/hotelmanager/src/api.ts` en el commit `5deec08377769e8d469d5e4eea7cf62d25579ebf`. Centraliza fetch, errores HTTP/red y tipos de respuesta para hoteles, habitaciones, monedas, reservas y clientes, usando `VITE_API_BASE_URL` y rutas `/api/v1`.
+- El cliente REST todavía no está conectado a las vistas. La UI sigue usando mock/localStorage; no se afirma integración funcional con PostgreSQL.
+- Huéspedes, facturación/pagos, tarifas, servicios, empleados y mantenimiento no están implementados como módulos operativos. No hay autenticación/autorización y el sistema no es apto para despliegue público.
+- PR #1 permanece abierto para revisión: https://github.com/charliebeat03/HotelManager/pull/1. No se ha fusionado.
