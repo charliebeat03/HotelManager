@@ -253,3 +253,10 @@ Añadir al inicio una sección nueva con:
 - Se añadió `frontend/README.md` con el alcance, limitaciones y pasos de integración.
 - **Limitación de publicación:** la conexión GitHub disponible en esta sesión permite crear/actualizar archivos de texto y objetos Git, pero no proporciona carga binaria directa del ZIP adjunto. Por ello, el código fuente no se declara publicado en esta iteración. La copia limpia se entrega por separado para que pueda incorporarse como archivos en la siguiente operación.
 - No se ejecutó `npm install`, `npm run typecheck` ni `npm run build`; no se declara compilación verificada.
+
+
+### Verificación adicional de entorno — 2026-12-15
+
+- Se inspeccionó la copia limpia extraída en un entorno Linux con Node.js `v22.16.0` y npm `10.9.2`.
+- Se intentó `npm install --ignore-scripts --no-audit --no-fund --offline` para comprobar si las dependencias estaban disponibles en caché. Resultado: falló con `ENOTCACHED` al solicitar `@types/react`; el entorno no tiene esa dependencia en caché y no permite resolverla sin acceso al registro.
+- Este resultado no indica un defecto del código fuente ni reproduce exactamente la red de la computadora del usuario. `npm install`, `npm run typecheck` y `npm run build` siguen pendientes en un entorno con acceso al registro.
