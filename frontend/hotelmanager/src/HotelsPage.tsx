@@ -39,5 +39,6 @@ export default function HotelsPage() {
       <div className="hotel-foot"><span>{hotel.categoria}</span><b>{hotel.estrellas} estrellas</b></div>
       <button className="text-btn" onClick={() => setDetailId(hotel.id_hotel)}>Ver detalle y monedas</button>
     </article>)}</div>
+    {detailId !== null && <HotelDetailsModal id={detailId} onClose={() => setDetailId(null)}/>}
   </section>;
 }
