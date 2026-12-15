@@ -18,7 +18,7 @@ export default function ClientDetailsModal({ id, onClose }: { id: number; onClos
 
   const person = client?.persona;
   const company = client?.empresa;
-  return <div className="modal-backdrop" role="presentation"><section className="modal" aria-labelledby="client-detail-title">
+  return <div className="modal-backdrop" role="presentation"><section className="modal" role="dialog" aria-modal="true" aria-labelledby="client-detail-title">
     <div className="modal-head"><h2 id="client-detail-title">Detalle del cliente</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
     {loading && <p role="status">Cargando información del cliente…</p>}
     {error && <div role="alert" className="empty"><p>{error}</p><button className="secondary" onClick={() => { setLoading(true); setError(''); clientApi.detail(id).then(setClient).catch(cause => setError(cause instanceof ApiError ? cause.message : 'No se pudo cargar el cliente.')).finally(() => setLoading(false)); }}>Reintentar</button></div>}
