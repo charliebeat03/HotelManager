@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Search, RefreshCw, Building2, UserRound } from 'lucide-react';
 import { ApiError, clientApi, type ApiClient } from './api';
+import ClientCreateModal from './ClientCreateModal';
 
 export default function ClientsPage() {
   const [items, setItems] = useState<ApiClient[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showCreate, setShowCreate] = useState(false);
   const apiEnabled = import.meta.env.VITE_DATA_MODE === 'api';
 
   async function loadClients(term = search) {
@@ -37,7 +39,7 @@ export default function ClientsPage() {
   return <section className="panel table-panel">
     <div className="panel-title">
       <div><h2>Directorio de clientes</h2><p>{items.length} registros cargados desde la API</p></div>
-      <button className="secondary" onClick={() => void loadClients()} disabled={loading}><RefreshCw size={15}/> Actualizar</button>
+      <div><button className="primary" onClick={() => setShowCreate(true)}>Nuevo cliente</button> <button className="secondary" onClick={() => void loadClients()} disabled={loading}><RefreshCw size={15}/> Actualizar</button></div>
     </div>
     <form className="search" onSubmit={event => { event.preventDefault(); void loadClients(); }}>
       <Search size={16}/>
@@ -58,5 +60,7 @@ export default function ClientsPage() {
         <td>{client.fecha_registro}</td>
       </tr>)}</tbody>
     </table></div>}
-  </section>;
+  </section>
+  {showCreate && <ClientCreateModal onClose={() => setShowCreate(false)} onCreated={() => { void loadClients(''); }}/>}
+  </>;
 }
