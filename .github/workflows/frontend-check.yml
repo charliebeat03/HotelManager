@@ -5,7 +5,8 @@ on:
       - 'frontend/hotelmanager/**'
       - '.github/workflows/frontend-check.yml'
   push:
-    branches: [main]
+    branches:
+      - '**'
     paths:
       - 'frontend/hotelmanager/**'
       - '.github/workflows/frontend-check.yml'
