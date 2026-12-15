@@ -143,3 +143,12 @@ La CI valida el alcance probado, no convierte el backend completo en producto te
 ## 8. Instrucción para la IA que retome el trabajo
 
 No te limites a proponer. Continúa ejecutando el siguiente trabajo que esté desbloqueado, usando las herramientas disponibles para inspeccionar y actualizar el repositorio. Antes de cada iteración, vuelve a revisar si los compañeros subieron ramas o PR. No sobrescribas trabajo ajeno. Mantén documentación y TODO sincronizados. Informa claramente qué cambiaste, qué pruebas ejecutaste, qué no pudiste verificar y cuál es el siguiente paso.
+
+
+## 9. Iteración frontend — 2026-12-15
+
+Se recibió y revisó el paquete inicial `HotelManager_frontend.zip`. La copia limpia elimina artefactos temporales de `node_modules`, documenta ejecución con npm y deja el modo mock como predeterminado. Se añadió `frontend/README.md` en la rama `frontend/mock-first-delivery`.
+
+El paquete incluye una primera interfaz React/TypeScript/Vite, pero no equivale todavía al alcance completo solicitado. Hay pantallas de preparación y el adaptador REST no coincide aún con el contrato actual (`VITE_API_BASE_URL` y `/api/v1`). No se debe activar el modo API ni afirmar que existe integración real.
+
+La sesión no pudo adjuntar el ZIP binario al repositorio mediante la conexión GitHub disponible. El código fuente aún no está versionado en GitHub y no se ejecutaron instalación, typecheck ni build. Próximo paso: incorporar los archivos extraídos bajo `frontend/hotelmanager/`, revisar el contrato/OpenAPI, añadir pruebas y verificar el build antes de aceptar la contribución.
