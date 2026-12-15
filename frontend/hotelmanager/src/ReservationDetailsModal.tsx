@@ -16,8 +16,8 @@ export default function ReservationDetailsModal({ id, onClose }: { id: number; o
     return () => { active = false; };
   }, [id]);
 
-  return <div className="modal-backdrop" role="presentation"><section className="modal">
-    <div className="modal-head"><h2>Detalle de reserva</h2><button className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
+  return <div className="modal-backdrop" role="presentation"><section className="modal" role="dialog" aria-modal="true" aria-labelledby="reservation-detail-title">
+    <div className="modal-head"><h2 id="reservation-detail-title">Detalle de reserva</h2><button className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
     {loading && <p role="status">Cargando detalle…</p>}
     {error && <p role="alert" className="no-results">{error}</p>}
     {item && <>
