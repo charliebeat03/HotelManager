@@ -162,3 +162,6 @@ La sesión no pudo adjuntar el ZIP binario al repositorio mediante la conexión 
 - Se añadió `frontend/hotelmanager/src/api.ts` en el commit `5deec08377769e8d469d5e4eea7cf62d25579ebf`, con tipos y operaciones HTTP existentes bajo `/api/v1`.
 - Importante: el cliente REST no está conectado a las vistas; el frontend sigue en modo mock. No activar integración visual hasta implementar estados de carga/error/vacío y verificar llamadas reales.
 - Próximo trabajo desbloqueado: conectar las vistas existentes de hoteles y habitaciones a GET real, después clientes y reservas; añadir pruebas. No implementar edición/borrado ni módulos sin endpoint. Mantener autenticación/autorización como bloqueo para producción.
+
+
+- Verificación posterior: GitHub Actions run [49614092832](https://github.com/charliebeat03/HotelManager/actions/runs/49614092832), disparado por el commit del cliente REST `5deec08377769e8d469d5e4eea7cf62d25579ebf`, terminó con `success`. Confirma typecheck y build del cliente tipado; no confirma integración en navegador ni conexión con PostgreSQL.
