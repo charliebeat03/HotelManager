@@ -302,3 +302,7 @@ Resultado del intento offline: `ENOTCACHED` para `@types/react`; no se pudo vali
 
 
 - Verificación final del formulario de alta de clientes y del frontend en su estado actual: GitHub Actions run [49615018137](https://github.com/charliebeat03/HotelManager/actions/runs/49615018137), commit `e2fb811c50be373c9851802a77c7e87e4779e824`; `npm install`, `npm run typecheck` y `npm run build` finalizaron correctamente. Esto verifica compilación, no una integración de navegador con una API activa.
+
+
+- Se añadió creación de reservas desde la interfaz mediante `POST /api/v1/reservations`. El formulario carga hoteles activos, habitaciones y monedas habilitadas, y clientes persona; crea una reserva inicial de una habitación y un huésped titular, con fechas, precio acordado y observaciones opcionales. La disponibilidad y las restricciones finales siguen siendo validadas por el backend/PostgreSQL; no se implementan reglas no confirmadas de reservas multi-habitación.
+- GitHub Actions run [49615273372](https://github.com/charliebeat03/HotelManager/actions/runs/49615273372), commit `1d153475523baf9f6b1064df85de3a1671395278`, completó `npm install`, `npm run typecheck` y `npm run build` correctamente. La vista de reserva y el formulario de alta de clientes pasan typecheck y build; falta prueba funcional en navegador contra backend activo.
