@@ -56,3 +56,6 @@ La sección Reservas permite consultar y crear una reserva inicial de una habita
 
 
 La lista de reservas también permite abrir el detalle de una reserva existente, con sus habitaciones, fechas, precio acordado, huéspedes y observaciones, usando `GET /reservations/{id}`.
+
+
+En modo API, el directorio de clientes permite abrir el detalle de una persona o empresa. Las vistas de reservas e inventario de habitaciones incluyen un filtro por hotel; los filtros utilizan los parámetros y rutas GET disponibles en la API versionada.
