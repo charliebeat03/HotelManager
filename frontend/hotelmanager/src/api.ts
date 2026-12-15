@@ -48,6 +48,7 @@ export type ApiHotel = {
   email: string | null; activo: boolean; ciudad: string; pais: string;
   categoria: string; estrellas: number;
 };
+export type ApiHotelDetail = ApiHotel & { codigo_postal: string | null; fecha_apertura: string | null };
 export type ApiRoom = {
   id_habitacion: number; numero: string | number; piso: number | null; estado: string;
   id_tipo_habitacion: number; tipo: string; capacidad_maxima: number;
@@ -94,7 +95,7 @@ export type ClientCreate = {
 export const hotelApi = {
   list: (params: { active?: boolean; limit?: number; offset?: number } = {}) =>
     request<ApiHotel[]>(`/hotels${query(params)}`),
-  detail: (id: number) => request<ApiHotel>(`/hotels/${id}`),
+  detail: (id: number) => request<ApiHotelDetail>(`/hotels/${id}`),
   rooms: (hotelId: number, state?: string) =>
     request<ApiRoom[]>(`/hotels/${hotelId}/rooms${query({ state })}`),
   currencies: (hotelId: number) => request<ApiCurrency[]>(`/hotels/${hotelId}/currencies`),
