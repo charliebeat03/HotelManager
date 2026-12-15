@@ -96,3 +96,6 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 - El cliente REST todavía no está conectado a las vistas. La UI sigue usando mock/localStorage; no se afirma integración funcional con PostgreSQL.
 - Huéspedes, facturación/pagos, tarifas, servicios, empleados y mantenimiento no están implementados como módulos operativos. No hay autenticación/autorización y el sistema no es apto para despliegue público.
 - PR #1 permanece abierto para revisión: https://github.com/charliebeat03/HotelManager/pull/1. No se ha fusionado.
+
+
+- Verificación posterior: GitHub Actions run [49614092832](https://github.com/charliebeat03/HotelManager/actions/runs/49614092832), disparado por el commit del cliente REST `5deec08377769e8d469d5e4eea7cf62d25579ebf`, terminó con `success`. Confirma typecheck y build del cliente tipado; no confirma integración en navegador ni conexión con PostgreSQL.
