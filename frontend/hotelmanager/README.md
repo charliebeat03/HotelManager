@@ -65,3 +65,6 @@ La sección Hoteles permite abrir el detalle de cada establecimiento y consultar
 
 
 La vista de Hoteles incluye detalle del establecimiento y consulta de monedas habilitadas. Los filtros por hotel de Habitaciones y Reservas utilizan los recursos GET disponibles. El dashboard permanece identificado como demostración en modo API; no debe interpretarse como información operativa real.
+
+
+En modo API, el encabezado consulta `/health` y muestra el estado de disponibilidad de la API y PostgreSQL. El indicador permite repetir la comprobación manualmente; no reemplaza la configuración ni las pruebas de conexión del backend.
