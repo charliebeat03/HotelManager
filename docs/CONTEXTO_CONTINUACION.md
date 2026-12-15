@@ -177,3 +177,6 @@ La sesión no pudo adjuntar el ZIP binario al repositorio mediante la conexión 
 - Se ocultó el alta local de hotel cuando se activa API porque el backend aún no ofrece `POST /hotels`. El dashboard sigue siendo demo y ahora lo advierte explícitamente en modo API.
 - CI detectó `apiMode` no declarado al introducir las primeras vistas; el error se corrigió en el commit `5d84bd3c296ec3915b2a72764b88371a96a21193`. La verificación del commit corregido y de cambios posteriores está en curso; no declarar verde hasta revisar el run final.
 - Todavía no se han probado las vistas desde navegador contra un servidor FastAPI/PostgreSQL activo. No hay formularios de creación/edición para reservas/clientes y no se simulan operaciones ausentes.
+
+
+- Se añadió formulario real de alta de clientes para persona y empresa mediante `POST /api/v1/clients`, alineado con los modelos Pydantic del backend. El formulario valida campos requeridos en cliente, permite email/teléfono opcionales, presenta errores de API y actualiza el listado tras una creación exitosa. Archivos: `src/ClientCreateModal.tsx` y `src/ClientsPage.tsx`. La compilación de esta última incorporación está pendiente de CI.
