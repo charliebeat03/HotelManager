@@ -61,6 +61,11 @@ export type ApiReservation = {
   id_cliente: number; id_moneda: number; fecha_creacion: string; estado: string;
   observaciones: string | null;
 };
+export type ApiReservationDetail = ApiReservation & {
+  rooms: { id_reserva_habitacion: number; id_habitacion: number; numero: string | number; fecha_entrada: string; fecha_salida: string; precio_noche_acordado: string; estado_asignacion: string }[];
+  guests: { id_persona: number; nombres: string; apellidos: string; es_titular: boolean }[];
+  assignments: { id_habitacion: number; id_persona: number }[];
+};
 export type ApiClient = {
   id_cliente: number; tipo_cliente: 'PERSONA' | 'EMPRESA'; fecha_registro: string;
   persona: {
