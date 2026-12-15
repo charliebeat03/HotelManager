@@ -50,3 +50,6 @@ Este cliente es una capa de integración, no significa que las pantallas estén 
 ## Vistas conectadas a la API
 
 Con `VITE_DATA_MODE=api`, las secciones Hoteles, Habitaciones, Clientes y Reservas consultan los endpoints disponibles bajo `/api/v1`. Incluyen estados de carga, error, reintento y vacío. El directorio de clientes permite crear clientes persona o empresa mediante `POST /clients`. El alta de hoteles no aparece en modo API porque el backend todavía no tiene ese endpoint. El dashboard sigue mostrando métricas de demostración y lo identifica expresamente. La interfaz de huéspedes, facturación y otros módulos todavía no está integrada.
+
+
+La sección Reservas permite consultar y crear una reserva inicial de una habitación y un huésped titular usando `POST /reservations`. La API sigue siendo responsable de comprobar las restricciones de integridad y disponibilidad. La UI todavía no ofrece edición, cancelación, asignación múltiple de habitaciones ni vista completa de detalle.
