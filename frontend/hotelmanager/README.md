@@ -59,3 +59,6 @@ La lista de reservas también permite abrir el detalle de una reserva existente,
 
 
 En modo API, el directorio de clientes permite abrir el detalle de una persona o empresa. Las vistas de reservas e inventario de habitaciones incluyen un filtro por hotel; los filtros utilizan los parámetros y rutas GET disponibles en la API versionada.
+
+
+La sección Hoteles permite abrir el detalle de cada establecimiento y consultar las monedas habilitadas mediante los endpoints de detalle y monedas del backend. En modo API se ocultan los filtros globales que pertenecen al conjunto de datos mock; los filtros de habitaciones y reservas operan sobre los endpoints correspondientes.
