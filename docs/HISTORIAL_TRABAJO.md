@@ -270,3 +270,6 @@ Añadir al inicio una sección nueva con:
 - Se añadió `frontend/hotelmanager/src/api.ts` (commit `5deec08377769e8d469d5e4eea7cf62d25579ebf`) con cliente HTTP centralizado, tipos alineados con los endpoints actuales y manejo de errores de red/HTTP.
 - La nueva capa REST no está conectada a los componentes. La interfaz permanece en modo demostración con localStorage; no se han probado llamadas reales desde navegador contra PostgreSQL.
 - La PR #1 sigue abierta y sin fusionar. Próxima tarea: integrar de forma incremental hoteles/habitaciones/clientes/reservas, sin simular operaciones ausentes y con pruebas de estados de carga, error y vacío.
+
+
+- Verificación posterior: GitHub Actions run [49614092832](https://github.com/charliebeat03/HotelManager/actions/runs/49614092832), disparado por el commit del cliente REST `5deec08377769e8d469d5e4eea7cf62d25579ebf`, terminó con `success`. Confirma typecheck y build del cliente tipado; no confirma integración en navegador ni conexión con PostgreSQL.
