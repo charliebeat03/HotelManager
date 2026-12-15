@@ -281,3 +281,6 @@ Resultado del intento offline: `ENOTCACHED` para `@types/react`; no se pudo vali
 - [ ] Completar módulos de huéspedes, tarifas, servicios, facturación/pagos, empleados y mantenimiento cuando sus contratos backend estén disponibles.
 - [ ] Implementar autenticación/autorización antes de cualquier despliegue administrativo público.
 - [ ] Ejecutar revisión responsive y accesibilidad con evidencia en navegador real.
+
+
+- Verificación posterior: GitHub Actions run [49614092832](https://github.com/charliebeat03/HotelManager/actions/runs/49614092832), disparado por el commit del cliente REST `5deec08377769e8d469d5e4eea7cf62d25579ebf`, terminó con `success`. Confirma typecheck y build del cliente tipado; no confirma integración en navegador ni conexión con PostgreSQL.
