@@ -62,3 +62,6 @@ En modo API, el directorio de clientes permite abrir el detalle de una persona o
 
 
 La sección Hoteles permite abrir el detalle de cada establecimiento y consultar las monedas habilitadas mediante los endpoints de detalle y monedas del backend. En modo API se ocultan los filtros globales que pertenecen al conjunto de datos mock; los filtros de habitaciones y reservas operan sobre los endpoints correspondientes.
+
+
+La vista de Hoteles incluye detalle del establecimiento y consulta de monedas habilitadas. Los filtros por hotel de Habitaciones y Reservas utilizan los recursos GET disponibles. El dashboard permanece identificado como demostración en modo API; no debe interpretarse como información operativa real.
