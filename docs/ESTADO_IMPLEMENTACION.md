@@ -79,3 +79,10 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 - Se creó `frontend/README.md` en la rama `frontend/mock-first-delivery`.
 - El ZIP binario todavía no está dentro del repositorio; no se debe considerar el frontend integrado ni compilado.
 - Pendiente: incorporar archivos fuente extraídos, alinear servicios con OpenAPI, añadir pruebas y ejecutar instalación/typecheck/build en un entorno con acceso a npm.
+
+
+### Verificación de instalación local del paquete — 2026-12-15
+
+- Entorno de revisión: Node.js `v22.16.0`, npm `10.9.2`.
+- Comando ejecutado: `npm install --ignore-scripts --no-audit --no-fund --offline`.
+- Resultado: `ENOTCACHED` para `@types/react`; la caché local no contiene las dependencias. No se pudo completar instalación ni ejecutar typecheck/build. No interpretar este fallo de conectividad/caché como fallo de compilación.
