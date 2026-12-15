@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Activity, BedDouble, Bell, Building2, CalendarDays, ChevronDown, CircleDollarSign, LayoutDashboard, Menu, Plus, Search, Users, X } from 'lucide-react';
+import ClientsPage from './ClientsPage';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { getHotels, getReservations, saveHotels, saveReservations, type Reservation } from './data';
 
-type Section='Dashboard'|'Hoteles'|'Habitaciones'|'Reservas'|'Huéspedes'|'Facturación';
+type Section='Dashboard'|'Hoteles'|'Habitaciones'|'Reservas'|'Clientes'|'Huéspedes'|'Facturación';
 const nav:{label:Section;icon:typeof LayoutDashboard}[]=[
  {label:'Dashboard',icon:LayoutDashboard},{label:'Hoteles',icon:Building2},{label:'Habitaciones',icon:BedDouble},
- {label:'Reservas',icon:CalendarDays},{label:'Huéspedes',icon:Users},{label:'Facturación',icon:CircleDollarSign}
+ {label:'Reservas',icon:CalendarDays},{label:'Clientes',icon:Users},{label:'Huéspedes',icon:Users},{label:'Facturación',icon:CircleDollarSign}
 ];
 const money=(n:number)=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 export default function App(){
@@ -31,6 +32,7 @@ export default function App(){
    {section==='Hoteles'&&<section className="panel table-panel"><div className="panel-title"><div><h2>Establecimientos</h2><p>{hotels.length} hoteles registrados</p></div></div><div className="hotel-grid">{hotels.map(h=><article className="hotel-card" key={h.id}><div className="hotel-symbol"><Building2/></div><span className={h.status==='Operativo'?'status good':'status warn'}>{h.status}</span><h3>{h.name}</h3><p>{h.city}</p><div className="hotel-foot"><span>{h.rooms} habitaciones</span><b>{h.occupancy}% ocupación</b></div></article>)}</div></section>}
    {section==='Reservas'&&<section className="panel table-panel"><div className="panel-title"><div><h2>Reservas</h2><p>Seguimiento de estancias y estados</p></div><span className="period">{filtered.length} resultados</span></div><ReservationTable rows={filtered} onStatus={changeStatus}/></section>}
    {section==='Habitaciones'&&<section className="panel table-panel"><div className="panel-title"><div><h2>Inventario de habitaciones</h2><p>Resumen por establecimiento</p></div></div><div className="hotel-grid">{hotels.map(h=><article className="hotel-card" key={h.id}><div className="hotel-symbol"><BedDouble/></div><h3>{h.name}</h3><p>{h.city}</p><div className="hotel-foot"><span>{h.rooms} habitaciones</span><b>{Math.round(h.rooms*h.occupancy/100)} ocupadas</b></div></article>)}</div></section>}
+   {section==='Clientes'&&<ClientsPage/>}
    {section==='Huéspedes'&&<section className="panel empty"><Users size={34}/><h2>Directorio de huéspedes</h2><p>El módulo de huéspedes se conectará al registro central de personas para evitar duplicados entre clientes y huéspedes.</p></section>}
    {section==='Facturación'&&<section className="panel empty"><CircleDollarSign size={34}/><h2>Facturación y pagos</h2><p>La vista de facturación se habilitará al integrar las entidades y operaciones del backend.</p></section>}
    <footer>HotelManager <span>•</span> Entorno de demostración · Los cambios se guardan en este navegador.</footer></div>
