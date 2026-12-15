@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, RefreshCw, Search } from 'lucide-react';
 import { ApiError, reservationApi, type ApiReservation } from './api';
+import ReservationCreateModal from './ReservationCreateModal';
 
 export default function ReservationsPage() {
   const [items, setItems] = useState<ApiReservation[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showCreate, setShowCreate] = useState(false);
 
   async function loadReservations() {
     setLoading(true);
@@ -28,7 +30,7 @@ export default function ReservationsPage() {
   return <section className="panel table-panel">
     <div className="panel-title">
       <div><h2>Reservas</h2><p>{filtered.length} reservas devueltas por la API</p></div>
-      <button className="secondary" onClick={() => void loadReservations()} disabled={loading}><RefreshCw size={15}/> Actualizar</button>
+      <div><button className="primary" onClick={() => setShowCreate(true)}>Nueva reserva</button> <button className="secondary" onClick={() => void loadReservations()} disabled={loading}><RefreshCw size={15}/> Actualizar</button></div>
     </div>
     <label className="search"><Search size={16}/><input aria-label="Buscar reservas" placeholder="Código, hotel, estado o ID de cliente" value={search} onChange={event => setSearch(event.target.value)}/></label>
     {loading && <p className="no-results" role="status">Cargando reservas…</p>}
@@ -41,5 +43,6 @@ export default function ReservationsPage() {
         <td>{item.id_moneda}</td><td>{item.fecha_creacion}</td><td><span className="status info">{item.estado}</span></td>
       </tr>)}</tbody>
     </table></div>}
+  {showCreate && <ReservationCreateModal onClose={() => setShowCreate(false)} onCreated={() => { void loadReservations(); }}/>}
   </section>;
 }
