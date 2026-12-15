@@ -1,0 +1,27 @@
+name: Frontend checks
+on:
+  pull_request:
+    paths:
+      - 'frontend/hotelmanager/**'
+      - '.github/workflows/frontend-check.yml'
+  push:
+    branches:
+      - '**'
+    paths:
+      - 'frontend/hotelmanager/**'
+      - '.github/workflows/frontend-check.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/hotelmanager
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

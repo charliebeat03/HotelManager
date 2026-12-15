@@ -67,3 +67,93 @@
 ## Advertencia
 
 La API actual no es apta para producción: no tiene autenticación/autorización. La base de datos y los flujos cubiertos por la CI sí se validaron contra PostgreSQL 16; los módulos y operaciones aún no implementados siguen fuera de esa validación. El contrato frontend es válido solo para los endpoints descritos y comprobados; el resto sigue siendo provisional.
+
+
+## Frontend — revisión del paquete recibido el 2026-12-15
+
+- Paquete inicial recibido y ZIP comprobado íntegro.
+- Se identificó React 18 + TypeScript + Vite; modo mock con `localStorage` como base de demostración.
+- Se revisó el contenido y se preparó una copia limpia que elimina `node_modules/.tmp` y cambia las instrucciones de instalación a npm.
+- El alcance visual es parcial: incluye pantallas de varios módulos, pero departamentos, cargos, horarios, mantenimiento, perfil y preferencias no son CRUD completos.
+- El adaptador REST no está integrado con el contrato real. El contrato vigente usa `VITE_API_BASE_URL` y rutas versionadas `/api/v1`; el adaptador genérico original no debe activarse.
+- Se creó `frontend/README.md` en la rama `frontend/mock-first-delivery`.
+- El ZIP binario todavía no está dentro del repositorio; no se debe considerar el frontend integrado ni compilado.
+- Pendiente: incorporar archivos fuente extraídos, alinear servicios con OpenAPI, añadir pruebas y ejecutar instalación/typecheck/build en un entorno con acceso a npm.
+
+
+### Verificación de instalación local del paquete — 2026-12-15
+
+- Entorno de revisión: Node.js `v22.16.0`, npm `10.9.2`.
+- Comando ejecutado: `npm install --ignore-scripts --no-audit --no-fund --offline`.
+- Resultado: `ENOTCACHED` para `@types/react`; la caché local no contiene las dependencias. No se pudo completar instalación ni ejecutar typecheck/build. No interpretar este fallo de conectividad/caché como fallo de compilación.
+
+
+## Frontend — actualización del 2026-12-15
+
+- La rama `frontend/mock-first-delivery` contiene una aplicación inicial React 18 + TypeScript + Vite, navegación responsive, dashboard demo, alta local de hoteles y listado demo de reservas.
+- GitHub Actions run [49613719624](https://github.com/charliebeat03/HotelManager/actions/runs/49613719624), asociado al commit `2c8a617e90a5c3c1e4481b233099e589710423b1`, finalizó con `success` para el workflow de frontend (typecheck y build).
+- Se añadió `frontend/hotelmanager/src/api.ts` en el commit `5deec08377769e8d469d5e4eea7cf62d25579ebf`. Centraliza fetch, errores HTTP/red y tipos de respuesta para hoteles, habitaciones, monedas, reservas y clientes, usando `VITE_API_BASE_URL` y rutas `/api/v1`.
+- El cliente REST todavía no está conectado a las vistas. La UI sigue usando mock/localStorage; no se afirma integración funcional con PostgreSQL.
+- Huéspedes, facturación/pagos, tarifas, servicios, empleados y mantenimiento no están implementados como módulos operativos. No hay autenticación/autorización y el sistema no es apto para despliegue público.
+- PR #1 permanece abierto para revisión: https://github.com/charliebeat03/HotelManager/pull/1. No se ha fusionado.
+
+
+- Verificación posterior: GitHub Actions run [49614092832](https://github.com/charliebeat03/HotelManager/actions/runs/49614092832), disparado por el commit del cliente REST `5deec08377769e8d469d5e4eea7cf62d25579ebf`, terminó con `success`. Confirma typecheck y build del cliente tipado; no confirma integración en navegador ni conexión con PostgreSQL.
+
+
+- Se añadió `src/ClientsPage.tsx` y se incorporó la sección Clientes al menú. En modo API consulta `GET /clients` con búsqueda y estados de carga, error, reintento y vacío; en modo mock informa cómo habilitar la consulta real. No se simula alta ni edición. Commit: `eabbd8add481bb55d9392d72b66b8e0401fb5fa8` (vista) y `c3431c95ea2fa66a5866ae367754f10983de4dec` (navegación). La CI correspondiente sigue en ejecución al momento de esta nota.
+
+
+## Frontend API views — 2026-12-15
+
+- Se añadieron vistas de consulta reales para hoteles (`HotelsPage.tsx`), habitaciones (`RoomsPage.tsx`), clientes (`ClientsPage.tsx`) y reservas (`ReservationsPage.tsx`). Se conectan al cliente HTTP centralizado y contemplan carga, error, reintento y estados vacíos.
+- Las secciones de hoteles, habitaciones y reservas cambian a esas vistas solo con `VITE_DATA_MODE=api`; en modo mock conservan la demostración local. Clientes consulta API en modo API y muestra instrucciones cuando sigue en mock.
+- Se ocultó el alta local de hotel cuando se activa API porque el backend aún no ofrece `POST /hotels`. El dashboard sigue siendo demo y ahora lo advierte explícitamente en modo API.
+- CI detectó `apiMode` no declarado al introducir las primeras vistas; el error se corrigió en el commit `5d84bd3c296ec3915b2a72764b88371a96a21193`. La verificación del commit corregido y de cambios posteriores está en curso; no declarar verde hasta revisar el run final.
+- Todavía no se han probado las vistas desde navegador contra un servidor FastAPI/PostgreSQL activo. No hay formularios de creación/edición para reservas/clientes y no se simulan operaciones ausentes.
+
+
+- Se añadió formulario real de alta de clientes para persona y empresa mediante `POST /api/v1/clients`, alineado con los modelos Pydantic del backend. El formulario valida campos requeridos en cliente, permite email/teléfono opcionales, presenta errores de API y actualiza el listado tras una creación exitosa. Archivos: `src/ClientCreateModal.tsx` y `src/ClientsPage.tsx`. La compilación de esta última incorporación está pendiente de CI.
+
+
+- Verificación final del formulario de alta de clientes y del frontend en su estado actual: GitHub Actions run [49615018137](https://github.com/charliebeat03/HotelManager/actions/runs/49615018137), commit `e2fb811c50be373c9851802a77c7e87e4779e824`; `npm install`, `npm run typecheck` y `npm run build` finalizaron correctamente. Esto verifica compilación, no una integración de navegador con una API activa.
+
+
+- Se añadió creación de reservas desde la interfaz mediante `POST /api/v1/reservations`. El formulario carga hoteles activos, habitaciones y monedas habilitadas, y clientes persona; crea una reserva inicial de una habitación y un huésped titular, con fechas, precio acordado y observaciones opcionales. La disponibilidad y las restricciones finales siguen siendo validadas por el backend/PostgreSQL; no se implementan reglas no confirmadas de reservas multi-habitación.
+- GitHub Actions run [49615273372](https://github.com/charliebeat03/HotelManager/actions/runs/49615273372), commit `1d153475523baf9f6b1064df85de3a1671395278`, completó `npm install`, `npm run typecheck` y `npm run build` correctamente. La vista de reserva y el formulario de alta de clientes pasan typecheck y build; falta prueba funcional en navegador contra backend activo.
+
+
+- Se incorporó el detalle de reserva: la tabla permite abrir `GET /api/v1/reservations/{id}` y consultar habitaciones, fechas, precio acordado, huéspedes, titular y observaciones. Se tipó la respuesta en `src/api.ts` y se añadieron `ReservationDetailsModal.tsx` y la acción en `ReservationsPage.tsx`. La verificación CI de este cambio está en curso; no se marca aún como validado.
+
+
+- Corrección y verificación del detalle de reserva: el cliente REST ahora devuelve `ApiReservationDetail` en lugar de un `Record<string, unknown>`. La CI detectó la incompatibilidad de tipos en el primer intento y se corrigió en el commit `788ead2bb99ed798857f03c8474a353f7045b6c3`. GitHub Actions run [49615675866](https://github.com/charliebeat03/HotelManager/actions/runs/49615675866) finalizó con `success`; `npm install`, `npm run typecheck` y `npm run build` pasaron.
+
+
+- Iteración frontend adicional: se añadió `ClientDetailsModal.tsx` para consultar el detalle de una persona o empresa mediante `GET /api/v1/clients/{id}`. `ClientsPage.tsx` incorpora la acción «Ver detalle» y presenta los campos disponibles en el contrato. El formulario de reintento recupera el detalle desde el mismo endpoint.
+- Se añadió filtro por hotel en `ReservationsPage.tsx`, usando `GET /api/v1/hotels` para poblar el selector y `GET /api/v1/reservations?hotel_id=...` al seleccionar un establecimiento. También se añadió filtro por hotel al inventario de `RoomsPage.tsx`; consulta habitaciones únicamente de los hoteles activos seleccionados o de todos si no se filtra.
+- Archivos de esta iteración: `src/ClientDetailsModal.tsx`, `src/ClientsPage.tsx`, `src/ReservationsPage.tsx`, `src/RoomsPage.tsx`, `src/styles.css`. La vista de detalle de clientes pasó typecheck y build en Actions run [49616503646](https://github.com/charliebeat03/HotelManager/actions/runs/49616503646). Los filtros por hotel están incluidos en Actions run [49616606017](https://github.com/charliebeat03/HotelManager/actions/runs/49616606017), aún en ejecución al registrar esta nota.
+
+
+- Verificación final de esta iteración: GitHub Actions run [49616642727](https://github.com/charliebeat03/HotelManager/actions/runs/49616642727), commit `e56d2d437e2a69079c55ada8f14b5f0fc46f9bb5`, terminó con `success`. Los pasos `npm install`, `npm run typecheck` y `npm run build` completaron correctamente. Esto valida instalación, tipos y compilación; no sustituye pruebas de interacción en navegador ni una prueba conectada a PostgreSQL real.
+
+
+- Se completó la vista de detalle del hotel: `HotelDetailsModal.tsx` consulta `GET /api/v1/hotels/{id}` y `GET /api/v1/hotels/{id}/currencies`, mostrando datos de contacto, ubicación, categoría, fecha de apertura, estado y monedas habilitadas. `HotelsPage.tsx` incorpora la acción «Ver detalle y monedas». `api.ts` define el tipo `ApiHotelDetail` con los campos del endpoint de detalle.
+- En modo API se ocultaron los controles globales que solo filtraban datos mock; cada vista conectada mantiene sus propios filtros respaldados por la API. Cambio en `src/App.tsx`.
+- La primera ejecución de CI para el modal falló porque la acción aún no estaba renderizada en el JSX; se corrigió en commit `559f7cc0d15fa1ee397a724c329f75ac9322a07e`. GitHub Actions run [49617025920](https://github.com/charliebeat03/HotelManager/actions/runs/49617025920) terminó con `success`: `npm install`, `npm run typecheck` y `npm run build` pasaron.
+- Esta evidencia cubre instalación, chequeo estático y compilación. Sigue pendiente la prueba funcional desde navegador contra una API conectada a PostgreSQL y pruebas automatizadas de componentes/E2E.
+
+
+- La vista de hoteles ya abre el modal de detalle desde cada tarjeta. El modal consulta detalle y monedas habilitadas. La CI inicial de esa pantalla detectó que el modal no estaba insertado en el JSX; se corrigió y el commit `559f7cc0d15fa1ee397a724c329f75ac9322a07e` pasó en GitHub Actions run [49617025920](https://github.com/charliebeat03/HotelManager/actions/runs/49617025920): instalación, typecheck y build correctos.
+- En modo API se ocultan el buscador y selector globales que operaban sobre datos mock; las pantallas de habitaciones y reservas presentan sus filtros propios conectados a la API.
+
+
+- Mejora de accesibilidad en los cinco diálogos del frontend: formularios y vistas de detalle ahora declaran `role="dialog"`, `aria-modal="true"` y una relación `aria-labelledby` con su título. Archivos: `ClientCreateModal.tsx`, `ReservationCreateModal.tsx`, `ReservationDetailsModal.tsx`, `ClientDetailsModal.tsx` y `HotelDetailsModal.tsx`.
+- GitHub Actions run [49617421854](https://github.com/charliebeat03/HotelManager/actions/runs/49617421854), commit `e7e5c9b1e9c58568d0a0674e0e536afd693440c5`, terminó con `success`: `npm install`, `npm run typecheck` y `npm run build` pasaron. Esto no reemplaza una revisión de teclado/foco en navegador, que sigue pendiente.
+
+
+- Se incorporó un indicador de salud de la API en el encabezado cuando la aplicación usa modo API. Consume `GET /api/v1/health` y distingue API/base de datos conectadas, API degradada y API no disponible; incluye comprobación manual. La respuesta tipada sigue el endpoint real `backend/app/api/v1/endpoints/health.py`. Archivos: `src/api.ts`, `src/ApiHealthIndicator.tsx`, `src/App.tsx`, `src/styles.css`.
+- GitHub Actions run [49617726174](https://github.com/charliebeat03/HotelManager/actions/runs/49617726174), commit `0a2efdcf794a13a0809be72b511dd0eec82b111e`, terminó con `success`: instalación, typecheck y build completados. No es una prueba de conexión real con PostgreSQL; el endpoint se probará funcionalmente cuando se ejecute el backend con una base configurada.
+
+
+- Se incorporó Vitest y una suite inicial de pruebas unitarias para el cliente HTTP (`src/api.test.ts`): ruta versionada del health check, serialización del filtro de hotel, envío JSON de alta de cliente, propagación de errores 422 y manejo de fallos de red. El workflow `frontend-check.yml` ejecuta ahora `npm test` entre typecheck y build.
+- La primera CI detectó una incompatibilidad de tipos Vite duplicados al importar `defineConfig` desde `vitest/config`; se corrigió manteniendo `defineConfig` desde `vite` y la configuración predeterminada de Vitest. El run [49618186206](https://github.com/charliebeat03/HotelManager/actions/runs/49618186206), commit `6c687482f300bca62b10db8b3d53eaf570b72a9d`, terminó con `success`: instalación, typecheck, 5 pruebas unitarias y build.
