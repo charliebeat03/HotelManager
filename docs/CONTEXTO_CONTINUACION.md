@@ -152,3 +152,13 @@ Se recibió y revisó el paquete inicial `HotelManager_frontend.zip`. La copia l
 El paquete incluye una primera interfaz React/TypeScript/Vite, pero no equivale todavía al alcance completo solicitado. Hay pantallas de preparación y el adaptador REST no coincide aún con el contrato actual (`VITE_API_BASE_URL` y `/api/v1`). No se debe activar el modo API ni afirmar que existe integración real.
 
 La sesión no pudo adjuntar el ZIP binario al repositorio mediante la conexión GitHub disponible. El código fuente aún no está versionado en GitHub y no se ejecutaron instalación, typecheck ni build. Próximo paso: incorporar los archivos extraídos bajo `frontend/hotelmanager/`, revisar el contrato/OpenAPI, añadir pruebas y verificar el build antes de aceptar la contribución.
+
+
+## 10. Actualización de continuidad — 2026-12-15
+
+- Rama de trabajo frontend: `frontend/mock-first-delivery`.
+- PR abierta: [#1](https://github.com/charliebeat03/HotelManager/pull/1), todavía no fusionada.
+- La aplicación inicial está en `frontend/hotelmanager/`. El workflow de frontend del commit `2c8a617e90a5c3c1e4481b233099e589710423b1` terminó correctamente (Actions run 49613719624).
+- Se añadió `frontend/hotelmanager/src/api.ts` en el commit `5deec08377769e8d469d5e4eea7cf62d25579ebf`, con tipos y operaciones HTTP existentes bajo `/api/v1`.
+- Importante: el cliente REST no está conectado a las vistas; el frontend sigue en modo mock. No activar integración visual hasta implementar estados de carga/error/vacío y verificar llamadas reales.
+- Próximo trabajo desbloqueado: conectar las vistas existentes de hoteles y habitaciones a GET real, después clientes y reservas; añadir pruebas. No implementar edición/borrado ni módulos sin endpoint. Mantener autenticación/autorización como bloqueo para producción.
