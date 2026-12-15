@@ -53,3 +53,6 @@ Con `VITE_DATA_MODE=api`, las secciones Hoteles, Habitaciones, Clientes y Reserv
 
 
 La sección Reservas permite consultar y crear una reserva inicial de una habitación y un huésped titular usando `POST /reservations`. La API sigue siendo responsable de comprobar las restricciones de integridad y disponibilidad. La UI todavía no ofrece edición, cancelación, asignación múltiple de habitaciones ni vista completa de detalle.
+
+
+La lista de reservas también permite abrir el detalle de una reserva existente, con sus habitaciones, fechas, precio acordado, huéspedes y observaciones, usando `GET /reservations/{id}`.
