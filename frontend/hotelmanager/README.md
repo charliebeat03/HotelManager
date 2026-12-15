@@ -68,3 +68,8 @@ La vista de Hoteles incluye detalle del establecimiento y consulta de monedas ha
 
 
 En modo API, el encabezado consulta `/health` y muestra el estado de disponibilidad de la API y PostgreSQL. El indicador permite repetir la comprobación manualmente; no reemplaza la configuración ni las pruebas de conexión del backend.
+
+
+## Pruebas
+
+Ejecuta `npm test` para correr las pruebas unitarias del cliente API con Vitest. El workflow de GitHub Actions ejecuta `npm install`, `npm run typecheck`, `npm test` y `npm run build`.
