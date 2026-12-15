@@ -34,8 +34,8 @@ export default function ClientCreateModal({ onClose, onCreated }: { onClose: () 
     }
   }
 
-  return <div className="modal-backdrop" role="presentation"><form className="modal" onSubmit={submit}>
-    <div className="modal-head"><h2>Registrar cliente</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
+  return <div className="modal-backdrop" role="presentation"><form className="modal" role="dialog" aria-modal="true" aria-labelledby="client-create-title" onSubmit={submit}>
+    <div className="modal-head"><h2 id="client-create-title">Registrar cliente</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
     <label>Tipo de cliente<select value={kind} onChange={event => setKind(event.target.value as 'PERSONA'|'EMPRESA')}><option value="PERSONA">Persona</option><option value="EMPRESA">Empresa</option></select></label>
     {kind === 'PERSONA' ? <>
       <label>Nombres<input required value={firstName} onChange={event => setFirstName(event.target.value)} maxLength={100}/></label>
