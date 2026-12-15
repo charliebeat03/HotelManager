@@ -1,22 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, RefreshCw, Search } from 'lucide-react';
-import { ApiError, reservationApi, type ApiReservation } from './api';
+import { ApiError, hotelApi, reservationApi, type ApiHotel, type ApiReservation } from './api';
 import ReservationCreateModal from './ReservationCreateModal';
 import ReservationDetailsModal from './ReservationDetailsModal';
 
 export default function ReservationsPage() {
   const [items, setItems] = useState<ApiReservation[]>([]);
+  const [hotels, setHotels] = useState<ApiHotel[]>([]);
+  const [hotelId, setHotelId] = useState('');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [detailId, setDetailId] = useState<number | null>(null);
 
-  async function loadReservations() {
+  async function loadReservations(selectedHotel = hotelId) {
     setLoading(true);
     setError('');
     try {
-      setItems(await reservationApi.list({ limit: 200, offset: 0 }));
+      setItems(await reservationApi.list({ hotel_id: selectedHotel ? Number(selectedHotel) : undefined, limit: 200, offset: 0 }));
     } catch (cause) {
       setError(cause instanceof ApiError ? cause.message : 'No se pudieron cargar las reservas.');
     } finally {
@@ -24,7 +26,12 @@ export default function ReservationsPage() {
     }
   }
 
-  useEffect(() => { void loadReservations(); }, []);
+  useEffect(() => {
+    let active = true;
+    hotelApi.list({ active: true, limit: 200, offset: 0 }).then(result => { if (active) setHotels(result); }).catch(() => { if (active) setHotels([]); });
+    void loadReservations('');
+    return () => { active = false; };
+  }, []);
   const filtered = useMemo(() => items.filter(item =>
     [item.codigo_reserva, item.hotel, item.estado, String(item.id_cliente)].join(' ').toLowerCase().includes(search.toLowerCase()),
   ), [items, search]);
@@ -34,7 +41,7 @@ export default function ReservationsPage() {
       <div><h2>Reservas</h2><p>{filtered.length} reservas devueltas por la API</p></div>
       <div><button className="primary" onClick={() => setShowCreate(true)}>Nueva reserva</button> <button className="secondary" onClick={() => void loadReservations()} disabled={loading}><RefreshCw size={15}/> Actualizar</button></div>
     </div>
-    <label className="search"><Search size={16}/><input aria-label="Buscar reservas" placeholder="Código, hotel, estado o ID de cliente" value={search} onChange={event => setSearch(event.target.value)}/></label>
+    <div className="table-filters"><label>Hotel<select value={hotelId} onChange={event => { setHotelId(event.target.value); void loadReservations(event.target.value); }}><option value="">Todos los hoteles</option>{hotels.map(hotel => <option key={hotel.id_hotel} value={hotel.id_hotel}>{hotel.nombre}</option>)}</select></label><label className="search"><Search size={16}/><input aria-label="Buscar reservas" placeholder="Código, hotel, estado o ID de cliente" value={search} onChange={event => setSearch(event.target.value)}/></label></div>
     {loading && <p className="no-results" role="status">Cargando reservas…</p>}
     {error && <div className="empty" role="alert"><p>{error}</p><button className="secondary" onClick={() => void loadReservations()}>Reintentar</button></div>}
     {!loading && !error && filtered.length === 0 && <div className="empty"><CalendarDays size={30}/><p>No hay reservas que coincidan con la búsqueda.</p></div>}
