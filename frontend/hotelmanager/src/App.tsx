@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Activity, BedDouble, Bell, Building2, CalendarDays, ChevronDown, CircleDollarSign, ClipboardList, LayoutDashboard, Menu, Plus, Search, Users, X } from 'lucide-react';
+import { Activity, BedDouble, Bell, Building2, CalendarDays, ChevronDown, CircleDollarSign, LayoutDashboard, Menu, Plus, Search, Users, X } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { getHotels, getReservations, saveHotels, saveReservations, type Hotel, type Reservation } from './data';
+import { getHotels, getReservations, saveHotels, saveReservations, type Reservation } from './data';
 
 type Section='Dashboard'|'Hoteles'|'Habitaciones'|'Reservas'|'Huéspedes'|'Facturación';
 const nav:{label:Section;icon:typeof LayoutDashboard}[]=[
