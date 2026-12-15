@@ -21,7 +21,7 @@ export default function HotelDetailsModal({ id, onClose }: { id: number; onClose
     return () => { active = false; };
   }, [id]);
 
-  return <div className="modal-backdrop" role="presentation"><section className="modal" aria-labelledby="hotel-detail-title">
+  return <div className="modal-backdrop" role="presentation"><section className="modal" role="dialog" aria-modal="true" aria-labelledby="hotel-detail-title">
     <div className="modal-head"><h2 id="hotel-detail-title">Detalle del hotel</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
     {loading && <p role="status">Cargando información del hotel…</p>}
     {error && <div role="alert" className="empty"><p>{error}</p><button className="secondary" onClick={onClose}>Cerrar</button></div>}
