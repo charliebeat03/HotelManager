@@ -258,3 +258,13 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 - [ ] Completar CRUD y validaciones de módulos pendientes; mantener explícitos los estados no implementados.
 - [ ] Añadir pruebas de interfaz, accesibilidad y responsive.
 - [ ] Abrir/revisar PR de integración de código fuente cuando el paquete esté versionado.
+
+
+### Evidencia de instalación del paquete frontend (2026-12-15)
+
+- [x] Comprobar versiones del entorno de revisión: Node.js 22.16.0 y npm 10.9.2.
+- [x] Intentar instalación offline para detectar dependencias disponibles en caché.
+- [ ] Repetir `npm install` con acceso funcional a `https://registry.npmjs.org/` (o un mirror confiable accesible).
+- [ ] Ejecutar `npm run typecheck` y `npm run build` después de instalar.
+
+Resultado del intento offline: `ENOTCACHED` para `@types/react`; no se pudo validar la compilación.
