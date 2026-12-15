@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Building2, RefreshCw } from 'lucide-react';
 import { ApiError, hotelApi, type ApiHotel } from './api';
+import HotelDetailsModal from './HotelDetailsModal';
 
 export default function HotelsPage() {
   const [hotels, setHotels] = useState<ApiHotel[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [detailId, setDetailId] = useState<number | null>(null);
 
   async function loadHotels() {
     setLoading(true);
@@ -35,6 +37,7 @@ export default function HotelsPage() {
       <h3>{hotel.nombre}</h3>
       <p>{hotel.ciudad}, {hotel.pais}</p>
       <div className="hotel-foot"><span>{hotel.categoria}</span><b>{hotel.estrellas} estrellas</b></div>
+      <button className="text-btn" onClick={() => setDetailId(hotel.id_hotel)}>Ver detalle y monedas</button>
     </article>)}</div>
   </section>;
 }
