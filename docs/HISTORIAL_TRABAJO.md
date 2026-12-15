@@ -260,3 +260,13 @@ Añadir al inicio una sección nueva con:
 - Se inspeccionó la copia limpia extraída en un entorno Linux con Node.js `v22.16.0` y npm `10.9.2`.
 - Se intentó `npm install --ignore-scripts --no-audit --no-fund --offline` para comprobar si las dependencias estaban disponibles en caché. Resultado: falló con `ENOTCACHED` al solicitar `@types/react`; el entorno no tiene esa dependencia en caché y no permite resolverla sin acceso al registro.
 - Este resultado no indica un defecto del código fuente ni reproduce exactamente la red de la computadora del usuario. `npm install`, `npm run typecheck` y `npm run build` siguen pendientes en un entorno con acceso al registro.
+
+
+## 2026-12-15: base frontend y cliente REST tipado
+
+- Se creó la aplicación inicial React + TypeScript + Vite bajo `frontend/hotelmanager/` en la rama `frontend/mock-first-delivery`.
+- Se corrigieron importaciones TypeScript sin uso que impedían la comprobación estática.
+- El workflow de frontend terminó correctamente en GitHub Actions: run [49613719624](https://github.com/charliebeat03/HotelManager/actions/runs/49613719624), commit `2c8a617e90a5c3c1e4481b233099e589710423b1`.
+- Se añadió `frontend/hotelmanager/src/api.ts` (commit `5deec08377769e8d469d5e4eea7cf62d25579ebf`) con cliente HTTP centralizado, tipos alineados con los endpoints actuales y manejo de errores de red/HTTP.
+- La nueva capa REST no está conectada a los componentes. La interfaz permanece en modo demostración con localStorage; no se han probado llamadas reales desde navegador contra PostgreSQL.
+- La PR #1 sigue abierta y sin fusionar. Próxima tarea: integrar de forma incremental hoteles/habitaciones/clientes/reservas, sin simular operaciones ausentes y con pruebas de estados de carga, error y vacío.
