@@ -309,3 +309,9 @@ Añadir al inicio una sección nueva con:
 
 
 - Verificación final de esta iteración: GitHub Actions run [49616642727](https://github.com/charliebeat03/HotelManager/actions/runs/49616642727), commit `e56d2d437e2a69079c55ada8f14b5f0fc46f9bb5`, terminó con `success`. Los pasos `npm install`, `npm run typecheck` y `npm run build` completaron correctamente. Esto valida instalación, tipos y compilación; no sustituye pruebas de interacción en navegador ni una prueba conectada a PostgreSQL real.
+
+
+- Se completó la vista de detalle del hotel: `HotelDetailsModal.tsx` consulta `GET /api/v1/hotels/{id}` y `GET /api/v1/hotels/{id}/currencies`, mostrando datos de contacto, ubicación, categoría, fecha de apertura, estado y monedas habilitadas. `HotelsPage.tsx` incorpora la acción «Ver detalle y monedas». `api.ts` define el tipo `ApiHotelDetail` con los campos del endpoint de detalle.
+- En modo API se ocultaron los controles globales que solo filtraban datos mock; cada vista conectada mantiene sus propios filtros respaldados por la API. Cambio en `src/App.tsx`.
+- La primera ejecución de CI para el modal falló porque la acción aún no estaba renderizada en el JSX; se corrigió en commit `559f7cc0d15fa1ee397a724c329f75ac9322a07e`. GitHub Actions run [49617025920](https://github.com/charliebeat03/HotelManager/actions/runs/49617025920) terminó con `success`: `npm install`, `npm run typecheck` y `npm run build` pasaron.
+- Esta evidencia cubre instalación, chequeo estático y compilación. Sigue pendiente la prueba funcional desde navegador contra una API conectada a PostgreSQL y pruebas automatizadas de componentes/E2E.
