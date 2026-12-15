@@ -99,3 +99,6 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 
 
 - Verificación posterior: GitHub Actions run [49614092832](https://github.com/charliebeat03/HotelManager/actions/runs/49614092832), disparado por el commit del cliente REST `5deec08377769e8d469d5e4eea7cf62d25579ebf`, terminó con `success`. Confirma typecheck y build del cliente tipado; no confirma integración en navegador ni conexión con PostgreSQL.
+
+
+- Se añadió `src/ClientsPage.tsx` y se incorporó la sección Clientes al menú. En modo API consulta `GET /clients` con búsqueda y estados de carga, error, reintento y vacío; en modo mock informa cómo habilitar la consulta real. No se simula alta ni edición. Commit: `eabbd8add481bb55d9392d72b66b8e0401fb5fa8` (vista) y `c3431c95ea2fa66a5866ae367754f10983de4dec` (navegación). La CI correspondiente sigue en ejecución al momento de esta nota.
