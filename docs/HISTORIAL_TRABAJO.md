@@ -239,3 +239,17 @@ Añadir al inicio una sección nueva con:
 - Pendientes/bloqueos:
 - Próximo paso:
 - Commit/PR:
+
+
+## 2026-12-15: recepción y revisión del paquete inicial de frontend
+
+- Se recibió `HotelManager_frontend.zip` desde la conversación y se verificó su integridad.
+- El ZIP original contiene 21 entradas, de las cuales 2 son artefactos temporales bajo `node_modules/.tmp`; se excluyeron esos artefactos en una copia limpia.
+- Se identificó React 18, TypeScript, Vite, React Router, Lucide y Recharts; el paquete contiene 19 archivos fuente/configuración tras la limpieza.
+- Se revisó el alcance: pantallas iniciales para dashboard, hoteles, habitaciones, calendario, reservas, huéspedes, clientes, empleados, servicios, tarifas, facturación, pagos y monedas. Varias secciones del menú usan pantallas de preparación y no constituyen CRUD terminado.
+- Se ajustó el README de la copia limpia para usar npm, documentar las limitaciones y dejar claro que la integración API aún no está implementada.
+- Se detectó que el adaptador original usaba `VITE_API_URL` y recursos CRUD genéricos que no coinciden con el contrato REST actual (`VITE_API_BASE_URL`, `/api/v1`). La copia limpia reserva la variable correcta y evita presentar el modo API como terminado.
+- Se confirmó que el repositorio ya tiene backend FastAPI/PostgreSQL y que la rama de integración es `main`; se comprobó permiso de escritura. La rama de trabajo es `frontend/mock-first-delivery`.
+- Se añadió `frontend/README.md` con el alcance, limitaciones y pasos de integración.
+- **Limitación de publicación:** la conexión GitHub disponible en esta sesión permite crear/actualizar archivos de texto y objetos Git, pero no proporciona carga binaria directa del ZIP adjunto. Por ello, el código fuente no se declara publicado en esta iteración. La copia limpia se entrega por separado para que pueda incorporarse como archivos en la siguiente operación.
+- No se ejecutó `npm install`, `npm run typecheck` ni `npm run build`; no se declara compilación verificada.
