@@ -43,6 +43,7 @@ function query(params: Record<string, string | number | boolean | undefined>): s
   return value ? `?${value}` : '';
 }
 
+export type ApiHealth = { status: 'ok' | 'degraded'; database: 'connected' | 'unavailable' };
 export type ApiHotel = {
   id_hotel: number; nombre: string; direccion: string; telefono: string | null;
   email: string | null; activo: boolean; ciudad: string; pais: string;
@@ -90,6 +91,10 @@ export type ClientCreate = {
     razon_social: string; identificador_fiscal: string; email?: string | null;
     telefono?: string | null; direccion?: string | null; id_ciudad?: number | null;
   };
+};
+
+export const healthApi = {
+  get: () => request<ApiHealth>('/health'),
 };
 
 export const hotelApi = {
