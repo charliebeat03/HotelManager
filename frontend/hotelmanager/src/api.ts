@@ -103,7 +103,7 @@ export const hotelApi = {
 export const reservationApi = {
   list: (params: { hotel_id?: number; status?: string; limit?: number; offset?: number } = {}) =>
     request<ApiReservation[]>(`/reservations${query(params)}`),
-  detail: (id: number) => request<Record<string, unknown>>(`/reservations/${id}`),
+  detail: (id: number) => request<ApiReservationDetail>(`/reservations/${id}`),
   create: (payload: {
     id_hotel: number; id_cliente: number; id_moneda: number; codigo_reserva: string;
     observaciones?: string | null;
