@@ -38,3 +38,10 @@ Los datos iniciales y la persistencia están aislados en `src/data.ts`. No se re
 
 ## Seguridad
 No hay autenticación ni autorización en esta interfaz. No publicar con información personal real ni considerarla un sistema listo para producción.
+
+
+## Cliente REST disponible
+
+Se añadió `src/api.ts` como cliente HTTP centralizado y tipado para las rutas que existen en el backend: lectura de hoteles, habitaciones y monedas; lectura y creación de reservas; y lectura, detalle y creación de clientes. Usa `VITE_API_BASE_URL` (por defecto `http://localhost:8000/api/v1`) y normaliza errores de red y respuestas HTTP.
+
+Este cliente es una capa de integración, no significa que las pantallas estén conectadas todavía. La interfaz visible continúa en modo mock y no se debe activar un modo API en la UI hasta conectar los recursos, manejar carga/error/vacío y probarlos contra PostgreSQL. No hay endpoints de edición/eliminación ni autenticación en el contrato actual.
