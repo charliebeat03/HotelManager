@@ -77,8 +77,8 @@ export default function ReservationCreateModal({ onClose, onCreated }: { onClose
     } finally { setSaving(false); }
   }
 
-  return <div className="modal-backdrop" role="presentation"><form className="modal" onSubmit={submit}>
-    <div className="modal-head"><h2>Nueva reserva</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
+  return <div className="modal-backdrop" role="presentation"><form className="modal" role="dialog" aria-modal="true" aria-labelledby="reservation-create-title" onSubmit={submit}>
+    <div className="modal-head"><h2 id="reservation-create-title">Nueva reserva</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
     {loading ? <p role="status">Cargando hoteles y clientes…</p> : <>
       <label>Hotel<select required value={hotelId} onChange={event => setHotelId(event.target.value)}><option value="">Seleccionar hotel</option>{hotels.map(hotel => <option key={hotel.id_hotel} value={hotel.id_hotel}>{hotel.nombre}</option>)}</select></label>
       <label>Cliente<select required value={clientId} onChange={event => { const value=event.target.value; setClientId(value); const client=clients.find(item=>item.id_cliente===Number(value)); setPersonId(client?.persona?.id_persona ? String(client.persona.id_persona) : ''); }}><option value="">Seleccionar cliente persona</option>{clients.map(client => <option key={client.id_cliente} value={client.id_cliente}>{client.persona?.nombres} {client.persona?.apellidos}</option>)}</select></label>
