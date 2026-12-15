@@ -268,3 +268,16 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 - [ ] Ejecutar `npm run typecheck` y `npm run build` después de instalar.
 
 Resultado del intento offline: `ENOTCACHED` para `@types/react`; no se pudo validar la compilación.
+
+
+## Actualización frontend — 2026-12-15
+
+- [x] Publicar la primera aplicación React + TypeScript + Vite en `frontend/hotelmanager/` en la rama `frontend/mock-first-delivery`.
+- [x] Añadir CI de frontend para typecheck y build; el commit `2c8a617e90a5c3c1e4481b233099e589710423b1` terminó con GitHub Actions en estado `success` (run 49613719624).
+- [x] Añadir cliente HTTP centralizado y tipos TypeScript para los endpoints actualmente existentes en `frontend/hotelmanager/src/api.ts` (commit `5deec08377769e8d469d5e4eea7cf62d25579ebf`).
+- [ ] Conectar las vistas de hoteles, habitaciones, reservas y clientes al cliente REST con estados de carga/error/vacío y pruebas de integración.
+- [ ] Sustituir los datos mock incompletos por fixtures documentados y ampliar la cobertura de pruebas frontend.
+- [ ] Completar CRUD solo donde existan endpoints; documentar en UI las operaciones que todavía no ofrece la API.
+- [ ] Completar módulos de huéspedes, tarifas, servicios, facturación/pagos, empleados y mantenimiento cuando sus contratos backend estén disponibles.
+- [ ] Implementar autenticación/autorización antes de cualquier despliegue administrativo público.
+- [ ] Ejecutar revisión responsive y accesibilidad con evidencia en navegador real.
