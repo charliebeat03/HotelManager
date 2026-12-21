@@ -266,3 +266,11 @@ Añadir al inicio una sección nueva con:
 - La auditoría estática se realizó directamente sobre el ZIP original adjunto, sin alterar el SQL ni el diccionario.
 - No se ejecutó PostgreSQL local en esta iteración; la validación de ejecución permanece respaldada por el workflow PostgreSQL ya registrado.
 - El PR frontend no se aceptó ni fusionó: esta iteración solo inspeccionó su metadato, archivos y parches representativos.
+
+
+## 2026-12-21: sincronización de la implementación de tarifas
+
+- El PR #3 original `feat/room-rates-api` ejecutó el workflow Backend PostgreSQL con conclusión `success` (run 50828044475).
+- Tras integrar la auditoría documental PR #2, se comprobó que la rama original había quedado divergente: 10 commits por delante y 1 por detrás de `main`; GitHub indicó `mergeable=false`.
+- Para evitar sobrescribir la auditoría ya integrada, se creó `feat/room-rates-api-sync` desde el `main` actualizado y se re-aplicaron los dos archivos funcionales, el router y el contrato/documentación.
+- Se conserva intacta la rama original y su PR #3 como referencia; la nueva rama debe pasar CI y revisión antes de abrir/aceptar un PR.

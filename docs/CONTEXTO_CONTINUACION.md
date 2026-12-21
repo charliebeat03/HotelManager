@@ -147,3 +147,12 @@ La CI valida el alcance probado, no convierte el backend completo en producto te
 ## 8. Instrucción para la IA que retome el trabajo
 
 No te limites a proponer. Continúa ejecutando el siguiente trabajo que esté desbloqueado, usando las herramientas disponibles para inspeccionar y actualizar el repositorio. Antes de cada iteración, vuelve a revisar si los compañeros subieron ramas o PR. No sobrescribas trabajo ajeno. Mantén documentación y TODO sincronizados. Informa claramente qué cambiaste, qué pruebas ejecutaste, qué no pudiste verificar y cuál es el siguiente paso.
+
+
+## Actualización de continuidad: tarifas de habitaciones (2026-12-21)
+
+- PR #2 de auditoría documental está integrado en `main`; su documento `database/design-reference/AUDITORIA_RESTRICCIONES.md` ya forma parte de la rama principal.
+- PR #3 original (`feat/room-rates-api`) tiene CI PostgreSQL aprobado (run 50828044475), pero quedó divergente después de PR #2: 10 commits ahead, 1 behind, `mergeable=false`.
+- Para evitar integrar documentación obsoleta, se creó `feat/room-rates-api-sync` desde el `main` actualizado y se re-aplicó la implementación de tarifas, sus cinco pruebas, el router y la documentación.
+- La rama sincronizada todavía requiere CI propio. No fusionar hasta verificar el resultado y revisar el diff.
+- El PR #1 frontend continúa abierto/en borrador, no integrado.
