@@ -239,3 +239,15 @@ Añadir al inicio una sección nueva con:
 - Pendientes/bloqueos:
 - Próximo paso:
 - Commit/PR:
+
+
+## 2026-12-21: primera implementación de tarifas de habitaciones
+
+- Se creó la rama `feat/room-rates-api` desde `main`.
+- Se añadió `backend/app/api/v1/endpoints/room_rates.py` con GET filtrable y POST transaccional bajo `/api/v1/hotels/{hotel_id}/room-rates`.
+- El listado puede filtrar por tipo, moneda y fecha de vigencia; respeta el rango inclusivo del diseño SQL.
+- La creación valida existencia del hotel y tipo, moneda habilitada y rango de fechas. La restricción GiST del esquema protege contra vigencias solapadas y se traduce a HTTP 409.
+- Se registró el router en `backend/app/api/v1/router.py`.
+- Se añadieron cinco pruebas de integración PostgreSQL en `backend/tests/test_room_rates_api_integration.py`: filtro de tarifa vigente, hotel inexistente, creación y solapamiento, moneda no habilitada y vigencia invertida.
+- Se actualizó `docs/CONTRATO_API_FRONTEND.md`.
+- No se ha ejecutado todavía CI de esta rama; el comportamiento queda pendiente de evidencia automatizada antes de integrar.
