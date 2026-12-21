@@ -1,6 +1,6 @@
 # Estado de implementación
 
-Última revisión documental y de GitHub: **2026-12-05**.
+Última revisión documental y de GitHub: **2026-12-21**.
 
 ## Integrado en main
 
@@ -12,6 +12,7 @@
 - El paquete SQL restaurado pasó la verificación SHA-256 de sus seis archivos.
 - La CI verificó 36 tablas, 206 columnas de tablas base, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
 - El diccionario Excel y SQL coinciden en 206/206 nombres de atributos y tipos/tamaños. SQL, DBML y Mermaid coinciden en sus 36 tablas; DBML declara 56 referencias. Informe en `database/design-reference/VALIDACION_DICCIONARIO.md`.
+- Auditoría individual adicional: 36 PK, 56 FK (64 mapeos de columnas), 28 UNIQUE y 45 CHECK comparados contra el diccionario sin discrepancias. Se inventariaron 3 EXCLUDE GiST y 39 índices explícitos. Ver `database/design-reference/AUDITORIA_RESTRICCIONES.md`.
 - Se corrigió el comportamiento de habitaciones/monedas por hotel inexistente: debe devolver 404, diferenciándolo de un hotel válido sin registros.
 
 - Estructura inicial FastAPI y configuración por variables de entorno.
@@ -46,6 +47,12 @@
 
 - No hay `psql`, servidor `postgres` ni Docker disponibles en el contenedor local. La validación PostgreSQL se ejecuta en GitHub Actions.
 - La suite pasa en CI con Python 3.12 y PostgreSQL 16; el contenedor local no pudo instalar psycopg por falta de resolución de red.
+
+## Actividad de colaboración revisada el 2026-12-21
+
+- Se encontró el PR #1 de frontend en `frontend/mock-first-delivery`, abierto y en borrador; no está integrado.
+- El PR añade 32 archivos del frontend React/TypeScript/Vite. Su workflow Frontend checks run [49618186206](https://github.com/charliebeat03/HotelManager/actions/runs/49618186206) terminó correctamente; el PR declara 5 pruebas Vitest, typecheck y build aprobados.
+- La revisión estática no sustituye una prueba manual en navegador contra backend PostgreSQL activo. El PR sigue pendiente de revisión y no debe considerarse integrado.
 
 ## Actividad de colaboración revisada el 2026-12-05
 
