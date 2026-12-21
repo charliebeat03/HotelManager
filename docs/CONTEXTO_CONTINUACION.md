@@ -119,6 +119,12 @@ La CI valida el alcance probado, no convierte el backend completo en producto te
 11. No fusionar PR de compañeros sin revisión.
 12. Al terminar, escribir exactamente qué debe hacerse a continuación.
 
+## Trabajo funcional iniciado el 2026-12-21
+
+- Rama `feat/room-rates-api`: implementación inicial GET/POST de tarifas de habitaciones, con cinco pruebas de integración PostgreSQL. Revisar el workflow de su PR antes de integrarla.
+- La auditoría individual de restricciones está en la rama `docs/audit-db-constraints`, PR #2; no está integrada.
+- PR #1 de frontend sigue abierto y en borrador; el responsable principal asume su revisión y continuación.
+
 ## 7. Próxima secuencia recomendada
 
 **Bloque A: cerrar la auditoría de base de datos**
