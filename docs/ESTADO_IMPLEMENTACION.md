@@ -55,6 +55,13 @@
 - Los commits posteriores del 2026-12-05 corresponden a la actualización documental realizada por el responsable principal en esta sesión.
 - No hay contribuciones de compañeros visibles en ramas o PR. Esto no permite descartar trabajo local no subido.
 
+## Nueva implementación en revisión: tarifas de habitaciones
+
+- Rama `feat/room-rates-api`: GET filtrable y POST transaccional bajo `/api/v1/hotels/{hotel_id}/room-rates`.
+- Validaciones de hotel, tipo de habitación, moneda habilitada, importe y vigencia; solapamientos protegidos por EXCLUDE GiST y mapeados a 409.
+- Se añadieron cinco pruebas de integración PostgreSQL y se actualizó el contrato frontend.
+- No se considera integrado ni validado hasta que el workflow PostgreSQL de su PR termine correctamente.
+
 ## En desarrollo / siguiente iteración
 
 1. Ampliar filtros/paginación y pruebas de validación de parámetros.

@@ -149,3 +149,37 @@ Respuesta GET de un cliente persona (la clave `empresa` es null):
 La respuesta de empresa usa `persona: null` y un objeto `empresa` con `id_empresa`, `razon_social`, `identificador_fiscal`, `email`, `telefono`, `direccion` e `id_ciudad`.
 
 La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_registro`, `id_persona` e `id_empresa`.
+
+## Tarifas de habitaciones (módulo 1, implementación inicial)
+
+### Listado
+
+- `GET /api/v1/hotels/{hotel_id}/room-rates`
+- Filtros opcionales: `id_tipo_habitacion`, `id_moneda`, `fecha`, `limit` (1–200, predeterminado 50) y `offset` (predeterminado 0).
+- Si se indica `fecha`, devuelve tarifas vigentes ese día, considerando `fecha_inicio <= fecha` y `fecha_fin IS NULL OR fecha_fin >= fecha`. La vigencia de tarifa del SQL es inclusiva.
+- Si el hotel no existe, devuelve 404. Un hotel existente sin tarifas devuelve una lista vacía.
+- Cada elemento incluye `id_tarifa_habitacion`, `id_hotel`, `id_tipo_habitacion`, `tipo_habitacion`, `id_moneda`, `codigo_iso`, `moneda`, `precio_noche`, `fecha_inicio` y `fecha_fin`.
+
+### Creación
+
+- `POST /api/v1/hotels/{hotel_id}/room-rates`
+- Payload:
+
+~~~json
+{
+  "id_tipo_habitacion": 2,
+  "id_moneda": 1,
+  "precio_noche": "125.50",
+  "fecha_inicio": "2028-01-01",
+  "fecha_fin": "2028-01-31"
+}
+~~~
+
+- Respuesta HTTP 201 con los datos de la tarifa creada.
+- Hotel inexistente: 404.
+- Tipo de habitación inexistente o moneda no habilitada para ese hotel: 422.
+- Precio negativo, identificadores inválidos o vigencia invertida: 422.
+- Solapamiento con otra tarifa de la misma combinación hotel/tipo/moneda: 409, aplicado por `ex_tah_sin_solape` en PostgreSQL.
+- La operación de escritura usa una transacción y no modifica el SQL de referencia.
+
+La implementación y las pruebas PostgreSQL están en revisión en la rama `feat/room-rates-api`; no considerar este contrato integrado en `main` hasta aceptar su PR y comprobar CI.
