@@ -28,16 +28,15 @@ Leer en este orden:
 
 Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md y los README de cada módulo. Si se trabaja en frontend, leer docs/CONTEXT_PROMPT_FRONTEND_COMPANERO.md. Todo PR debe completar .github/pull_request_template.md.
 
-## 2. Estado verificado en GitHub al 2026-12-05
+## 2. Estado verificado en GitHub al 2026-12-21
 
 - Repositorio: charliebeat03/HotelManager.
-- La búsqueda de ramas devolvió main; se consultó la página siguiente y no devolvió más ramas.
-- La búsqueda de Pull Requests en todos los estados no devolvió resultados.
-- El último commit anterior a la iteración documental era dc1b0d6 (2026-12-01 17:51:18 UTC).
-- Después se añadieron varios commits documentales propios el 2026-12-05; entre ellos están la guía de continuidad (d30dcdd), la bitácora y el registro de commits.
-- No se encontraron entregas de compañeros visibles en ramas o PR en esta revisión.
-- Esto no demuestra que hayan trabajado localmente o en otro lugar.
-- No modificar ni integrar código de compañeros hasta localizar su rama/PR y revisar el contenido.
+- Se encontró el PR #1 de frontend, rama `frontend/mock-first-delivery`, autor `jorge2207jdk`; sigue abierto y en borrador, no fusionado.
+- El PR incluye 32 archivos frontend y workflow. El run [49618186206](https://github.com/charliebeat03/HotelManager/actions/runs/49618186206) finalizó correctamente; declara 5 pruebas Vitest, typecheck y build aprobados.
+- La revisión estática de parches representativos encontró la estructura React + TypeScript + Vite, cliente API y vistas de hoteles, habitaciones, clientes y reservas. Faltan pruebas manuales de navegador contra PostgreSQL activo y validación de teclado/foco.
+- El PR no se ha integrado. La rama propia `docs/audit-db-constraints` contiene únicamente esta iteración documental.
+- Nelson tiene asignados módulos 3 y 6; debe trabajar en rama propia y PR. Jorge queda temporalmente fuera de la planificación activa; el responsable principal asume la continuidad del frontend.
+- No asumir que una entrega está integrada solo porque exista un PR; revisar y probar antes de fusionar.
 
 ## 3. Arquitectura y decisiones técnicas actuales
 
@@ -121,9 +120,14 @@ La CI valida el alcance probado, no convierte el backend completo en producto te
 
 ## 7. Próxima secuencia recomendada
 
+**Estado de equipo actualizado el 2026-12-21**
+- Responsable principal: módulos 1, 2, 4 y 5, frontend asumido temporalmente, integración y seguridad.
+- Nelson: módulos 3 y 6, rama propia y PR.
+- Jorge: no disponible temporalmente. PR #1 frontend pendiente de revisión; no integrado.
+
 **Bloque A: cerrar la auditoría de base de datos**
 1. Revisar en detalle diccionario Excel, informe, normalización y diagramas.
-2. Comparar cada PK/FK/UNIQUE/CHECK/EXCLUDE/índice contra el diccionario.
+2. Comparar cada PK/FK/UNIQUE/CHECK/EXCLUDE/índice contra el diccionario. (PK/FK/UNIQUE/CHECK comparados; EXCLUDE e índices inventariados; revisar sus pruebas funcionales específicas.)
 3. Revisar la última ejecución CI después de cambios del restaurador.
 4. Añadir prueba de concurrencia simultánea y revisar funciones/triggers financieros.
 
