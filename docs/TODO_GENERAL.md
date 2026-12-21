@@ -57,7 +57,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Reconciliar conteo de índices: 37 `CREATE INDEX` + 2 `CREATE UNIQUE INDEX` = 39.
 - [x] Comparar los 206 nombres tabla/atributo y tipos/tamaños del diccionario contra el SQL: 206/206 coinciden.
 - [x] Comparar conjuntos de tablas SQL/DBML/Mermaid: 36/36 coinciden; DBML declara 56 refs.
-- [ ] Comparar individualmente cada PK, FK, UNIQUE, CHECK, EXCLUDE e índice con el diccionario.
+- [x] Comparar individualmente PK, FK, UNIQUE y CHECK contra el diccionario; inventariar EXCLUDE e índices. Resultado: 36 PK, 56 FK (64 mapeos compuestos), 28 UNIQUE y 45 CHECK sin discrepancias; 3 EXCLUDE y 39 índices inventariados. Ver `database/design-reference/AUDITORIA_RESTRICCIONES.md`.
 - [ ] Resolver discrepancias entre SQL, documentación y consultas del backend.
 - [ ] Decidir cómo versionar el esquema validado dentro del repositorio sin perder la trazabilidad del ZIP.
 - [ ] Preparar migraciones/versionado de cambios de esquema.
