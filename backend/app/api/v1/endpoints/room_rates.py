@@ -41,7 +41,7 @@ def list_room_rates(
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ):
-    filters = ["th.id_hotel=%s"]
+    filters = ["tr.id_hotel=%s"]
     params: list[object] = [hotel_id]
     if id_tipo_habitacion is not None:
         filters.append("tr.id_tipo_habitacion=%s")
