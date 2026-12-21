@@ -149,3 +149,34 @@ Respuesta GET de un cliente persona (la clave `empresa` es null):
 La respuesta de empresa usa `persona: null` y un objeto `empresa` con `id_empresa`, `razon_social`, `identificador_fiscal`, `email`, `telefono`, `direccion` e `id_ciudad`.
 
 La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_registro`, `id_persona` e `id_empresa`.
+
+## Tarifas de habitaciones (módulo 1, primera implementación)
+
+### Listado
+- `GET /api/v1/hotels/{hotel_id}/room-rates`
+- Filtros opcionales: `id_tipo_habitacion`, `id_moneda`, `fecha`, `limit` (1–200, predeterminado 50) y `offset` (predeterminado 0).
+- Con `fecha`, devuelve tarifas vigentes ese día: `fecha_inicio <= fecha` y `fecha_fin IS NULL OR fecha_fin >= fecha`. La vigencia es inclusiva.
+- Hotel inexistente: 404. Hotel existente sin tarifas: lista vacía.
+- Cada elemento incluye identificadores de tarifa/hotel/tipo/moneda, nombre del tipo, código y nombre de moneda, precio y fechas de vigencia.
+
+### Creación
+- `POST /api/v1/hotels/{hotel_id}/room-rates`
+- Payload de ejemplo:
+
+~~~json
+{
+  "id_tipo_habitacion": 2,
+  "id_moneda": 1,
+  "precio_noche": "125.50",
+  "fecha_inicio": "2028-01-01",
+  "fecha_fin": "2028-01-31"
+}
+~~~
+
+- Respuesta HTTP 201 con la tarifa creada.
+- Hotel inexistente: 404.
+- Tipo de habitación inexistente o moneda no habilitada para ese hotel: 422.
+- Precio/IDs inválidos o rango invertido: 422.
+- Conflicto de integridad o vigencias solapadas: 409.
+- La creación es transaccional; PostgreSQL aplica la restricción `ex_tah_sin_solape`.
+- Esta implementación se encuentra en una rama de integración y requiere CI PostgreSQL aprobada antes de fusionarse.
