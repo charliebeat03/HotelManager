@@ -239,3 +239,30 @@ Añadir al inicio una sección nueva con:
 - Pendientes/bloqueos:
 - Próximo paso:
 - Commit/PR:
+
+
+## 2026-12-21: auditoría individual de restricciones y revisión de entrega frontend
+
+### Auditoría de base de datos
+
+- Se compararon las 36 PK, las 56 FK, los 28 grupos UNIQUE y las 45 CHECK del SQL original con el diccionario Excel.
+- Las FK compuestas se expandieron a 64 mapeos de columnas origen/destino; los 64 coinciden.
+- Los 28 grupos UNIQUE coinciden exactamente, incluidos los compuestos.
+- Las 59 referencias de expresiones CHECK del diccionario se separaron y compararon contra las 45 restricciones SQL; no se detectaron discrepancias.
+- Se inventariaron las 3 restricciones EXCLUDE GiST y los 39 índices explícitos, incluidos 2 índices únicos parciales.
+- Se añadió `database/design-reference/AUDITORIA_RESTRICCIONES.md` con metodología, resultados y limitaciones.
+
+### Revisión de colaboración/frontend
+
+- Se encontró el PR #1 `feat(frontend): connect HotelManager core screens to REST API`, rama `frontend/mock-first-delivery`, creado por `jorge2207jdk`. Sigue abierto y en borrador, no integrado.
+- El PR cambia 32 archivos, añade la aplicación React + TypeScript + Vite, vistas principales, cliente API, pruebas y workflow frontend.
+- El workflow Frontend checks run [49618186206](https://github.com/charliebeat03/HotelManager/actions/runs/49618186206) terminó con conclusión `success`; el PR declara 5 pruebas Vitest aprobadas y build/typecheck correctos.
+- La revisión estática confirmó que `GET /api/v1/health` sí coincide con el endpoint: el contrato escribe `/health` como ruta relativa a `VITE_API_BASE_URL=/api/v1`. No es un defecto.
+- El frontend todavía requiere pruebas manuales de navegador, accesibilidad/foco y conexión a un backend PostgreSQL activo; no se fusionó el PR.
+- Se creó la rama propia `docs/audit-db-constraints` para documentar la auditoría sin modificar `main` ni la rama de Jorge.
+
+### Evidencia y límites
+
+- La auditoría estática se realizó directamente sobre el ZIP original adjunto, sin alterar el SQL ni el diccionario.
+- No se ejecutó PostgreSQL local en esta iteración; la validación de ejecución permanece respaldada por el workflow PostgreSQL ya registrado.
+- El PR frontend no se aceptó ni fusionó: esta iteración solo inspeccionó su metadato, archivos y parches representativos.
