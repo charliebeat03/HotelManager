@@ -7,7 +7,7 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 - **Etapa 1 (Fases 0–3):** completada e integrada en main mediante PR #6.
 - **Etapa 2 (Fases 4–7):** módulos 1–4 implementados en PR #8, pendiente de integración final. PR #7 de Nelson ya está integrado en main.
 - **Base de datos:** SQL de referencia preservado; CI PostgreSQL 16 ejecuta esquema, seed, consultas y pruebas negativas.
-- **Backend de Etapa 2:** 152 pruebas PostgreSQL aprobadas; inventario OpenAPI de 117 operaciones validado.
+- **Backend de Etapa 2:** 153 pruebas PostgreSQL aprobadas; inventario OpenAPI de 117 operaciones validado.
 - **Frontend de Etapa 2:** pantallas API de hoteles, habitaciones, tarifas, reservas, personas/huéspedes, servicios y empleados. Typecheck, 5 pruebas Vitest y build aprobados.
 - **Pendiente:** facturación/pagos, UI de mantenimiento, rediseño UX integral, autenticación/roles/aislamiento y pruebas visuales locales. No desplegar públicamente hasta completar seguridad.
 ## Puesta en marcha
