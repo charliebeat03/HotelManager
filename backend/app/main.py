@@ -79,7 +79,7 @@ def _role_can_access(method: str, path: str, role: str) -> bool:
     relative = path[len(prefix):] if path.startswith(prefix) else path
     read = method in {"GET", "HEAD"}
 
-    if relative.startswith("/dashboard"):
+    if relative.startswith(("/auth", "/dashboard")):
         return True
     if relative.startswith(("/invoices", "/payments", "/payment-methods")):
         return role == "FINANZAS"
