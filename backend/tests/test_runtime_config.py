@@ -64,3 +64,21 @@ def test_production_requires_explicit_database_url(monkeypatch):
             auto_create_database=False,
             database_url="postgresql://postgres:postgres@127.0.0.1:5432/hotelmanager",
         )
+
+
+def test_validation_errors_use_standard_safe_envelope(api_client):
+    response = api_client.get("/api/v1/hotels/1/rooms?limit=201")
+    assert response.status_code == 422
+    payload = response.json()
+    assert payload["detail"] == "Los datos enviados no son válidos."
+    assert payload["error"]["code"] == "VALIDATION_ERROR"
+    assert payload["error"]["fields"]
+    assert all("input" not in field for field in payload["error"]["fields"])
+
+
+def test_http_errors_use_standard_envelope(api_client):
+    response = api_client.get("/api/v1/hotels/2147483647/rooms")
+    assert response.status_code == 404
+    payload = response.json()
+    assert payload["error"]["code"] == "HTTP_ERROR"
+    assert payload["detail"] == "Hotel no encontrado"
