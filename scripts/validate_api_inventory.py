@@ -9,6 +9,9 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.main import app  # noqa: E402
 
 EXPECTED = {
+    ("GET", "/api/v1/cities"),
+    ("GET", "/api/v1/hotel-categories"),
+    ("GET", "/api/v1/currencies"),
     ("GET", "/api/v1/hotels/{hotel_id}/availability"),
     ("POST", "/api/v1/clients/from-person/{person_id}"),
     ("GET", "/api/v1/people"),
