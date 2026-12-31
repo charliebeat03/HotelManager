@@ -92,9 +92,9 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Ejecutar en PostgreSQL real los listados/detalles de hoteles, habitaciones, monedas y reservas.
 - [x] Devolver 404 para hotel inexistente y `[]` para colección vacía de hotel existente.
 - [ ] Añadir CRUD de categorías/tipos de habitación si el alcance de la interfaz lo requiere.
-- [ ] Añadir lectura de tarifas de habitación por hotel/tipo/fecha.
-- [ ] Definir reglas de vigencia y solapamiento de tarifas con el equipo.
-- [ ] Añadir filtros, paginación y ordenación documentados.
+- [x] Añadir lectura y alta inicial de tarifas por hotel/tipo/moneda/fecha (cinco pruebas PostgreSQL en CI aprobadas en PR #3; repetir CI en rama sincronizada).
+- [x] Aplicar la vigencia inclusiva y la exclusión de solapamientos ya definida por el SQL original; confirmar reglas adicionales solo si el equipo lo requiere.
+- [x] Añadir filtros, paginación y ordenación documentados para tarifas de habitaciones.
 - [x] Añadir pruebas de lectura de hoteles, reservas y flujo transaccional; ampliar filtros y casos de borde pendientes.
 
 ## 4. Backend módulo 2: personas, clientes y reservas

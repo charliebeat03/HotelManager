@@ -74,3 +74,13 @@
 ## Advertencia
 
 La API actual no es apta para producción: no tiene autenticación/autorización. La base de datos y los flujos cubiertos por la CI sí se validaron contra PostgreSQL 16; los módulos y operaciones aún no implementados siguen fuera de esa validación. El contrato frontend es válido solo para los endpoints descritos y comprobados; el resto sigue siendo provisional.
+
+
+## Implementación en revisión: tarifas de habitaciones
+
+- Rama de integración sincronizada: `feat/room-rates-api-sync` (basada en el `main` actual).
+- Endpoints añadidos: `GET` y `POST /api/v1/hotels/{hotel_id}/room-rates`.
+- El listado permite filtrar por tipo, moneda y fecha de vigencia, con paginación.
+- La creación valida hotel, tipo, moneda habilitada, precio y rango de fechas; usa transacción y traduce conflictos de integridad/solapamiento a HTTP 409.
+- Se añadieron cinco pruebas de integración PostgreSQL. El CI del PR #3 original aprobó; esta rama sincronizada debe ejecutar su propio CI.
+- No marcar como integrado hasta que la nueva ejecución CI pase y el PR sea fusionado.
