@@ -101,9 +101,10 @@ export const hotelApi = {
   list: (params: { active?: boolean; limit?: number; offset?: number } = {}) =>
     request<ApiHotel[]>(`/hotels${query(params)}`),
   detail: (id: number) => request<ApiHotelDetail>(`/hotels/${id}`),
-  rooms: (hotelId: number, state?: string) =>
-    request<ApiRoom[]>(`/hotels/${hotelId}/rooms${query({ state })}`),
-  currencies: (hotelId: number) => request<ApiCurrency[]>(`/hotels/${hotelId}/currencies`),
+  rooms: (hotelId: number, state?: string, limit = 50, offset = 0) =>
+    request<ApiRoom[]>(`/hotels/${hotelId}/rooms${query({ state, limit, offset })}`),
+  currencies: (hotelId: number, limit = 50, offset = 0) =>
+    request<ApiCurrency[]>(`/hotels/${hotelId}/currencies${query({ limit, offset })}`),
 };
 
 export const reservationApi = {
