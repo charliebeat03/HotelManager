@@ -72,6 +72,25 @@ app.add_middleware(
 
 
 
+def _auth_error_response(request: Request, status_code: int, detail: str, code: str, challenge: bool = False):
+    headers = {"WWW-Authenticate": "Bearer"} if challenge else {}
+    origin = request.headers.get("origin")
+    allowed_origins = {item.strip() for item in settings.cors_origins.split(",") if item.strip()}
+    if origin and origin in allowed_origins:
+        headers.update({
+            "Access-Control-Allow-Origin": origin,
+            "Access-Control-Allow-Credentials": "true",
+            "Access-Control-Allow-Headers": "Authorization, Content-Type",
+            "Access-Control-Allow-Methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
+            "Vary": "Origin",
+        })
+    return JSONResponse(
+        status_code=status_code,
+        headers=headers,
+        content={"detail": detail, "error": {"code": code}},
+    )
+
+
 def _role_can_access(method: str, path: str, role: str) -> bool:
     if role in {"ADMIN_CADENA", "ADMIN_HOTEL"}:
         return True
@@ -115,34 +134,20 @@ async def authentication_and_authorization(request: Request, call_next):
     authorization = request.headers.get("authorization", "")
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token.strip():
-        return JSONResponse(
-            status_code=401,
-            headers={"WWW-Authenticate": "Bearer"},
-            content={"detail": "Autenticación requerida.", "error": {"code": "AUTH_REQUIRED"}},
-        )
+        return _auth_error_response(request, 401, "Autenticación requerida.", "AUTH_REQUIRED", challenge=True)
 
     try:
         with pool.connection() as connection:
             auth = auth_service.authenticate(connection, token.strip())
     except Exception:
         logger.exception("auth_session_validation_failed", extra={"request_path": path})
-        return JSONResponse(
-            status_code=503,
-            content={"detail": "No se pudo validar la sesión.", "error": {"code": "AUTH_UNAVAILABLE"}},
-        )
+        return _auth_error_response(request, 503, "No se pudo validar la sesión.", "AUTH_UNAVAILABLE")
 
     if auth is None:
-        return JSONResponse(
-            status_code=401,
-            headers={"WWW-Authenticate": "Bearer"},
-            content={"detail": "La sesión no existe, expiró o fue revocada.", "error": {"code": "SESSION_INVALID"}},
-        )
+        return _auth_error_response(request, 401, "La sesión no existe, expiró o fue revocada.", "SESSION_INVALID", challenge=True)
 
     if not _role_can_access(request.method, path, auth["rol"]):
-        return JSONResponse(
-            status_code=403,
-            content={"detail": "Su rol no tiene permiso para esta operación.", "error": {"code": "ROLE_FORBIDDEN"}},
-        )
+        return _auth_error_response(request, 403, "Su rol no tiene permiso para esta operación.", "ROLE_FORBIDDEN")
 
     request.state.auth = auth
     context_token = current_auth_context.set(auth)
