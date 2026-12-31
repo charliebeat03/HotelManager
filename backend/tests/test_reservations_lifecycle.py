@@ -77,6 +77,8 @@ def test_reservation_can_be_updated_and_guests_reassigned_then_cancelled(api_cli
     assert created.status_code==201,created.text
     reservation_id=created.json()["id_reserva"]
 
+    hotel_disabled=api_client.patch(f"/api/v1/hotels/{source['id_hotel']}",json={"activo":False})
+    assert hotel_disabled.status_code==409
     update=api_client.patch(f"/api/v1/reservations/{reservation_id}",json={"observaciones":"Actualizada"})
     assert update.status_code==200,update.text
     assert update.json()["observaciones"]=="Actualizada"
