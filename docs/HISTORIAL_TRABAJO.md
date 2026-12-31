@@ -312,3 +312,13 @@ Añadir al inicio una sección nueva con:
 - CI PostgreSQL run 52891725142 terminó en success: skills, inventario OpenAPI, restauración SHA-256, bootstrap primer arranque/idempotencia, esquema, seed, consultas, pruebas negativas y 57 pruebas Python.
 - Frontend checks run 52891725105 terminó en success: npm install, typecheck, Vitest y build.
 - La Etapa 1 está validada técnicamente; el paso final es integrar PR #6 a main y actualizar la continuidad con el SHA resultante.
+
+
+## 2026-12-31 — cierre e integración de Etapa 1
+
+- PR #6 se fusionó mediante squash en main. Commit integrado: `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`.
+- El último SHA del PR obtuvo Backend PostgreSQL validation run 52892136405: success; validación de 11 skills, inventario de 13 operaciones, restauración SHA-256, bootstrap primera ejecución/idempotencia, esquema, seed, consultas, restricciones y 57 pruebas Python.
+- Frontend checks run 52892136383: success; instalación npm, typecheck, cinco pruebas Vitest y build.
+- Se actualizaron TODO, estado, contexto y plan para reflejar la integración en main.
+- Etapa 1 (Fases 0–3) queda cerrada. Próxima etapa: Etapa 2 (Fases 4–7), módulos 1–4.
+- Pruebas visuales y funcionales de navegador siguen pendientes para la PC local en Fase 13; no se marcaron como realizadas.
