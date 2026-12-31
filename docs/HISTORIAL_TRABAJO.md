@@ -285,3 +285,14 @@ Añadir al inicio una sección nueva con:
 - Se creó `docs/PLAN_MAESTRO_FINALIZACION.md` con fases, tareas, responsables, criterios de salida, cobertura de pruebas, preparación de pruebas locales en PC y entregables académicos.
 - Restricción confirmada para la continuación: no crear Supabase ni exigir infraestructura cloud; las pruebas visuales y funcionales de navegador se realizarán localmente en PC.
 - Límites que deben permanecer visibles: dashboard todavía demo en modo API; módulos 3/4/5/6 incompletos; no hay autenticación/autorización; no se han ejecutado pruebas visuales locales.
+
+
+## 2026-12-31: integración final de la entrega frontend recuperada
+
+- Se consultó el workflow Frontend checks del PR #5, run 52886154588. Resultado success: npm install, npm run typecheck, npm test (5 pruebas) y npm run build completaron correctamente.
+- Se revisó el PR #5 (34 archivos finales incluyendo el plan y documentación actualizada); GitHub indicó mergeable true y cero commits detrás de main.
+- Se fusionó PR #5 mediante squash. Commit en main: `fbe28ef71d55a3e032dca942b3d2e1db72718695`.
+- Se cerró PR #1 como reemplazado por PR #5 y PR #3 como duplicado de PR #4, dejando comentarios explicativos. Las ramas originales permanecen disponibles.
+- Se añadió `docs/PLAN_MAESTRO_FINALIZACION.md` y se actualizó README, TODO, estado, contexto y README del frontend.
+- GitHub inició workflow Frontend checks por push a main, run 52886642071; en el momento del registro sigue en ejecución y debe revisarse por separado.
+- La validación CI no equivale a prueba visual ni funcional en navegador. Esas pruebas se realizarán localmente en PC con PostgreSQL local; no se crea Supabase ni servicio cloud.
