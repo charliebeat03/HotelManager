@@ -443,3 +443,17 @@ GRANT EXECUTE ON FUNCTION hotelmanager_current_hotel_ids() TO hotelmanager_app;
 GRANT EXECUTE ON FUNCTION hotelmanager_can_access_hotel(integer) TO hotelmanager_app;
 GRANT EXECUTE ON FUNCTION hotelmanager_link_new_cliente() TO hotelmanager_app;
 GRANT EXECUTE ON FUNCTION hotelmanager_link_new_persona() TO hotelmanager_app;
+
+
+-- Las vistas de lectura no deben ejecutarse con los privilegios de su propietario.
+DO $$
+DECLARE
+    view_name text;
+BEGIN
+    FOR view_name IN
+        SELECT table_name FROM information_schema.views
+        WHERE table_schema = 'public'
+    LOOP
+        EXECUTE format('ALTER VIEW %I SET (security_invoker = true)', view_name);
+    END LOOP;
+END $$;
