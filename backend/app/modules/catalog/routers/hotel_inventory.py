@@ -5,7 +5,7 @@ from .. import service
 from ..errors import ServiceError
 from ..schemas import (
     HotelCurrencyCreate, HotelCurrencyRead, HotelCurrencyUpdate,
-    RoomCreate, RoomRead, RoomUpdate,
+    RoomCreate, RoomRead, RoomUpdate, RoomRateRead, RoomRateUpdate,
 )
 
 router = APIRouter(prefix="/hotels", tags=["Hoteles y catálogo"])
@@ -51,12 +51,8 @@ def disable_currency(hotel_id: int = Path(gt=0), currency_id: int = Path(gt=0)):
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-@router.patch("/{hotel_id}/room-rates/{rate_id}", response_model=RoomRead | dict)
-def update_room_rate(payload, hotel_id: int = Path(gt=0), rate_id: int = Path(gt=0)):
-    # Replaced below by typed route import to keep response schema explicit.
-    from ..schemas import RoomRateUpdate, RoomRateRead
-    if not isinstance(payload, RoomRateUpdate):
-        payload = RoomRateUpdate.model_validate(payload)
+@router.patch("/{hotel_id}/room-rates/{rate_id}", response_model=RoomRateRead)
+def update_room_rate(payload: RoomRateUpdate, hotel_id: int = Path(gt=0), rate_id: int = Path(gt=0)):
     try:
         with pool.connection() as conn: return service.update_room_rate(conn, hotel_id, rate_id, payload)
     except ServiceError as exc: _raise(exc)
