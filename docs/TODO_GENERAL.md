@@ -122,15 +122,15 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 5. Backend módulo 3: empleados y organización (compañero backend)
 
-- [ ] Implementar departamentos.
-- [ ] Implementar cargos.
-- [ ] Implementar empleados.
-- [ ] Implementar horarios de empleados.
-- [ ] Validar pertenencia del empleado a hotel y relación cargo/departamento.
-- [ ] Añadir filtros, paginación y validaciones.
-- [ ] Añadir schemas, servicios/repositorios y pruebas.
-- [ ] Documentar endpoints y payloads.
-- [ ] Abrir PR hacia main.
+- [x] Implementar departamentos.
+- [x] Implementar cargos.
+- [x] Implementar empleados.
+- [x] Implementar horarios de empleados.
+- [x] Validar pertenencia del empleado a hotel y relación cargo/departamento.
+- [x] Añadir filtros, paginación y validaciones.
+- [x] Añadir schemas, servicios/repositorios y pruebas.
+- [x] Documentar endpoints y payloads en `backend/app/modules/employees/README.md`.
+- [x] Abrir PR hacia main: https://github.com/charliebeat03/HotelManager/pull/7 (rama `feat/nelson-employees-maintenance` en fork `Z4P0T3/HotelManager`).
 - [ ] Revisar PR y resolver conflictos antes de integrar.
 
 ## 6. Backend módulo 4: servicios y tarifas (responsable principal)
@@ -159,16 +159,16 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 8. Backend módulo 6: instalaciones, equipamiento y mantenimiento (compañero backend)
 
-- [ ] Implementar tipos e instalaciones por hotel.
-- [ ] Implementar tipos de equipamiento.
-- [ ] Implementar equipamiento ubicado en habitación o instalación.
-- [ ] Implementar incidencias.
-- [ ] Implementar intervenciones de mantenimiento.
-- [ ] Implementar asignación de empleados a intervenciones.
-- [ ] Validar exclusividad de ubicación y elemento afectado.
-- [ ] Añadir schemas, servicios/repositorios y pruebas.
-- [ ] Documentar endpoints y payloads.
-- [ ] Abrir PR hacia main.
+- [x] Implementar tipos e instalaciones por hotel.
+- [x] Implementar tipos de equipamiento.
+- [x] Implementar equipamiento ubicado en habitación o instalación.
+- [x] Implementar incidencias.
+- [x] Implementar intervenciones de mantenimiento.
+- [x] Implementar asignación de empleados a intervenciones.
+- [x] Validar exclusividad de ubicación y elemento afectado.
+- [x] Añadir schemas, servicios/repositorios y pruebas.
+- [x] Documentar endpoints y payloads en `backend/app/modules/maintenance/README.md`.
+- [x] Abrir PR hacia main: https://github.com/charliebeat03/HotelManager/pull/7 (rama `feat/nelson-employees-maintenance` en fork `Z4P0T3/HotelManager`).
 - [ ] Revisar PR y resolver conflictos antes de integrar.
 
 ## 9. Frontend (compañero frontend)

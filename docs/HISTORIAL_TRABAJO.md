@@ -322,3 +322,61 @@ Añadir al inicio una sección nueva con:
 - Se actualizaron TODO, estado, contexto y plan para reflejar la integración en main.
 - Etapa 1 (Fases 0–3) queda cerrada. Próxima etapa: Etapa 2 (Fases 4–7), módulos 1–4.
 - Pruebas visuales y funcionales de navegador siguen pendientes para la PC local en Fase 13; no se marcaron como realizadas.
+
+
+## 2026-12-31: módulos 3 y 6 (empleados y mantenimiento) — entrega del compañero backend
+
+### Objetivo
+
+- Implementar los módulos 3 (empleados y organización) y 6 (instalaciones, equipamiento y mantenimiento) del backend bajo `backend/app/modules/employees/` y `backend/app/modules/maintenance/`, con pruebas unitarias y de integración contra PostgreSQL real, sin modificar infraestructura compartida ni el router central.
+- Rama de trabajo: `feat/nelson-employees-maintenance`, creada desde `main` (`acb9d10`).
+
+### Archivos creados/modificados
+
+- Módulo 3 (`backend/app/modules/employees/`): `__init__.py`, `schemas.py`, `repository.py`, `service.py`, `errors.py`, `router.py`, `routers/{__init__,departments,positions,employees,schedules}.py`, `README.md`.
+- Módulo 6 (`backend/app/modules/maintenance/`): `__init__.py`, `schemas.py`, `repository.py`, `service.py`, `errors.py`, `router.py`, `routers/{__init__,facility_types,facilities,equipment_types,equipment,incidents,interventions}.py`, `README.md`.
+- Pruebas: `backend/tests/test_employees_schemas.py`, `backend/tests/test_employees_api_integration.py`, `backend/tests/test_maintenance_schemas.py`, `backend/tests/test_maintenance_api_integration.py`.
+- Documentación: `docs/TODO_GENERAL.md` (secciones 5 y 8 actualizadas) y esta entrada de `docs/HISTORIAL_TRABAJO.md`.
+- No se modificaron `backend/app/main.py`, `backend/app/db.py`, `backend/app/core/config.py`, `backend/app/api/v1/router.py`, SQL central ni código de otros módulos.
+
+### Cambios funcionales
+
+- **Módulo 3**: CRUD de `/api/v1/departments`, `/api/v1/positions`, `/api/v1/employees` y `/api/v1/employee-schedules`; filtros `q`, `id_departamento`, `id_hotel`, `id_cargo`, `activo`, `id_empleado`, `dia_semana`, `vigente_en`; paginación `limit`/`offset`; borrado con 409 ante FK restrictivas y cascada de horarios al borrar empleado; validación de relación cargo-departamento, referencias en cuerpo (422), filtros inexistentes (404), duplicados (409) y reglas de fechas/horas.
+- **Módulo 6**: CRUD de tipos de instalación (`/api/v1/facilities/types`), instalaciones (`/api/v1/facilities`), tipos de equipamiento (`/api/v1/equipment/types`), equipamiento (`/api/v1/equipment`), incidencias (`/api/v1/incidents`) e intervenciones (`/api/v1/maintenance-interventions`); asignación de empleados con `POST/PATCH/DELETE /api/v1/maintenance-interventions/{id}/employees[/{employee_id}]`.
+- **Reglas del módulo 6**: ubicación exclusiva del equipamiento en instalación o habitación (422 si ambas o ninguna; PATCH que mueve y limpia la otra ubicación); incidencia con exactamente un elemento afectado (habitación, instalación o equipamiento); coherencia estado/fecha de resolución con autocompletado/limpieza al transitar entre estados resueltos y no resueltos; `fecha_reporte` asignada por el servidor; intervención y asignaciones en una sola transacción con rollback si un empleado no pertenece al hotel de la incidencia; triggers de PostgreSQL mapeados de `check_violation` a 409; filtros por hotel vía `v_incidencia_hotel` y hotel deducido de la ubicación del equipamiento.
+- **Integración**: los routers de cada módulo se integran en el router central con `api_router.include_router(employees_router)` y `api_router.include_router(maintenance_router)` (instrucciones exactas en los README de módulo). Las pruebas montan los routers localmente para no editar `api/v1/router.py`.
+
+### Pruebas ejecutadas y resultado
+
+- Entorno: PostgreSQL 16.10 local (`127.0.0.1:5432`), base `hotelmanager_test` recreada desde cero con bootstrap y seed del proyecto; `APP_ENV=test`, `AUTO_CREATE_DATABASE=true`, `PYTHONPATH=.`.
+- `python -m pytest -q tests/test_employees_schemas.py tests/test_employees_api_integration.py`: 28 passed.
+- `python -m pytest -q tests/test_maintenance_schemas.py tests/test_maintenance_api_integration.py`: 42 passed.
+- Suite completa sobre base recreada: **127 passed** (57 pruebas previas + 70 nuevas).
+- Las 70 pruebas nuevas se repitieron sobre la misma base ya usada y volvieron a pasar (70 passed), gracias al uso de sufijos únicos y limpieza de datos temporales.
+- Observación: las pruebas previas de reservas/tarifas usan fechas fijas y fallan al repetirse sobre una base con residuos; la suite completa requiere una base limpia. No se modificaron esas pruebas por estar fuera del alcance de esta rama.
+- No se ejecutó CI remoto ni la validación de inventario OpenAPI con los routers integrados (pendiente de integración en `main`).
+
+### Decisiones tomadas
+
+- Referencias inexistentes en cuerpos de alta/actualización → 422; filtros o recursos inexistentes en ruta/consulta → 404; conflictos de unicidad, FK restrictivas, duplicados de asignación y triggers de dominio → 409; payload/parámetros inválidos → 422.
+- PATCH parcial con lista blanca de campos, rechazo de payload vacío y de `null` en campos no anulables; `null` permitido en campos anulables para limpiarlos.
+- En intervenciones, `fecha_inicio` no es editable por API; `empleados` en PATCH reemplaza atómicamente la lista completa.
+- En incidencias, el estado resuelto sin fecha usa el instante actual como `fecha_resolucion`; al abandonar el estado resuelto se limpia. No se acopla automáticamente el estado de la incidencia o del equipamiento al cierre de una intervención porque el esquema no lo exige.
+- Las horas trabajadas (`numeric(5,2)`) se validan entre 0 y 999.99 con hasta 2 decimales y se serializan como cadena decimal.
+
+### Limitaciones y pendientes
+
+- El push y la apertura del PR se realizaron desde un fork (`Z4P0T3/HotelManager`) porque la cuenta autenticada (`Z4P0T3`) tiene permiso de lectura sobre `charliebeat03/HotelManager`; el PR #7 queda a la espera de revisión y aprobación del responsable de `main`.
+- Al integrar los routers en `backend/app/api/v1/router.py` (tarea del responsable de `main`, fuera del alcance de esta rama) hay que actualizar `scripts/validate_api_inventory.py`, `docs/API_INVENTARIO.md` y `docs/CONTRATO_API_FRONTEND.md`; el validador actual espera exactamente las 13 operaciones previas y fallará al añadir las 53 nuevas (20 del módulo 3 y 33 del módulo 6).
+- Sin autenticación/autorización ni aislamiento por hotel; los endpoints son administrativos.
+- `fecha_reporte` no es histórica; una incidencia creada ya resuelta solo admite resolución igual o posterior al alta.
+
+### Próximo paso
+
+- Revisar y aprobar el PR #7; tras integrarlo en `main`, añadir los routers al router central y actualizar inventario/contrato.
+
+### Commit/PR
+
+- Rama publicada en fork `Z4P0T3/HotelManager`: `feat/nelson-employees-maintenance`.
+- Commits: `a09243b` (`feat(employees,maintenance): implementar modulos 3 y 6 con pruebas PostgreSQL`), `1f4127f` (`docs(historial): registrar entrega de modulos 3 y 6`) y el commit de documentación del enlace del PR.
+- PR #7 hacia `main`: https://github.com/charliebeat03/HotelManager/pull/7
