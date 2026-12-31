@@ -50,6 +50,6 @@ El compañero debe trabajar en archivos separados bajo backend/app/modules/emplo
 3. Usar transacciones para operaciones que escriban en varias tablas.
 4. Errores de validación: HTTP 422; no encontrado: 404; conflicto de negocio: 409.
 5. No almacenar totales/saldos derivados; consultar las vistas definidas en PostgreSQL cuando corresponda.
-6. Toda decisión pendiente PD-01…PD-08 se mantiene explícitamente pendiente.
+6. Aplicar las decisiones PD-01…PD-08 aprobadas y registradas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`; no inventar reglas nuevas.
 7. Los compañeros deben abrir Pull Requests; revisar antes de integrar.
 8. Actualizar docs/TODO_GENERAL.md, docs/HISTORIAL_TRABAJO.md y docs/CONTEXTO_CONTINUACION.md al cerrar iteraciones.
