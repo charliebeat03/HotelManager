@@ -163,7 +163,7 @@ No te limites a proponer. Continúa ejecutando el siguiente trabajo que esté de
 - PR #4 (tarifas de habitaciones) quedó fusionado en main mediante squash; commit de merge: `a5640182de0bc2d228ee77b4ae12fabbce0e8e70`. CI PostgreSQL run 50831817760: success.
 - PR #1 de Jorge sigue siendo una fuente de recuperación, pero su rama `frontend/mock-first-delivery` presenta divergencia de 146 commits y no se fusiona directamente.
 - Se creó `integration/frontend-recovery` desde main y se copiaron selectivamente los 28 archivos de frontend, sin traer los cuatro documentos obsoletos de la rama original.
-- PR #5: https://github.com/charliebeat03/HotelManager/pull/5. La CI Frontend checks run 52886154588 estaba queued al registrar este estado. Revisar resultado antes de fusionar.
+- PR #5: https://github.com/charliebeat03/HotelManager/pull/5. La CI Frontend checks run 52886154588 terminó en success (npm install, typecheck, 5 Vitest y build). PR #5 fue fusionado en main mediante squash: commit `fbe28ef71d55a3e032dca942b3d2e1db72718695`.
 - El plan detallado de cierre, con módulos, responsabilidades, decisiones pendientes, seguridad, pruebas locales, documentación y exposición, está en `docs/PLAN_MAESTRO_FINALIZACION.md`.
 - El usuario indicó que las pruebas visuales y de funcionamiento en navegador se realizarán localmente en una PC. Preparar checklist y datos, pero no crear proyecto Supabase ni servicios cloud.
-- Siguiente paso: revisar run 52886154588, corregir si falla, revisar PR #5 y fusionar solo con CI verde. Luego cerrar PR #1 como reemplazado y actualizar el estado a integrado.
+- PR #1 quedó cerrado como reemplazado por PR #5; PR #3 quedó cerrado como duplicado de PR #4. Revisar la ejecución push de main 52886642071 cuando termine. Después iniciar la Fase 1 del plan: resolver decisiones de negocio que bloqueen el siguiente módulo.
