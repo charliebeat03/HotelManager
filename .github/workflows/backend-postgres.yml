@@ -88,6 +88,9 @@ jobs:
       - name: Load test data
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/datos_prueba.sql
 
+      - name: Apply versioned database migrations
+        run: python database/apply_migrations.py
+
       - name: Run demonstration queries
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/consultas_prueba.sql
 
