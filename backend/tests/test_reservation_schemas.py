@@ -103,3 +103,30 @@ def test_rejects_non_positive_foreign_ids(valid_reservation_payload, field):
 
     with pytest.raises(ValidationError):
         ReservationCreate.model_validate(payload)
+
+def test_accepts_independent_dates_for_different_rooms(valid_reservation_payload):
+    payload = deepcopy(valid_reservation_payload)
+    payload["rooms"].append({
+        "id_habitacion": 102,
+        "fecha_entrada": "2026-12-15",
+        "fecha_salida": "2026-12-18",
+        "precio_noche_acordado": "95.00",
+    })
+    reservation = ReservationCreate.model_validate(payload)
+    assert reservation.rooms[0].fecha_entrada != reservation.rooms[1].fecha_entrada
+
+
+def test_rejects_guest_assigned_to_more_than_one_room(valid_reservation_payload):
+    payload = deepcopy(valid_reservation_payload)
+    payload["rooms"].append({
+        "id_habitacion": 102,
+        "fecha_entrada": "2026-12-15",
+        "fecha_salida": "2026-12-18",
+        "precio_noche_acordado": "95.00",
+    })
+    payload["assignments"] = [
+        {"id_habitacion": 101, "id_persona": 12},
+        {"id_habitacion": 102, "id_persona": 12},
+    ]
+    with pytest.raises(ValidationError):
+        ReservationCreate.model_validate(payload)
