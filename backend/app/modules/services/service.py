@@ -273,7 +273,7 @@ def create_request(conn, payload):
             offer = repo.get_hotel_service(conn, reservation["id_hotel"], data["id_servicio"])
             if offer is None or not offer["activo"]:
                 raise ServiceError(409, "El servicio no está disponible para el hotel de la reserva")
-            today = date.today()
+            today = conn.execute("SELECT CURRENT_DATE AS today").fetchone()["today"]
             rate = repo.get_active_rate(
                 conn, reservation["id_hotel"], data["id_servicio"], reservation["id_moneda"], today
             )
