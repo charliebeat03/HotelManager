@@ -228,7 +228,7 @@ def create_reservation(payload: ReservationCreate):
                 rows = conn.execute(
                     """SELECT hab.id_habitacion,tih.capacidad_maxima,hab.estado
                        FROM habitacion hab JOIN tipo_habitacion tih USING (id_tipo_habitacion)
-                       WHERE hab.id_hotel=%s AND hab.id_habitacion = ANY(%s)""",
+                       WHERE hab.id_hotel=%s AND hab.id_habitacion = ANY(%s) FOR UPDATE OF hab""",
                     (payload.id_hotel, room_ids),
                 ).fetchall()
                 if len(rows) != len(room_ids):
