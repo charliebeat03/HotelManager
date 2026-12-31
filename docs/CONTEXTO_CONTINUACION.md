@@ -28,13 +28,13 @@ Leer en este orden:
 
 Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md y los README de cada módulo. Si se trabaja en frontend, leer docs/CONTEXT_PROMPT_FRONTEND_COMPANERO.md. Todo PR debe completar .github/pull_request_template.md.
 
-## 2. Estado verificado en GitHub al 2026-12-21
+## 2. Estado histórico verificado en GitHub al 2026-12-21 (superado por las actualizaciones 2026-12-31)
 
 - Repositorio: charliebeat03/HotelManager.
-- Se encontró el PR #1 de frontend, rama `frontend/mock-first-delivery`, autor `jorge2207jdk`; sigue abierto y en borrador, no fusionado.
+- En esa fecha se encontró el PR #1 de frontend, rama `frontend/mock-first-delivery`, autor `jorge2207jdk`; posteriormente fue recuperado selectivamente mediante PR #5 y cerrado como reemplazado.
 - El PR incluye 32 archivos frontend y workflow. El run [49618186206](https://github.com/charliebeat03/HotelManager/actions/runs/49618186206) finalizó correctamente; declara 5 pruebas Vitest, typecheck y build aprobados.
 - La revisión estática de parches representativos encontró la estructura React + TypeScript + Vite, cliente API y vistas de hoteles, habitaciones, clientes y reservas. Faltan pruebas manuales de navegador contra PostgreSQL activo y validación de teclado/foco.
-- El PR no se ha integrado. La rama propia `docs/audit-db-constraints` contiene únicamente esta iteración documental.
+- Ese estado fue superado: PR #5 frontend y PR #4 tarifas están integrados en main.
 - Nelson tiene asignados módulos 3 y 6; debe trabajar en rama propia y PR. Jorge queda temporalmente fuera de la planificación activa; el responsable principal asume la continuidad del frontend.
 - No asumir que una entrega está integrada solo porque exista un PR; revisar y probar antes de fusionar.
 
