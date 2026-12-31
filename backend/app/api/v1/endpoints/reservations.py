@@ -418,6 +418,10 @@ def remove_reservation_guest(reservation_id: int = Path(gt=0), person_id: int = 
                     raise HTTPException(status_code=409, detail="Una reserva debe conservar al menos un huésped")
                 if current["es_titular"]:
                     conn.execute(
+                        "UPDATE reserva_huesped SET es_titular=false WHERE id_reserva=%s AND id_persona=%s",
+                        (reservation_id,person_id),
+                    )
+                    conn.execute(
                         """UPDATE reserva_huesped SET es_titular=true
                            WHERE id_reserva=%s AND id_persona=(
                              SELECT id_persona FROM reserva_huesped WHERE id_reserva=%s AND id_persona<>%s
@@ -505,8 +509,13 @@ def update_reservation_status(payload: ReservationStatusUpdate, reservation_id: 
                         raise HTTPException(status_code=409,detail="Una o más habitaciones no están habilitadas para check-in")
                     guest_count=conn.execute("SELECT count(*) AS total FROM reserva_huesped WHERE id_reserva=%s",(reservation_id,)).fetchone()["total"]
                     assigned_count=conn.execute("SELECT count(DISTINCT id_persona) AS total FROM asignacion_huesped_habitacion WHERE id_reserva=%s",(reservation_id,)).fetchone()["total"]
-                    if guest_count == 0 or assigned_count != guest_count:
-                        raise HTTPException(status_code=409,detail="Todos los huéspedes deben estar asignados a una habitación antes del check-in")
+                    duplicate_assignment=conn.execute(
+                        """SELECT 1 FROM asignacion_huesped_habitacion
+                           WHERE id_reserva=%s GROUP BY id_persona HAVING count(*)>1 LIMIT 1""",
+                        (reservation_id,),
+                    ).fetchone()
+                    if guest_count == 0 or assigned_count != guest_count or duplicate_assignment is not None:
+                        raise HTTPException(status_code=409,detail="Todos los huéspedes deben estar asignados a una sola habitación antes del check-in")
                     _validate_assignment_capacities(conn,reservation_id)
                 if target == "FINALIZADA":
                     today=conn.execute("SELECT CURRENT_DATE AS today").fetchone()["today"]
