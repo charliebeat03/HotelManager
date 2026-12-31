@@ -25,8 +25,9 @@ export default function ServicesPage(){
    if(!requestService&&items[0])setRequestService(String(items[0].id_servicio));
    if(!offerId&&items[0])setOfferId(String(items[0].id_servicio));
    if(id){
-    const [o,rq]=await Promise.all([serviceApi.hotelServices(Number(id)),serviceApi.requests({id_hotel:Number(id)})]);
-    setOffers(o);setRequests(rq);
+    const [o,rq,rs,cs]=await Promise.all([serviceApi.hotelServices(Number(id)),serviceApi.requests({id_hotel:Number(id)}),serviceApi.rates(Number(id)),hotelApi.currencies(Number(id))]);
+    setOffers(o);setRequests(rq);setRates(rs);setCurrencies(cs);
+    const main=cs.find(c=>c.es_principal)??cs[0];if(main&&!currencyId)setCurrencyId(String(main.id_moneda));
    }
   }catch(cause){setError(cause instanceof ApiError?cause.message:'No se pudieron cargar los servicios.')}
   finally{setLoading(false)}
@@ -61,6 +62,7 @@ export default function ServicesPage(){
      <div className="form-row"><label>Unidad<select value={unit} onChange={e=>setUnit(e.target.value)}>{['UNIDAD','HORA','PERSONA','KG','VIAJE','DIA'].map(x=><option key={x}>{x}</option>)}</select></label><label>Precio<input type="number" min="0" step="0.01" value={price} onChange={e=>setPrice(e.target.value)}/></label><label>Desde<input type="date" required value={rateStart} onChange={e=>setRateStart(e.target.value)}/></label></div>
      <button className="secondary" disabled={saving||!services.length||!hotelId||!currencies.length}><Plus size={14}/> Guardar tarifa</button>
     </form>
+    <h3>Tarifas vigentes e históricas</h3><div className="table-wrap"><table><thead><tr><th>Servicio</th><th>Moneda</th><th>Unidad</th><th>Precio</th><th>Desde</th><th>Hasta</th></tr></thead><tbody>{rates.map(r=><tr key={r.id_tarifa_servicio}><td>{r.servicio}</td><td>{r.codigo_iso}</td><td>{r.unidad_cobro}</td><td>{r.precio}</td><td>{r.fecha_inicio}</td><td>{r.fecha_fin??'Sin fecha final'}</td></tr>)}</tbody></table></div>
    </>}
   </>}
   {tab==='requests'&&<>
