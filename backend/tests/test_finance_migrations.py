@@ -1,5 +1,6 @@
 import re
-from decimal import Decimal\nfrom uuid import uuid4
+from decimal import Decimal
+from uuid import uuid4
 
 import psycopg
 import pytest
