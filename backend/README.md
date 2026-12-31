@@ -59,23 +59,17 @@ uvicorn app.main:app --reload
 - OpenAPI UI: http://127.0.0.1:8000/docs
 - Health: http://127.0.0.1:8000/api/v1/health
 
-## Endpoints iniciales
+## Endpoints y módulos
 
-| Método | Ruta | Descripción |
-|---|---|---|
-| GET | /api/v1/health | Estado de API y conexión PostgreSQL |
-| GET | /api/v1/hotels | Listar hoteles |
-| GET | /api/v1/hotels/{id} | Detalle de hotel |
-| GET | /api/v1/hotels/{id}/rooms | Habitaciones de hotel |
-| GET | /api/v1/hotels/{id}/currencies | Monedas habilitadas |
-| GET | /api/v1/hotels/{id}/room-rates | Consultar tarifas de habitación |
-| POST | /api/v1/hotels/{id}/room-rates | Crear tarifa de habitación con control de vigencia |
-| GET | /api/v1/reservations | Listar reservas, filtros hotel/estado |
-| GET | /api/v1/reservations/{id} | Reserva con habitaciones, huéspedes y asignaciones |
-| POST | /api/v1/reservations | Creación de reserva y detalles en una transacción |
-| GET | /api/v1/clients | Listar/buscar clientes persona y empresa |
-| GET | /api/v1/clients/{id} | Detalle de cliente |
-| POST | /api/v1/clients | Crear cliente persona o empresa en una transacción |
+El inventario completo de OpenAPI se mantiene en [docs/API_INVENTARIO.md](../docs/API_INVENTARIO.md). La rama de Etapa 2 incluye 117 operaciones verificadas por CI.
+
+- Módulo 1: hoteles, ciudades/categorías/monedas, tipos y habitaciones, monedas por hotel, tarifas y disponibilidad.
+- Módulo 2: clientes, personas/huéspedes, reservas multi-habitación, asignaciones y ciclo de vida.
+- Módulo 3: departamentos, cargos, empleados y horarios.
+- Módulo 4: categorías/servicios, oferta por hotel, tarifas y solicitudes.
+- Módulo 6: instalaciones, equipamiento, incidencias e intervenciones de mantenimiento (backend integrado anticipadamente por PR #7).
+
+Cada módulo tiene su README con rutas, reglas, payloads y pruebas. La API está bajo /api/v1; OpenAPI se genera desde FastAPI y el script scripts/validate_api_inventory.py comprueba que el inventario coincide con los routers.
 
 ## Pruebas
 
@@ -85,11 +79,11 @@ Desde la carpeta backend/, después de instalar requirements-dev.txt:
 python -m pytest
 ~~~
 
-La CI PostgreSQL registró 36 pruebas aprobadas en la última ejecución completada, incluida la prueba concurrente de reservas y la validación estructural de skills/perfiles. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema. La suite incluye validación Pydantic, hoteles, reservas, clientes persona/empresa, unicidad y rollback.
+La CI final de Etapa 2 registró 152 pruebas aprobadas sobre PostgreSQL 16, además de 117 operaciones OpenAPI verificadas. Frontend checks aprobó typecheck, 5 pruebas Vitest y build. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema.
 
 ## Estado y límites
 
-Esta es una primera base de API, no el backend completo. Los endpoints actuales de lectura y el flujo básico de creación de reservas se validaron en CI contra PostgreSQL 16, incluida la exclusión de solapamientos y rollback. Todavía faltan edición/cancelación y ciclo completo de reservas, disponibilidad avanzada, servicios y tarifas de servicios, facturación y pagos, así como los módulos 3 y 6 asignados al compañero. La gestión de tarifas de habitación tiene GET/POST iniciales; no está completa.
+El backend de los módulos operativos 1–4 está implementado y validado en la rama de Etapa 2; el módulo 3 y el backend del módulo 6 se integraron mediante PR #7. Permanecen pendientes facturación/pagos (Fase 8), UI completa de mantenimiento (Fase 9/10) y autenticación/autorización/aislamiento por hotel (Fase 11).
 
 No se debe exponer públicamente ni conectar a producción hasta añadir autenticación/autorización y pruebas.
 
