@@ -193,4 +193,4 @@ El pack cuenta con 11 skills; `scripts/validate_agent_assets.py` comprueba que s
 - No crear Supabase ni servicios cloud.
 
 ### Estado de verificación
-CI PostgreSQL run 52891725142 terminó en success con 57 pruebas Python; Frontend checks run 52891725105 también terminó en success. PR #6 permanece como integración de Etapa 1; fusionarlo en main tras confirmar los checks del último SHA. Las pruebas visuales locales se realizarán en la PC del responsable en Fase 13. No iniciar Etapa 2 antes del merge y actualización del SHA.
+CI PostgreSQL run 52892136405 terminó en success con 57 pruebas Python; Frontend checks run 52892136383 también terminó en success. PR #6 quedó fusionado en main mediante squash (commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`). Las pruebas visuales locales se realizarán en la PC del responsable en Fase 13. La siguiente etapa es Etapa 2 (Fases 4–7).
