@@ -10,7 +10,7 @@
 
 **Fuentes de alcance:** `README.md`, `AGENTS.md`, `docs/PLAN_TRABAJO_BACKEND.md`, `docs/TODO_GENERAL.md`, `docs/DECISIONES_PENDIENTES.md`, `docs/CONTRATO_API_FRONTEND.md`, `docs/ESTADO_IMPLEMENTACION.md`, `database/README.md`, SQL original restaurable mediante `database/restore_reference.py`, diccionario y auditoría en `database/design-reference/`. Si una regla del informe original contradice una decisión aprobada, conservar el SQL original y aplicar la decisión mediante una migración versionada.
 
-**Estado por etapas al 2026-12-31:** Etapas 1 y 2 completadas e integradas en main. Etapa 1: PR #6, commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`. Etapa 2: PR #8 (módulos 1–4, frontend operativo) y PR #7 de Nelson (módulos 3 y 6), ambos integrados. CI final de Etapa 2: backend PostgreSQL 16, 152 pruebas y 117 operaciones OpenAPI; frontend typecheck, 5 pruebas Vitest y build. La siguiente etapa pendiente es Etapa 3 (Fases 8–11).
+**Estado por etapas al 2026-12-31:** Etapas 1 y 2 completadas e integradas en main. Etapa 1: PR #6, commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`. Etapa 2: PR #8 (módulos 1–4, frontend operativo) y PR #7 de Nelson (módulos 3 y 6), ambos integrados. CI final de Etapa 2: backend PostgreSQL 16, 153 pruebas y 117 operaciones OpenAPI; frontend typecheck, 5 pruebas Vitest y build. La siguiente etapa pendiente es Etapa 3 (Fases 8–11).
 
 ## Organización en cuatro etapas de ejecución
 
@@ -457,7 +457,7 @@ Un módulo solo se considera terminado cuando:
 ## Próximo orden de ejecución recomendado
 
 1. [x] Cerrar Etapa 1: PR #6 integrado en main.
-2. [x] Cerrar Etapa 2: PR #8 integrado en main; PR #7 de Nelson integrado; CI backend (152 pruebas y 117 operaciones OpenAPI) y frontend (typecheck, 5 Vitest, build) en success.
+2. [x] Cerrar Etapa 2: PR #8 integrado en main; PR #7 de Nelson integrado; CI backend (153 pruebas y 117 operaciones OpenAPI) y frontend (typecheck, 5 Vitest, build) en success.
 3. Iniciar Etapa 3 por Fase 8: facturación y pagos, aplicando PD-02 a PD-05 ya aprobadas.
 4. Continuar Fase 9: completar pantallas y validación integral del backend de mantenimiento entregado anticipadamente.
 5. Completar Fase 10: dashboard API real, UI de facturación/mantenimiento, sistema visual profesional, responsive, accesibilidad y animaciones justificadas.
