@@ -1,15 +1,15 @@
 # Estado de implementación
 
-Última revisión: 2026-12-31. Este resumen refleja el estado de la rama de cierre de Etapa 2; PR #8 debe integrarse en main antes de declarar la etapa cerrada.
+Última revisión: 2026-12-31. Etapa 2 está completada e integrada en main mediante PR #8 (squash commit bc0590e2210def1f9695a866f01c36026cac64db).
 
 ## Etapas
 
 - Etapa 1 (Fases 0–3): completada e integrada en main mediante PR #6.
-- Etapa 2 (Fases 4–7): implementación completa en PR #8; pendiente integración final. PR #7 de Nelson ya está integrado.
+- Etapa 2 (Fases 4–7): completada e integrada en main mediante PR #8. PR #7 de Nelson también está integrado.
 - Etapa 3 (Fases 8–11): pendiente; facturación/pagos, cierre integral de mantenimiento, rediseño UX y seguridad multi-hotel.
 - Etapa 4 (Fases 12–16): pendiente; pruebas de sistema, validación local en PC, manuales, exposición y aceptación académica.
 
-## Implementado en la rama de Etapa 2
+## Implementado en main al cierre de Etapa 2
 
 ### Módulo 1: hoteles, habitaciones y tarifas
 - CRUD de hoteles y tipos de habitación; alta/edición de habitaciones.
@@ -39,7 +39,7 @@
 - Backend de Nelson integrado anticipadamente mediante PR #7, con instalaciones, equipamiento, incidencias e intervenciones.
 - La pantalla operativa completa de mantenimiento queda para Fase 9/10 de Etapa 3.
 
-## Evidencia CI final de Etapa 2 (rama PR #8)
+## Evidencia CI post-merge en main
 
 - Backend PostgreSQL 16: **153 pruebas aprobadas**.
 - Validador OpenAPI: **117 operaciones HTTP** coinciden con el inventario.
@@ -57,8 +57,10 @@
 
 ## Próximo trabajo
 
-1. Fusionar PR #8 en main y verificar CI post-merge.
-2. Iniciar Etapa 3, Fase 8: facturación y pagos.
-3. Completar UI de mantenimiento (Fase 9) y rediseño/UX integral (Fase 10).
-4. Implementar autenticación, roles y aislamiento multi-hotel (Fase 11).
-5. Preparar pruebas de sistema y sesión local en PC (Fases 12–13).
+1. Iniciar Etapa 3, Fase 8: facturación y pagos.
+2. Completar UI de mantenimiento (Fase 9) y rediseño/UX integral (Fase 10).
+3. Implementar autenticación, roles y aislamiento multi-hotel (Fase 11).
+4. Preparar pruebas de sistema y sesión local en PC (Fases 12–13).
+
+
+**CI post-merge:** backend run 52979915908; frontend run 52979915746. Ambos concluyeron en success sobre `bc0590e2210def1f9695a866f01c36026cac64db`.
