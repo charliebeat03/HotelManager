@@ -7,9 +7,11 @@ from ...modules.services.router import router as services_router
 from ...modules.catalog.router import router as catalog_router
 from ...modules.people.router import router as people_router
 from ...modules.finance.router import router as finance_router
+from ...modules.auth.router import router as auth_router
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["Sistema"])
+api_router.include_router(auth_router)
 api_router.include_router(dashboard.router)
 api_router.include_router(hotels.router, prefix="/hotels", tags=["Hoteles y catálogo"])
 api_router.include_router(room_rates.router, prefix="/hotels", tags=["Tarifas de habitaciones"])
