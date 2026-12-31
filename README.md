@@ -23,13 +23,16 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La 
 ## Documentación principal
 
 - AGENTS.md: instrucciones obligatorias para agentes de IA.
-- .agents/skills/: skills locales especializadas para líder, base de datos, backend, frontend, UI/UX, QA, seguridad y documentación.
+- .agents/skills/: 11 skills locales para coordinación, reglas de negocio, base de datos, runtime PostgreSQL, validación, backend, frontend, UI/UX, QA, seguridad y documentación.
 - docs/agent-profiles/: perfiles de ocho agentes especializados y reglas de delegación.
 - docs/architecture/BACKEND_BASELINE_DESIGN.md: diseño de agentes y backend.
 - docs/architecture/CLIENTS_API_DESIGN.md: diseño del módulo de clientes.
 - database/design-reference/VALIDACION_DICCIONARIO.md: comparación del diccionario y modelos DBML/Mermaid contra SQL.
 - docs/superpowers/plans/2026-12-05-backend-baseline.md: plan de validación y mejoras.
 - docs/CONTEXTO_CONTINUACION.md: punto de entrada obligatorio para nuevas conversaciones e IAs.
+- docs/API_INVENTARIO.md: inventario de operaciones HTTP contrastado con OpenAPI.
+- docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md: reglas PD-01 a PD-08 y decisiones complementarias.
+- docs/database/INICIALIZACION_LOCAL_Y_MIGRACIONES.md: bootstrap local y política de migraciones.
 - docs/PLAN_MAESTRO_FINALIZACION.md: hoja de ruta detallada hasta las pruebas locales, exposición y entrega académica.
 - AGENTS.md: instrucciones obligatorias y enrutamiento a skills.
 - docs/TODO_GENERAL.md: lista maestra de tareas de todo el proyecto.
