@@ -3,8 +3,8 @@
 **Proyecto:** HotelManager  
 **Repositorio oficial:** https://github.com/charliebeat03/HotelManager  
 **Rama estable:** main  
-**Último merge:** PR #7 de Nelson integrado en main (commit `5f9408945ae5ae6d199e4600bfc23bf292b956d3`). PR #8 de Etapa 2 está en revisión final y contiene la integración funcional de módulos 1, 2 y 4.  
-**Etapa actual:** Etapa 2 (Fases 4–7), con PR #8 pendiente de integración final. Al fusionarse, la siguiente será Etapa 3 (Fases 8–11).  
+**Último merge:** PR #8 de Etapa 2 integrado en main mediante squash, commit `bc0590e2210def1f9695a866f01c36026cac64db`. PR #7 de Nelson ya estaba integrado previamente (commit `5f9408945ae5ae6d199e4600bfc23bf292b956d3`).  
+**Etapa actual:** Etapa 2 (Fases 4–7) completada e integrada. La siguiente es Etapa 3 (Fases 8–11).  
 **Idioma de documentación y coordinación:** español.
 
 Este documento es el punto de entrada para cualquier nueva conversación o IA que continúe el proyecto. Debe leerse antes de modificar código. No asumir que una tarea está terminada solo porque aparezca descrita aquí: comprobar GitHub y actualizar este documento después de cada iteración.
@@ -49,7 +49,7 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - Bootstrap local: en development/test el backend consulta si existe la BD configurada; si no, la crea, restaura la fuente con SHA-256, aplica esquema y seed. Una BD existente nunca se reinicializa. En producción `AUTO_CREATE_DATABASE=false` y `DATABASE_URL` explícita.
 - La fuente SQL original permanece inmutable en `database/source/design-sql.tar.gz.b64`; las modificaciones futuras se versionan en `database/migrations/`.
 - Skills locales: 11, verificadas por CI y enlazadas a ocho perfiles.
-- Inventario API de Etapa 2: 117 operaciones HTTP documentadas y verificadas contra OpenAPI (en la rama PR #8).
+- Inventario API de Etapa 2: 117 operaciones HTTP documentadas y verificadas contra OpenAPI en main.
 - Decisiones PD-01 a PD-08 resueltas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`.
 - No crear Supabase ni depender de servicios cloud para la entrega académica.
 
@@ -121,13 +121,12 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 
 ## 7. Próxima secuencia recomendada
 
-1. Revisar y fusionar PR #8 cuando las CI finales y el diff completo estén verdes.
-2. Confirmar que PR #7 de Nelson ya quedó integrado (merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3).
-3. Tras el merge de PR #8, cerrar Etapa 2 y actualizar SHA principal.
-4. Iniciar Etapa 3 por Fase 8: facturación y pagos según PD-02 a PD-05.
-5. Continuar Fase 9 con UI de mantenimiento y validación integral del backend ya entregado.
-6. Completar Fase 10: dashboard API real, rediseño visual, responsive, accesibilidad y animaciones justificadas.
-7. Completar Fase 11: autenticación, roles, permisos y aislamiento por hotel.
+1. Etapa 2 cerrada: PR #8 integrado en main (commit bc0590e2210def1f9695a866f01c36026cac64db).
+2. CI post-merge en main: backend PostgreSQL 16, 153 pruebas y 117 operaciones OpenAPI; frontend typecheck, 5 Vitest y build.
+3. Iniciar Etapa 3 por Fase 8: facturación y pagos según PD-02 a PD-05.
+4. Continuar Fase 9 con UI de mantenimiento y validación integral del backend ya entregado.
+5. Completar Fase 10: dashboard API real, rediseño visual, responsive, accesibilidad y animaciones justificadas.
+6. Completar Fase 11: autenticación, roles, permisos y aislamiento por hotel.
 
 ## 8. Instrucción para la IA que retome el trabajo
 
@@ -203,3 +202,13 @@ CI PostgreSQL run 52892136405 terminó en success con 57 pruebas Python; Fronten
 - Verificación final en la rama de Etapa 2: backend PostgreSQL 16, 153 pruebas aprobadas y 117 operaciones OpenAPI; frontend typecheck, 5 pruebas Vitest y build aprobados.
 - Próxima etapa: Fases 8–11. No crear servicios cloud ni Supabase.
 - Pendiente manual: pruebas visuales/funcionales en PC durante Fase 13.
+
+
+## Cierre verificado de Etapa 2 (2026-12-31)
+
+- PR #7 de Nelson: fusionado en main, commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3.
+- PR #8 de Etapa 2: fusionado en main por squash, commit bc0590e2210def1f9695a866f01c36026cac64db.
+- CI post-merge en main: backend PostgreSQL 16 con 153 pruebas aprobadas y 117 operaciones OpenAPI; frontend con typecheck, 5 pruebas Vitest y build aprobados.
+- Los módulos 1–4 tienen pantallas API operativas iniciales. Dashboard continúa como demostración; facturación y UI completa de mantenimiento quedan para Etapa 3.
+- No se han ejecutado pruebas visuales/manuales en PC ni pruebas de aceptación; se reservan para Fases 12–13.
+- No hay autenticación, autorización ni aislamiento multi-hotel; no desplegar públicamente.
