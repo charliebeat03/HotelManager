@@ -6,7 +6,7 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'hotelmanager_app') THEN
         CREATE ROLE hotelmanager_app NOLOGIN;
     END IF;
-END
+END;
 $block$;
 
 GRANT hotelmanager_app TO CURRENT_USER;
@@ -222,7 +222,7 @@ BEGIN
             table_name
         );
     END LOOP;
-END
+END;
 $block$;
 
 ALTER TABLE reserva_habitacion ENABLE ROW LEVEL SECURITY;
@@ -492,7 +492,7 @@ BEGIN
     LOOP
         EXECUTE format('ALTER VIEW %I SET (security_invoker = true)', view_name);
     END LOOP;
-END
+END;
 $block$;
 
 GRANT EXECUTE ON FUNCTION hotelmanager_current_hotel_ids() TO hotelmanager_app;
