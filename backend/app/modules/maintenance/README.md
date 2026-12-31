@@ -6,8 +6,7 @@ Implementación del módulo 6 sobre las tablas `tipo_instalacion`, `instalacion`
 pool compartido `app.db.pool` (`dict_row`), SQL parametrizado con `%s`, transacciones
 de psycopg 3 y FastAPI.
 
-No modifica `backend/app/main.py`, `backend/app/db.py`, `backend/app/core/config.py`,
-`backend/app/api/v1/router.py` ni el SQL central.
+La integración en `backend/app/api/v1/router.py` ya está realizada en la rama de Etapa 2; la infraestructura compartida y el SQL central se mantienen intactos.
 
 ## Estructura
 
@@ -174,22 +173,17 @@ Los filtros por referencia inexistente responden **404**; los valores inválidos
     (`fn_incidencia_validar`), y todo empleado asignado a una intervención debe
     pertenecer al hotel de la incidencia (`fn_interv_empleado_validar`).
 
-## Integración en el router central (tarea del responsable de main)
+## Integración en el router central (realizada)
 
-El archivo `backend/app/api/v1/router.py` no se modificó en esta rama. Para exponer
-el módulo bajo `/api/v1`, aplicar este cambio:
+El router central ya incluye el router del módulo. Las 33 operaciones se validan desde OpenAPI en CI:
 
-```python
-from app.modules.maintenance.router import router as maintenance_router
-
-api_router.include_router(maintenance_router)
-```
+`api_router.include_router(maintenance_router)`
 
 Los routers del módulo ya declaran sus prefijos (`/facilities/types`, `/facilities`,
 `/equipment/types`, `/equipment`, `/incidents`, `/maintenance-interventions`) y
 etiquetas OpenAPI; internamente los routers de tipos se registran antes que los de
 recurso para evitar colisiones de ruta. No hace falta pasar `prefix` ni `tags` al
-incluirlos. Tras integrarlo hay que actualizar también:
+incluirlos. La integración actualizó también:
 
 1. `scripts/validate_api_inventory.py`: añadir las 33 operaciones nuevas del módulo
    (`EXPECTED`).
@@ -197,9 +191,7 @@ incluirlos. Tras integrarlo hay que actualizar también:
    actualizar el total de operaciones.
 3. `docs/CONTRATO_API_FRONTEND.md`: documentar los contratos de este README.
 
-Las pruebas de integración montan el router del módulo directamente en `app`
-(`app.include_router(maintenance_router, prefix="/api/v1")`) solo dentro del test,
-para no depender de la edición del router central.
+Las pruebas de integración ejercitan las operaciones del módulo contra PostgreSQL 16.
 
 ## Pruebas
 
