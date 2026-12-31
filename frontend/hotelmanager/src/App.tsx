@@ -14,8 +14,8 @@ import { getHotels, getReservations, saveHotels, saveReservations, type Reservat
 
 type Section='Dashboard'|'Hoteles'|'Habitaciones'|'Tarifas'|'Reservas'|'Clientes'|'Huéspedes'|'Servicios'|'Empleados'|'Facturación';
 const nav:{label:Section;icon:typeof LayoutDashboard}[]=[
- {label:'Dashboard',icon:LayoutDashboard},{label:'Hoteles',icon:Building2},{label:'Habitaciones',icon:BedDouble},
- {label:'Reservas',icon:CalendarDays},{label:'Clientes',icon:Users},{label:'Huéspedes',icon:Users},{label:'Facturación',icon:CircleDollarSign}
+ {label:'Dashboard',icon:LayoutDashboard},{label:'Hoteles',icon:Building2},{label:'Habitaciones',icon:BedDouble},{label:'Tarifas',icon:CircleDollarSign},
+ {label:'Reservas',icon:CalendarDays},{label:'Clientes',icon:Users},{label:'Huéspedes',icon:Users},{label:'Servicios',icon:Package},{label:'Empleados',icon:Users},{label:'Facturación',icon:CircleDollarSign}
 ];
 const money=(n:number)=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 export default function App(){
@@ -42,7 +42,10 @@ export default function App(){
    {section==='Reservas'&&(apiMode?<ReservationsPage/>:<section className="panel table-panel"><div className="panel-title"><div><h2>Reservas</h2><p>Seguimiento de estancias y estados</p></div><span className="period">{filtered.length} resultados</span></div><ReservationTable rows={filtered} onStatus={changeStatus}/></section>)}
    {section==='Habitaciones'&&(apiMode?<RoomsPage/>:<section className="panel table-panel"><div className="panel-title"><div><h2>Inventario de habitaciones</h2><p>Resumen por establecimiento</p></div></div><div className="hotel-grid">{hotels.map(h=><article className="hotel-card" key={h.id}><div className="hotel-symbol"><BedDouble/></div><h3>{h.name}</h3><p>{h.city}</p><div className="hotel-foot"><span>{h.rooms} habitaciones</span><b>{Math.round(h.rooms*h.occupancy/100)} ocupadas</b></div></article>)}</div></section>)}
    {section==='Clientes'&&<ClientsPage/>}
-   {section==='Huéspedes'&&<section className="panel empty"><Users size={34}/><h2>Directorio de huéspedes</h2><p>El módulo de huéspedes se conectará al registro central de personas para evitar duplicados entre clientes y huéspedes.</p></section>}
+   {section==='Huéspedes'&&(apiMode?<PeoplePage/>:<section className="panel empty"><Users size={34}/><h2>Directorio de huéspedes</h2><p>Vista de demostración sin persistencia.</p></section>)}
+   {section==='Tarifas'&&(apiMode?<TariffsPage/>:<section className="panel empty"><CircleDollarSign size={34}/><h2>Tarifas</h2><p>Activa el modo API para administrar tarifas reales.</p></section>)}
+   {section==='Servicios'&&(apiMode?<ServicesPage/>:<section className="panel empty"><Package size={34}/><h2>Servicios</h2><p>Vista de demostración sin persistencia.</p></section>)}
+   {section==='Empleados'&&(apiMode?<EmployeesPage/>:<section className="panel empty"><Users size={34}/><h2>Empleados</h2><p>Vista de demostración sin persistencia.</p></section>)}
    {section==='Facturación'&&<section className="panel empty"><CircleDollarSign size={34}/><h2>Facturación y pagos</h2><p>La vista de facturación se habilitará al integrar las entidades y operaciones del backend.</p></section>}
    <footer>HotelManager <span>•</span> {apiMode?'Modo API en módulos disponibles · Dashboard demo':'Entorno de demostración · Los cambios se guardan en este navegador.'}</footer></div>
   </main>
