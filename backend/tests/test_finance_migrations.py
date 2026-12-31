@@ -20,9 +20,9 @@ def test_financial_migration_is_registered_and_payment_trigger_persists_conversi
         assert migration is not None
         trigger_body = conn.execute(
             """
-            SELECT pg_get_functiondef('fn_pago_validar()'::regprocedure)
+            SELECT pg_get_functiondef('fn_pago_validar()'::regprocedure) AS function_definition
             """
-        ).fetchone()[0]
+        ).fetchone()["function_definition"]
         assert "v_aplicado := round(NEW.monto * NEW.tasa_cambio, 2)" in trigger_body
         generated = conn.execute(
             """
