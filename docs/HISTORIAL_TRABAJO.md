@@ -309,4 +309,6 @@ Añadir al inicio una sección nueva con:
 - Se implementó el bootstrap de PostgreSQL en backend: check, CREATE DATABASE seguro, advisory lock, verificación SHA-256, esquema y seed solo en BD nueva. No toca una BD existente.
 - Se endurecieron settings, CORS, pool, logs JSON y respuesta genérica de error inesperado.
 - Se añadieron pruebas de configuración, CORS, bootstrap existente y smoke test de primer arranque contra PostgreSQL 16 CI.
-- La Etapa 1 no se considera finalizada hasta que CI PostgreSQL pase y el PR se revise y fusione en main.
+- CI PostgreSQL run 52891725142 terminó en success: skills, inventario OpenAPI, restauración SHA-256, bootstrap primer arranque/idempotencia, esquema, seed, consultas, pruebas negativas y 57 pruebas Python.
+- Frontend checks run 52891725105 terminó en success: npm install, typecheck, Vitest y build.
+- La Etapa 1 está validada técnicamente; el paso final es integrar PR #6 a main y actualizar la continuidad con el SHA resultante.
