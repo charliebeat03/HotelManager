@@ -98,7 +98,7 @@ def test_logout_and_expired_sessions_are_rejected(api_client):
     _, _, expired_token = _create_account(api_client, "FINANZAS", [hotel_id])
     with pool.connection() as conn:
         conn.execute(
-            "UPDATE sesion_usuario SET expira_en = now() - interval '1 minute' WHERE token_hash = %s",
+            "UPDATE sesion_usuario SET creada_en = now() - interval '2 hours', expira_en = now() - interval '1 minute' WHERE token_hash = %s",
             (hashlib.sha256(expired_token.encode("utf-8")).hexdigest(),),
         )
     assert api_client.get(
