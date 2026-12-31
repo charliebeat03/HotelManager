@@ -352,3 +352,16 @@ export const financeApi = {
   }) => request<ApiPayment>(`/invoices/${id}/payments`, { method: 'POST', body: JSON.stringify(payload) }),
   voidPayment: (id: number) => request<ApiPayment>(`/payments/${id}/void`, { method: 'POST' }),
 };
+
+
+export type ApiDashboardSummary = {
+  hotels_active: number; rooms_total: number; rooms_occupied: number; occupancy_percent: number;
+  reservations_pending: number; reservations_confirmed: number; reservations_in_house: number;
+  arrivals_today: number; open_incidents: number;
+  monthly_revenue_by_currency: { moneda: string; total: string }[];
+  recent_reservations: { id_reserva: number; codigo_reserva: string; estado: string; id_hotel: number;
+    hotel: string; proxima_entrada: string | null; ultima_salida: string | null }[];
+};
+export const dashboardApi = {
+  summary: (id_hotel?: number) => request<ApiDashboardSummary>(`/dashboard/summary${query({ id_hotel })}`),
+};
