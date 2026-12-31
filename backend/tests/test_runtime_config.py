@@ -62,4 +62,5 @@ def test_production_requires_explicit_database_url(monkeypatch):
             _env_file=None,
             app_env="production",
             auto_create_database=False,
+            database_url="postgresql://postgres:postgres@127.0.0.1:5432/hotelmanager",
         )
