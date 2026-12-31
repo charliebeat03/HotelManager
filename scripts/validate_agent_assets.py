@@ -66,6 +66,9 @@ def main() -> None:
         "hotelmanager-backend-engineer",
         "hotelmanager-qa-engineer",
         "hotelmanager-documentation-engineer",
+        "hotelmanager-domain-rules",
+        "hotelmanager-validation-engineer",
+        "hotelmanager-local-runtime-engineer",
     ):
         if skill not in backend_prompt:
             fail(f"Prompt backend no exige skill {skill}")
@@ -75,6 +78,7 @@ def main() -> None:
         "hotelmanager-ui-ux-designer",
         "hotelmanager-qa-engineer",
         "hotelmanager-documentation-engineer",
+        "hotelmanager-validation-engineer",
     ):
         if skill not in frontend_prompt:
             fail(f"Prompt frontend no exige skill {skill}")
