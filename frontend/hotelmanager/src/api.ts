@@ -49,7 +49,7 @@ export type ApiHotel = {
   email: string | null; activo: boolean; ciudad: string; pais: string;
   categoria: string; estrellas: number;
 };
-export type ApiHotelDetail = ApiHotel & { codigo_postal: string | null; fecha_apertura: string | null };
+export type ApiHotelDetail = ApiHotel & { id_ciudad: number; id_categoria_hotel: number; codigo_postal: string | null; fecha_apertura: string | null };
 export type ApiRoomState = 'DISPONIBLE' | 'OCUPADA' | 'LIMPIEZA' | 'MANTENIMIENTO' | 'FUERA_DE_SERVICIO';
 export type ApiRoom = {
   id_habitacion: number; numero: string | number; piso: number | null; estado: string;
