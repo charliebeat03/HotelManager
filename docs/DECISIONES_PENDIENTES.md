@@ -1,6 +1,6 @@
 # Registro de decisiones pendientes
 
-<badge>Estado: resueltas</badge>
+**Estado: resueltas**
 
 Las decisiones PD-01 a PD-08 fueron delegadas expresamente a la IA coordinadora por el responsable del proyecto el 2026-12-31. Las alternativas elegidas, sus impactos y pruebas se documentan en:
 
