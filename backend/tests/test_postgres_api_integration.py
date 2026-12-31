@@ -138,9 +138,9 @@ def test_postgresql_schema_matches_documented_object_counts():
     assert counts == {
         "tables": 36,
         "columns": 207,
-        "foreign_keys": 56,
-        "functions": 8,
-        "triggers": 8,
+        "foreign_keys": 57,
+        "functions": 9,
+        "triggers": 9,
         "views": 4,
     }
 
