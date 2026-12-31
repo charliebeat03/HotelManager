@@ -224,20 +224,24 @@ def logout(conn, auth: dict) -> None:
 def switch_hotel(conn, auth: dict, hotel_id: int) -> dict:
     membership = conn.execute(
         """
-        SELECT uh.rol, h.nombre
-        FROM usuario_hotel uh JOIN hotel h ON h.id_hotel = uh.id_hotel
-        WHERE uh.id_usuario = %s AND uh.id_hotel = %s AND uh.activo = true
+        SELECT rol FROM usuario_hotel
+        WHERE id_usuario = %s AND id_hotel = %s AND activo = true
         """,
         (auth["id_usuario"], hotel_id),
     ).fetchone()
     if membership is None:
         raise AuthError(403, "No tiene acceso al hotel solicitado.")
+    _set_hotel_context(conn, [hotel_id])
+    hotel = conn.execute(
+        "SELECT nombre FROM hotel WHERE id_hotel = %s",
+        (hotel_id,),
+    ).fetchone()
     conn.execute(
         "UPDATE sesion_usuario SET id_hotel = %s WHERE id_sesion = %s AND revocada_en IS NULL",
         (hotel_id, auth["id_sesion"]),
     )
     _set_hotel_context(conn, [hotel_id])
-    return {"id_hotel": hotel_id, "hotel": membership["nombre"], "rol": membership["rol"]}
+    return {"id_hotel": hotel_id, "hotel": hotel["nombre"], "rol": membership["rol"]}
 
 
 def change_password(conn, auth: dict, current_password: str, new_password: str) -> None:
