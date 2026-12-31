@@ -111,7 +111,7 @@ def list_hotel_currencies(
 
 @router.get("/{hotel_id}/availability")
 def list_available_rooms(
-    hotel_id: int,
+    hotel_id: int = Path(gt=0),
     fecha_entrada: date,
     fecha_salida: date,
     huespedes: int = Query(default=1, ge=1, le=100),
