@@ -53,7 +53,7 @@ class HotelUpdate(PatchModel):
     fecha_apertura: date | None = None
     activo: bool | None = None
 
-    _non_nullable_fields = ("nombre", "id_ciudad", "id_categoria_hotel", "direccion")
+    _non_nullable_fields = ("nombre", "id_ciudad", "id_categoria_hotel", "direccion", "activo")
 
     @model_validator(mode="after")
     def validate_email(self):
