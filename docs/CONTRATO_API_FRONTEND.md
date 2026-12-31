@@ -79,7 +79,7 @@ Estos endpoints se implementaron usando las tablas verificadas `cliente`, `perso
 | Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/api/v1/clients` | Listar clientes; filtros `q`, `tipo_cliente`, `limit`, `offset` |
-| GET | `/api/v1/clients/{id_cliente}` | Detalle del cliente y su persona/empresa |
+| GET | `/api/v1/clients/{client_id}` | Detalle del cliente y su persona/empresa |
 | POST | `/api/v1/clients` | Crear cliente persona o empresa en una transacción |
 
 `POST /clients` persona:
