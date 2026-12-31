@@ -79,7 +79,7 @@ Desde la carpeta backend/, después de instalar requirements-dev.txt:
 python -m pytest
 ~~~
 
-La CI final de Etapa 2 registró 152 pruebas aprobadas sobre PostgreSQL 16, además de 117 operaciones OpenAPI verificadas. Frontend checks aprobó typecheck, 5 pruebas Vitest y build. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema.
+La CI final de Etapa 2 registró 153 pruebas aprobadas sobre PostgreSQL 16, además de 117 operaciones OpenAPI verificadas. Frontend checks aprobó typecheck, 5 pruebas Vitest y build. Ejecuta las pruebas localmente después de configurar DATABASE_URL y restaurar/importar el esquema.
 
 ## Estado y límites
 
