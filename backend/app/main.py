@@ -91,7 +91,7 @@ def _role_can_access(method: str, path: str, role: str) -> bool:
         return role in {"RECEPCION", "FINANZAS"} and (role == "RECEPCION" or read)
     if relative.startswith(("/service-requests",)):
         return role == "RECEPCION"
-    if relative.startswith(("/services",)):
+    if relative.startswith(("/services", "/service-categories", "/hotel-services", "/service-rates")):
         return role == "RECEPCION" and read
     if relative.startswith(("/hotels",)):
         return read and role in {"RECEPCION", "FINANZAS", "MANTENIMIENTO"}
