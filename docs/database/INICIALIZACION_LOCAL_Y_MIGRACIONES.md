@@ -48,3 +48,38 @@ Una instalación local debe poder arrancar en una PC sin Supabase ni infraestruc
 - Restaurar en una BD vacía: `createdb hotelmanager_restore` y `pg_restore --no-owner -d hotelmanager_restore hotelmanager.backup`.
 - Tras restaurar, validar con `pg_restore -l`, consultar conteos de tablas y ejecutar health check.
 - No restaurar sobre la base original activa sin respaldo y aprobación explícita.
+
+
+## Comandos de instalación por sistema operativo
+
+### Windows PowerShell
+
+Desde la raíz del repositorio:
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+Copy-Item .env.example .env
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+Si PowerShell bloquea la activación, puede ejecutarse el intérprete directamente: `.\.venv\Scripts\python.exe -m pip install -r requirements.txt` y `.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload`.
+
+### Linux / macOS
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+cp .env.example .env
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+En ambos sistemas, PostgreSQL debe estar instalado y ejecutándose. Ajustar `DATABASE_URL` y la contraseña local antes de arrancar.
+
+**Importante:** si ya existe una base vacía creada manualmente con ese mismo nombre, el backend la respetará y no la inicializará. Para un primer arranque automático, configura un nombre de base que aún no exista. No elimines una base existente si contiene información.
