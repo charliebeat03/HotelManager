@@ -130,3 +130,145 @@ export const clientApi = {
       '/clients', { method: 'POST', body: JSON.stringify(payload) },
     ),
 };
+
+
+// Contratos de los módulos operativos integrados en la Etapa 2.
+export type ApiHotelAdmin = {
+  id_hotel: number; nombre: string; id_ciudad: number; id_categoria_hotel: number;
+  direccion: string; codigo_postal: string | null; telefono: string | null;
+  email: string | null; fecha_apertura: string | null; activo: boolean;
+};
+export type HotelCreate = Omit<ApiHotelAdmin, 'id_hotel'>;
+export type HotelUpdate = Partial<HotelCreate>;
+export type ApiRoomType = { id_tipo_habitacion: number; nombre: string; descripcion: string | null; capacidad_maxima: number };
+export type ApiHotelCurrency = ApiCurrency & { id_hotel: number };
+export type ApiRoomRate = {
+  id_tarifa_habitacion: number; id_hotel: number; id_tipo_habitacion: number;
+  id_moneda: number; precio_noche: string; fecha_inicio: string; fecha_fin: string | null;
+};
+export type ApiAvailabilityRoom = ApiRoom & { id_hotel: number };
+export type ApiPerson = {
+  id_persona: number; nombres: string; apellidos: string; tipo_documento: string;
+  numero_documento: string; fecha_nacimiento: string | null; id_pais_nacionalidad: number | null;
+  email: string | null; telefono: string | null;
+};
+export type PersonCreate = Omit<ApiPerson, 'id_persona'>;
+export type PersonUpdate = Partial<PersonCreate>;
+export type ApiServiceCategory = { id_categoria_servicio: number; nombre: string; descripcion: string | null };
+export type ApiService = { id_servicio: number; id_categoria_servicio: number; categoria: string; nombre: string; descripcion: string | null };
+export type ApiHotelService = { id_hotel: number; id_servicio: number; servicio: string; id_instalacion: number | null; instalacion: string | null; activo: boolean };
+export type ApiServiceRate = {
+  id_tarifa_servicio: number; id_hotel: number; id_servicio: number; servicio: string;
+  id_moneda: number; codigo_iso: string; moneda: string; unidad_cobro: string;
+  precio: string; fecha_inicio: string; fecha_fin: string | null;
+};
+export type ApiServiceRequest = {
+  id_solicitud_servicio: number; id_reserva: number; id_hotel: number; codigo_reserva: string;
+  id_servicio: number; servicio: string; id_habitacion: number | null; habitacion: string | null;
+  id_empleado: number | null; empleado: string | null; fecha_solicitud: string;
+  cantidad: string; unidad_cobro: string; precio_unitario_acordado: string;
+  estado: 'SOLICITADO' | 'EN_PROCESO' | 'COMPLETADO' | 'CANCELADO'; observaciones: string | null;
+};
+export type ApiDepartment = { id_departamento: number; nombre: string; descripcion: string | null };
+export type ApiPosition = { id_cargo: number; id_departamento: number; departamento_nombre: string; nombre: string; descripcion: string | null };
+export type ApiEmployee = {
+  id_empleado: number; id_persona: number; nombres: string; apellidos: string;
+  id_hotel: number; hotel_nombre: string; id_cargo: number; cargo_nombre: string;
+  id_departamento: number; departamento_nombre: string; codigo_empleado: string;
+  fecha_contratacion: string; fecha_baja: string | null;
+};
+export type ApiEmployeeSchedule = {
+  id_horario_empleado: number; id_empleado: number; dia_semana: number;
+  hora_inicio: string; hora_fin: string; vigente_desde: string; vigente_hasta: string | null;
+};
+
+export const catalogApi = {
+  createHotel: (payload: Omit<HotelCreate, 'codigo_postal' | 'telefono' | 'email' | 'fecha_apertura' | 'activo'> & Partial<Pick<HotelCreate, 'codigo_postal' | 'telefono' | 'email' | 'fecha_apertura' | 'activo'>>) =>
+    request<ApiHotelAdmin>('/hotels', { method: 'POST', body: JSON.stringify(payload) }),
+  updateHotel: (id: number, payload: HotelUpdate) =>
+    request<ApiHotelAdmin>(`/hotels/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  roomTypes: (params: { q?: string; limit?: number; offset?: number } = {}) =>
+    request<ApiRoomType[]>(`/room-types${query(params)}`),
+  createRoomType: (payload: { nombre: string; descripcion?: string | null; capacidad_maxima: number }) =>
+    request<ApiRoomType>('/room-types', { method: 'POST', body: JSON.stringify(payload) }),
+  updateRoomType: (id: number, payload: Partial<{ nombre: string; descripcion: string | null; capacidad_maxima: number }>) =>
+    request<ApiRoomType>(`/room-types/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  deleteRoomType: (id: number) => request<void>(`/room-types/${id}`, { method: 'DELETE' }),
+  createRoom: (hotelId: number, payload: { id_tipo_habitacion: number; numero: string; piso?: number | null; estado?: ApiRoomState }) =>
+    request<ApiRoom>(`/hotels/${hotelId}/rooms`, { method: 'POST', body: JSON.stringify(payload) }),
+  updateRoom: (hotelId: number, roomId: number, payload: Partial<{ id_tipo_habitacion: number; numero: string; piso: number | null; estado: ApiRoomState }>) =>
+    request<ApiRoom>(`/hotels/${hotelId}/rooms/${roomId}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  enableCurrency: (hotelId: number, payload: { id_moneda: number; es_principal?: boolean }) =>
+    request<ApiHotelCurrency>(`/hotels/${hotelId}/currencies`, { method: 'POST', body: JSON.stringify(payload) }),
+  updateCurrency: (hotelId: number, currencyId: number, esPrincipal: boolean) =>
+    request<ApiHotelCurrency>(`/hotels/${hotelId}/currencies/${currencyId}`, { method: 'PATCH', body: JSON.stringify({ es_principal: esPrincipal }) }),
+  disableCurrency: (hotelId: number, currencyId: number) =>
+    request<void>(`/hotels/${hotelId}/currencies/${currencyId}`, { method: 'DELETE' }),
+  roomRates: (hotelId: number, params: { id_tipo_habitacion?: number; id_moneda?: number; fecha?: string; limit?: number; offset?: number } = {}) =>
+    request<ApiRoomRate[]>(`/hotels/${hotelId}/room-rates${query(params)}`),
+  updateRoomRate: (hotelId: number, rateId: number, payload: Partial<{ precio_noche: string; fecha_inicio: string; fecha_fin: string | null }>) =>
+    request<ApiRoomRate>(`/hotels/${hotelId}/room-rates/${rateId}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  availability: (hotelId: number, params: { fecha_entrada: string; fecha_salida: string; huespedes?: number }) =>
+    request<ApiAvailabilityRoom[]>(`/hotels/${hotelId}/availability${query(params)}`),
+};
+
+export const peopleApi = {
+  list: (params: { q?: string; limit?: number; offset?: number } = {}) => request<ApiPerson[]>(`/people${query(params)}`),
+  detail: (id: number) => request<ApiPerson>(`/people/${id}`),
+  create: (payload: PersonCreate) => request<ApiPerson>('/people', { method: 'POST', body: JSON.stringify(payload) }),
+  update: (id: number, payload: PersonUpdate) => request<ApiPerson>(`/people/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+};
+
+export const serviceApi = {
+  categories: (params: { q?: string; limit?: number; offset?: number } = {}) => request<ApiServiceCategory[]>(`/service-categories${query(params)}`),
+  createCategory: (payload: { nombre: string; descripcion?: string | null }) => request<ApiServiceCategory>('/service-categories', { method: 'POST', body: JSON.stringify(payload) }),
+  updateCategory: (id: number, payload: Partial<{ nombre: string; descripcion: string | null }>) => request<ApiServiceCategory>(`/service-categories/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  services: (params: { id_categoria_servicio?: number; q?: string; limit?: number; offset?: number } = {}) => request<ApiService[]>(`/services${query(params)}`),
+  createService: (payload: { id_categoria_servicio: number; nombre: string; descripcion?: string | null }) => request<ApiService>('/services', { method: 'POST', body: JSON.stringify(payload) }),
+  updateService: (id: number, payload: Partial<{ id_categoria_servicio: number; nombre: string; descripcion: string | null }>) => request<ApiService>(`/services/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  hotelServices: (hotelId: number, activo?: boolean) => request<ApiHotelService[]>(`/hotels/${hotelId}/services${query({ activo })}`),
+  offerService: (hotelId: number, payload: { id_servicio: number; id_instalacion?: number | null; activo?: boolean }) => request<ApiHotelService>(`/hotels/${hotelId}/services`, { method: 'POST', body: JSON.stringify(payload) }),
+  updateOffer: (hotelId: number, serviceId: number, payload: Partial<{ id_instalacion: number | null; activo: boolean }>) => request<ApiHotelService>(`/hotels/${hotelId}/services/${serviceId}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  rates: (hotelId: number, params: { id_servicio?: number; id_moneda?: number; fecha?: string } = {}) => request<ApiServiceRate[]>(`/hotels/${hotelId}/service-rates${query(params)}`),
+  createRate: (hotelId: number, payload: { id_servicio: number; id_moneda: number; unidad_cobro: string; precio: string; fecha_inicio: string; fecha_fin?: string | null }) => request<ApiServiceRate>(`/hotels/${hotelId}/service-rates`, { method: 'POST', body: JSON.stringify(payload) }),
+  requests: (params: { id_hotel?: number; id_reserva?: number; estado?: string } = {}) => request<ApiServiceRequest[]>(`/service-requests${query(params)}`),
+  createRequest: (payload: { id_reserva: number; id_servicio: number; id_habitacion?: number | null; id_empleado?: number | null; cantidad?: string; observaciones?: string | null }) => request<ApiServiceRequest>('/service-requests', { method: 'POST', body: JSON.stringify(payload) }),
+  updateRequest: (id: number, payload: Partial<{ id_habitacion: number | null; id_empleado: number | null; cantidad: string; estado: ApiServiceRequest['estado']; observaciones: string | null }>) => request<ApiServiceRequest>(`/service-requests/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+};
+
+export const reservationLifecycleApi = {
+  update: (id: number, payload: Partial<{ id_cliente: number; id_moneda: number; observaciones: string | null }>) =>
+    request<ApiReservation>(`/reservations/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  updateStatus: (id: number, estado: 'CONFIRMADA' | 'EN_CURSO' | 'FINALIZADA' | 'CANCELADA' | 'NO_SHOW') =>
+    request<ApiReservation>(`/reservations/${id}/status`, { method: 'PATCH', body: JSON.stringify({ estado }) }),
+  addRoom: (id: number, payload: { id_habitacion: number; fecha_entrada: string; fecha_salida: string; precio_noche_acordado: string }) =>
+    request<{ id_reserva: number; id_habitacion: number }>(`/reservations/${id}/rooms`, { method: 'POST', body: JSON.stringify(payload) }),
+  removeRoom: (id: number, roomId: number) => request<void>(`/reservations/${id}/rooms/${roomId}`, { method: 'DELETE' }),
+  addGuest: (id: number, payload: { id_persona: number; es_titular?: boolean }) =>
+    request<Record<string, unknown>>(`/reservations/${id}/guests`, { method: 'POST', body: JSON.stringify(payload) }),
+  updateGuest: (id: number, personId: number, esTitular: boolean) =>
+    request<Record<string, unknown>>(`/reservations/${id}/guests/${personId}`, { method: 'PATCH', body: JSON.stringify({ es_titular: esTitular }) }),
+  removeGuest: (id: number, personId: number) => request<void>(`/reservations/${id}/guests/${personId}`, { method: 'DELETE' }),
+  replaceAssignments: (id: number, assignments: { id_habitacion: number; id_persona: number }[]) =>
+    request<{ id_reserva: number; assignments: { id_habitacion: number; id_persona: number }[] }>(`/reservations/${id}/assignments`, { method: 'PUT', body: JSON.stringify({ assignments }) }),
+};
+
+export const employeeApi = {
+  departments: () => request<ApiDepartment[]>('/departments'),
+  createDepartment: (payload: { nombre: string; descripcion?: string | null }) => request<ApiDepartment>('/departments', { method: 'POST', body: JSON.stringify(payload) }),
+  positions: (params: { id_departamento?: number } = {}) => request<ApiPosition[]>(`/positions${query(params)}`),
+  createPosition: (payload: { id_departamento: number; nombre: string; descripcion?: string | null }) => request<ApiPosition>('/positions', { method: 'POST', body: JSON.stringify(payload) }),
+  employees: (params: { id_hotel?: number; id_departamento?: number; id_cargo?: number; activo?: boolean; q?: string } = {}) => request<ApiEmployee[]>(`/employees${query(params)}`),
+  createEmployee: (payload: { id_persona: number; id_hotel: number; id_cargo: number; codigo_empleado: string; fecha_contratacion: string; fecha_baja?: string | null }) => request<ApiEmployee>('/employees', { method: 'POST', body: JSON.stringify(payload) }),
+  schedules: (params: { id_empleado?: number; dia_semana?: number; vigente_en?: string } = {}) => request<ApiEmployeeSchedule[]>(`/employee-schedules${query(params)}`),
+  createSchedule: (payload: { id_empleado: number; dia_semana: number; hora_inicio: string; hora_fin: string; vigente_desde: string; vigente_hasta?: string | null }) => request<ApiEmployeeSchedule>('/employee-schedules', { method: 'POST', body: JSON.stringify(payload) }),
+};
+
+export const maintenanceApi = {
+  facilityTypes: () => request<Record<string, unknown>[]>('/facility-types'),
+  facilities: (params: { id_hotel?: number } = {}) => request<Record<string, unknown>[]>(`/facilities${query(params)}`),
+  equipmentTypes: () => request<Record<string, unknown>[]>('/equipment-types'),
+  equipment: (params: { id_instalacion?: number; id_habitacion?: number } = {}) => request<Record<string, unknown>[]>(`/equipment${query(params)}`),
+  incidents: (params: { estado?: string; prioridad?: string } = {}) => request<Record<string, unknown>[]>(`/incidents${query(params)}`),
+  interventions: (params: { id_incidencia?: number } = {}) => request<Record<string, unknown>[]>(`/maintenance-interventions${query(params)}`),
+};
