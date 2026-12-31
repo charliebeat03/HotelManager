@@ -52,7 +52,7 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - La CI verifica 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
 - El paquete de referencia tiene manifiesto SHA-256; la copia restaurada se valida antes de ejecutar.
 - `database/design-reference/VALIDACION_DICCIONARIO.md` registra la comparación del diccionario: 206/206 atributos y tipos/tamaños coinciden; SQL, DBML y Mermaid tienen 36 tablas; quedan por revisar restricciones individualmente.
-- No cambiar reglas de negocio PD-01 a PD-08 sin acuerdo documentado.
+- PD-01 a PD-08 están resueltas y documentadas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`; cualquier cambio requiere una nueva decisión versionada.
 
 ## 4. Reparto de responsabilidades
 
@@ -89,17 +89,17 @@ Validación registrada en GitHub Actions:
 - El módulo de clientes incluye schemas Pydantic, repository, service, GET listado/búsqueda, GET detalle y POST persona/empresa, con respuestas tipadas.
 - Se probaron creación, búsqueda, detalle, duplicados de documento/identificador, rollback por FK y rechazo de habitaciones de otro hotel.
 - Prueba concurrente: dos conexiones intentan reservar la misma habitación/fechas; solo una tiene éxito y la otra recibe 409.
-- La CI valida 8 skills locales, 8 perfiles y ambos prompts de compañeros.
+- La CI valida 11 skills locales, 8 perfiles y ambos prompts de compañeros.
 - Se verificaron los conteos de objetos principales del esquema.
 - Los filtros opcionales que pasaban NULL sin tipo explícito se reescribieron con cláusulas SQL estáticas y parámetros enlazados.
 - Se corrigió la semántica 404 para subrecursos de hotel inexistente.
 - Se sustituyó `httpx` por `httpx2` en dependencias de desarrollo para el TestClient.
 
 Pendiente:
-- Comparación individual de todas las restricciones contra el diccionario.
+- Implementar módulos pendientes 3–6 y ampliar el ciclo de reservas.
 - Actualización de clientes y otras operaciones aún no implementadas, si el alcance las requiere.
-- Skills locales versión 0.1 aún sin evaluación independiente de varios agentes.
-- No existe autenticación ni autorización. No desplegar públicamente.
+- Implementar autenticación, autorización y aislamiento por hotel antes de exponer la aplicación.
+- No existe autenticación ni autorización todavía. No desplegar públicamente.
 
 La CI valida el alcance probado, no convierte el backend completo en producto terminado. La API todavía no está lista para producción.
 
