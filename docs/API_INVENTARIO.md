@@ -20,7 +20,7 @@
 | GET | `/api/v1/reservations/{reservation_id}` | Reservas | Implementado; detalle con habitaciones, huéspedes y asignaciones |
 | POST | `/api/v1/reservations` | Reservas | Implementado; alta transaccional inicial |
 | GET | `/api/v1/clients` | Clientes | Implementado; búsqueda, tipo y paginación |
-| GET | `/api/v1/clients/{id_cliente}` | Clientes | Implementado; detalle persona/empresa |
+| GET | `/api/v1/clients/{client_id}` | Clientes | Implementado; detalle persona/empresa |
 | POST | `/api/v1/clients` | Clientes | Implementado; alta persona o empresa transaccional |
 
 **Total actual: 13 operaciones HTTP.** No se contabilizan `GET /` ni `GET /openapi.json` como operaciones de negocio; ambos son endpoints técnicos de FastAPI.
