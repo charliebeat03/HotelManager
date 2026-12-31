@@ -15,9 +15,16 @@ export class ApiError extends Error {
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   let response: Response;
   try {
+    const accessToken = typeof window !== 'undefined'
+      ? window.sessionStorage.getItem('hotelmanager_access_token') : null;
     response = await fetch(`${API_BASE_URL}${path}`, {
       ...init,
-      headers: { Accept: 'application/json', ...(init.body ? { 'Content-Type': 'application/json' } : {}), ...init.headers },
+      headers: {
+        Accept: 'application/json',
+        ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        ...init.headers,
+      },
     });
   } catch {
     throw new ApiError('No se pudo conectar con el servidor. Comprueba la API y tu conexión.', 0);
@@ -313,4 +320,77 @@ export const referenceApi = {
   cities: (q?: string) => request<ApiCity[]>(`/cities${query({ q, limit: 200, offset: 0 })}`),
   hotelCategories: () => request<ApiHotelCategory[]>('/hotel-categories'),
   currencies: (q?: string) => request<ApiGlobalCurrency[]>(`/currencies${query({ q, limit: 200, offset: 0 })}`),
+};
+
+
+export type ApiInvoiceLine = {
+  id_detalle_factura: number; id_factura: number; id_reserva_habitacion: number | null;
+  id_solicitud_servicio: number | null; descripcion: string; cantidad: string; precio_unitario: string; subtotal: string;
+};
+export type ApiPayment = {
+  id_pago: number; id_factura: number; id_metodo_pago: number; metodo_pago: string;
+  id_moneda: number; moneda_pago: string; monto: string; tasa_cambio: string;
+  monto_aplicado: string | null; fecha_pago: string; referencia: string | null;
+  estado: 'APLICADO' | 'ANULADO'; id_empleado: number | null;
+};
+export type ApiInvoice = {
+  id_factura: number; id_reserva: number; id_hotel: number; hotel: string;
+  numero_factura: string; fecha_emision: string; estado: 'BORRADOR' | 'EMITIDA' | 'ANULADA';
+  observaciones: string | null; moneda: string; total: string; pagado: string;
+  saldo_pendiente: string; id_factura_rectificada: number | null;
+  lineas: ApiInvoiceLine[]; pagos: ApiPayment[];
+};
+export type ApiPaymentMethod = { id_metodo_pago: number; nombre: string; descripcion: string | null; activo: boolean };
+export const financeApi = {
+  invoices: (params: { id_hotel?: number; estado?: ApiInvoice['estado']; q?: string; limit?: number; offset?: number } = {}) =>
+    request<ApiInvoice[]>(`/invoices${query(params)}`),
+  invoice: (id: number) => request<ApiInvoice>(`/invoices/${id}`),
+  createInvoice: (payload: {
+    id_reserva: number; observaciones?: string | null; id_factura_rectificada?: number | null;
+    lineas: { id_reserva_habitacion?: number | null; id_solicitud_servicio?: number | null;
+      descripcion: string; cantidad: number; precio_unitario: number }[];
+  }) => request<ApiInvoice>('/invoices', { method: 'POST', body: JSON.stringify(payload) }),
+  issueInvoice: (id: number) => request<ApiInvoice>(`/invoices/${id}/issue`, { method: 'POST' }),
+  voidInvoice: (id: number) => request<ApiInvoice>(`/invoices/${id}/void`, { method: 'POST' }),
+  paymentMethods: () => request<ApiPaymentMethod[]>('/payment-methods'),
+  createPayment: (id: number, payload: {
+    id_metodo_pago: number; id_moneda: number; monto: number; tasa_cambio: number;
+    referencia?: string | null; id_empleado?: number | null;
+  }) => request<ApiPayment>(`/invoices/${id}/payments`, { method: 'POST', body: JSON.stringify(payload) }),
+  voidPayment: (id: number) => request<ApiPayment>(`/payments/${id}/void`, { method: 'POST' }),
+};
+
+
+export type ApiDashboardSummary = {
+  hotels_active: number; rooms_total: number; rooms_occupied: number; occupancy_percent: number;
+  reservations_pending: number; reservations_confirmed: number; reservations_in_house: number;
+  arrivals_today: number; open_incidents: number;
+  monthly_revenue_by_currency: { moneda: string; total: string }[];
+  recent_reservations: { id_reserva: number; codigo_reserva: string; estado: string; id_hotel: number;
+    hotel: string; proxima_entrada: string | null; ultima_salida: string | null }[];
+};
+export const dashboardApi = {
+  summary: (id_hotel?: number) => request<ApiDashboardSummary>(`/dashboard/summary${query({ id_hotel })}`),
+};
+
+
+export type ApiMembership = { id_hotel: number; hotel: string; rol: string };
+export type ApiAuthUser = { id_usuario: number; nombre: string; email: string; debe_cambiar_password: boolean };
+export type ApiAuthSession = { user: ApiAuthUser; selected_hotel: ApiMembership; memberships: ApiMembership[] };
+export type ApiAuthLogin = ApiAuthSession & { access_token: string; token_type: 'bearer'; expires_at: string };
+export const authApi = {
+  login: async (payload: { email: string; password: string }) => {
+    const result = await request<ApiAuthLogin>('/auth/login', { method: 'POST', body: JSON.stringify(payload) });
+    if (typeof window !== 'undefined') window.sessionStorage.setItem('hotelmanager_access_token', result.access_token);
+    return result;
+  },
+  me: () => request<ApiAuthSession>('/auth/me'),
+  logout: async () => {
+    try { await request<void>('/auth/logout', { method: 'POST' }); }
+    finally { if (typeof window !== 'undefined') window.sessionStorage.removeItem('hotelmanager_access_token'); }
+  },
+  switchHotel: (id_hotel: number) => request<ApiMembership>('/auth/switch-hotel', { method: 'POST', body: JSON.stringify({ id_hotel }) }),
+  changePassword: (current_password: string, new_password: string) =>
+    request<void>('/auth/password', { method: 'POST', body: JSON.stringify({ current_password, new_password }) }),
+  clearToken: () => { if (typeof window !== 'undefined') window.sessionStorage.removeItem('hotelmanager_access_token'); },
 };

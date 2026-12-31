@@ -40,22 +40,24 @@ def main() -> None:
                 """
                 SELECT
                     (SELECT count(*) FROM information_schema.tables
-                     WHERE table_schema='public' AND table_type='BASE TABLE') AS tables,
+                     WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name NOT IN ('schema_migrations', 'usuario', 'usuario_hotel', 'sesion_usuario', 'auth_login_attempt', 'hotel_cliente', 'hotel_persona')) AS tables,
                     (SELECT count(*) FROM information_schema.columns
                      WHERE table_schema='public'
                        AND table_name IN (
                            SELECT table_name FROM information_schema.tables
-                           WHERE table_schema='public' AND table_type='BASE TABLE'
+                           WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name NOT IN ('schema_migrations', 'usuario', 'usuario_hotel', 'sesion_usuario', 'auth_login_attempt', 'hotel_cliente', 'hotel_persona')
                        )) AS columns,
                     (SELECT count(*) FROM information_schema.views
                      WHERE table_schema='public') AS views,
-                    (SELECT count(*) FROM hotel) AS hotels
+                    (SELECT count(*) FROM hotel) AS hotels,
+                    (SELECT count(*) FROM schema_migrations WHERE version IN ('0001_financial_integrity.sql', '0002_auth_tenant_isolation.sql')) AS migrations
                 """
             ).fetchone()
         assert result["tables"] == 36, result
-        assert result["columns"] == 206, result
+        assert result["columns"] == 207, result  # 206 reference columns + id_factura_rectificada migration column
         assert result["views"] == 4, result
         assert result["hotels"] > 0, "The first-run bootstrap must load fictitious seed data"
+        assert result["migrations"] == 2, result
 
     # Idempotence: the existing DB is detected and its data remains unchanged.
     assert ensure_database_exists() is False

@@ -57,6 +57,16 @@ def _initialize_new_database() -> None:
             connection.execute(schema_sql, prepare=False)
             connection.execute(seed_sql, prepare=False)
 
+            migration_script = _PROJECT_ROOT / "database" / "apply_migrations.py"
+            migration_spec = importlib.util.spec_from_file_location(
+                "hotelmanager_migration_runner", migration_script
+            )
+            if migration_spec is None or migration_spec.loader is None:
+                raise RuntimeError("No se pudo cargar el ejecutor de migraciones")
+            migration_module = importlib.util.module_from_spec(migration_spec)
+            migration_spec.loader.exec_module(migration_module)
+            migration_module.apply_migrations(connection)
+
 
 def ensure_database_exists() -> bool:
     """Create and initialize the configured DB only when it does not already exist.

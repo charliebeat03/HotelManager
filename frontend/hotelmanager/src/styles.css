@@ -34,3 +34,136 @@
 .guest-row{align-items:end;margin:8px 0}
 .guest-row label{min-width:0}
 .detail-header p{margin:4px 0;color:#6c7787}
+
+
+/* Etapa 3: sistema visual refinado, superficies de cristal y motion accesible */
+:root{
+  --hm-ink:#17263a;--hm-muted:#66768b;--hm-line:rgba(148,163,184,.22);
+  --hm-glass:rgba(255,255,255,.78);--hm-glass-strong:rgba(255,255,255,.9);
+  --hm-shadow:0 18px 48px rgba(15,35,60,.08),0 2px 8px rgba(15,35,60,.04);
+  --hm-accent:#168b8c;--hm-accent-soft:rgba(22,139,140,.1);
+}
+body{
+  color:var(--hm-ink);
+  background:radial-gradient(ellipse at 12% 0%,rgba(40,168,164,.09),transparent 34rem),
+             radial-gradient(ellipse at 100% 8%,rgba(91,130,190,.08),transparent 30rem),#f3f6fa;
+}
+button,input,select,textarea{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid rgba(22,139,140,.34);outline-offset:2px
+}
+.sidebar{
+  background:linear-gradient(165deg,rgba(16,31,55,.98),rgba(21,43,70,.96));
+  box-shadow:12px 0 38px rgba(13,28,50,.12);border-right:1px solid rgba(255,255,255,.08)
+}
+.brand-mark{background:linear-gradient(145deg,#23a6a0,#126d78);box-shadow:0 8px 18px rgba(23,150,150,.22)}
+.workspace,.help-card{background:rgba(255,255,255,.055);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.09)}
+.nav-item{transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav-item:hover{transform:translateX(2px);background:rgba(255,255,255,.08)}
+.nav-item.active{background:linear-gradient(90deg,rgba(38,173,166,.22),rgba(38,173,166,.08));box-shadow:inset 3px 0 #43c5bb}
+.topbar{
+  position:sticky;top:0;z-index:3;background:rgba(255,255,255,.78);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-bottom:1px solid rgba(220,228,237,.72)
+}
+.metric,.panel,.hotel-card{
+  background:var(--hm-glass);backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);border:1px solid rgba(255,255,255,.9);
+  box-shadow:var(--hm-shadow);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+.metric:hover,.hotel-card:hover{transform:translateY(-2px);box-shadow:0 22px 52px rgba(15,35,60,.11);border-color:rgba(22,139,140,.18)}
+.metric-top i{background:linear-gradient(145deg,rgba(31,168,160,.15),rgba(31,168,160,.06));border:1px solid rgba(31,168,160,.08)}
+.primary{background:linear-gradient(135deg,#168b8c,#126f79);box-shadow:0 7px 16px rgba(18,119,126,.16)}
+.primary:hover{background:linear-gradient(135deg,#117b7e,#105f6b);transform:translateY(-1px);box-shadow:0 10px 22px rgba(18,119,126,.22)}
+.secondary{border:1px solid rgba(148,163,184,.2)}
+.table-wrap{border:1px solid rgba(226,232,240,.72);border-radius:10px}
+thead{background:rgba(246,249,251,.86)}
+th{letter-spacing:.045em;text-transform:uppercase}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:rgba(22,139,140,.045)}
+.modal-backdrop{backdrop-filter:blur(8px);background:rgba(10,24,43,.48)}
+.modal{
+  background:rgba(255,255,255,.94);backdrop-filter:blur(24px) saturate(150%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 28px 90px rgba(8,24,44,.28);
+  animation:hm-modal-in .22s cubic-bezier(.2,.8,.2,1)
+}
+@keyframes hm-modal-in{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes hm-fade-up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.content>.page-heading,.content>.metrics,.content>.dashboard-grid,.content>.panel{animation:hm-fade-up .32s ease both}
+.content>.metrics{animation-delay:.04s}.content>.dashboard-grid{animation-delay:.08s}
+.empty{background:rgba(255,255,255,.66);border:1px dashed rgba(133,151,173,.35);border-radius:12px}
+.status{letter-spacing:.01em}
+@media(max-width:700px){
+  .topbar{background:rgba(255,255,255,.88)}
+  .sidebar{box-shadow:24px 0 60px rgba(4,16,34,.25)}
+  .metric,.panel,.hotel-card{backdrop-filter:blur(12px)}
+  .content{padding-bottom:32px}
+  .table-wrap{max-width:100%;overscroll-behavior-x:contain}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* Etapa 3: espacios operativos de mantenimiento y finanzas */
+.maintenance-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px;border-bottom:1px solid var(--hm-line);padding-bottom:12px}
+.maintenance-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--hm-muted);font:inherit;cursor:pointer}
+.maintenance-tab:hover{background:var(--hm-accent-soft);color:var(--hm-ink)}
+.maintenance-tab.active{background:var(--hm-accent-soft);border-color:rgba(22,139,140,.2);color:var(--hm-accent);font-weight:650}
+.maintenance-toolbar{margin-top:18px}
+.maintenance-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px;margin:14px 0 20px;border:1px solid var(--hm-line);border-radius:12px;background:rgba(248,251,253,.76)}
+.maintenance-form label{display:flex;flex-direction:column;gap:6px;color:var(--hm-muted);font-size:13px;font-weight:600}
+.maintenance-form input,.maintenance-form select,.maintenance-form textarea{width:100%;min-height:40px;border:1px solid #dbe3eb;border-radius:8px;padding:9px 11px;background:rgba(255,255,255,.9);color:var(--hm-ink);font:inherit}
+.maintenance-form .wide{grid-column:1/-1}
+.maintenance-form-actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+.maintenance-actions{white-space:nowrap;display:flex;gap:10px;align-items:center}
+.maintenance-note{display:flex;align-items:center;gap:8px;color:var(--hm-muted);font-size:13px;padding:12px 2px}
+.form-success{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:9px;background:rgba(16,150,100,.08);color:#14734f}
+.danger-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(190,65,65,.22);border-radius:8px;background:rgba(190,65,65,.06);color:#a53a3a;cursor:pointer}
+.danger-btn:hover{background:rgba(190,65,65,.12)}
+.text-btn.danger{color:#a53a3a}
+.billing-page,.maintenance-page{display:grid;gap:18px}
+.invoice-detail h3{margin:22px 0 10px;font-size:15px}
+.invoice-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+.selected-row{background:rgba(22,139,140,.075);cursor:pointer}
+.billing-page tbody tr{cursor:pointer}
+.billing-page tbody tr:hover{background:rgba(22,139,140,.07)}
+.billing-page .panel-title{align-items:center}
+@media(max-width:700px){
+ .maintenance-form{grid-template-columns:1fr;padding:13px}
+ .maintenance-form .wide,.maintenance-form-actions{grid-column:auto}
+ .invoice-metrics{grid-template-columns:1fr}
+ .maintenance-toolbar{align-items:flex-start;gap:12px}
+ .maintenance-actions{white-space:normal}
+ .billing-page .panel-title{align-items:flex-start;flex-direction:column}
+}
+
+.live-dashboard{display:grid;gap:18px}
+.dashboard-live-heading{align-items:center}
+.live-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.revenue-line,.reservation-stat{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--hm-line)}
+.revenue-line strong{font-size:18px;color:var(--hm-ink)}
+.reservation-stat b{font-size:18px}
+@media(max-width:900px){.live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.live-metrics{grid-template-columns:1fr}.dashboard-live-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Autenticación local y selección de hotel */
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 10%,rgba(28,161,157,.16),transparent 34rem),radial-gradient(ellipse at 90% 85%,rgba(76,117,174,.12),transparent 32rem),#f1f5f9}
+.auth-card{width:min(100%,440px);padding:34px;border:1px solid rgba(255,255,255,.92);border-radius:20px;background:rgba(255,255,255,.84);backdrop-filter:blur(24px) saturate(150%);box-shadow:0 28px 80px rgba(20,40,65,.14)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:34px;color:var(--hm-ink)}
+.auth-brand .brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:white}
+.auth-brand b{font-size:20px;letter-spacing:-.04em}
+.auth-brand b span{font-weight:400;color:var(--hm-accent)}
+.auth-brand small{display:block;margin-top:3px;font-size:9px;letter-spacing:.16em;color:var(--hm-muted)}
+.auth-heading{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.auth-heading h1,.auth-card h1{margin:0;font-size:24px;letter-spacing:-.04em;color:var(--hm-ink)}
+.auth-heading p,.auth-card>p{margin:5px 0 0;color:var(--hm-muted);font-size:14px}
+.auth-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:13px;background:var(--hm-accent-soft);color:var(--hm-accent)}
+.auth-form{display:grid;gap:16px;margin-top:22px}
+.auth-form label{display:grid;gap:7px;color:var(--hm-muted);font-size:13px;font-weight:650}
+.auth-form input{height:44px;width:100%;border:1px solid #dbe3eb;border-radius:9px;padding:10px 12px;background:rgba(255,255,255,.92);color:var(--hm-ink);font:inherit}
+.auth-form .primary{width:100%;justify-content:center;min-height:44px;margin-top:5px}
+.auth-foot{display:flex;align-items:center;gap:7px;margin-top:22px;color:var(--hm-muted);font-size:12px}
+.hotel-switch{max-width:190px;height:36px;border:1px solid var(--hm-line);border-radius:8px;padding:0 9px;background:rgba(255,255,255,.78);color:var(--hm-ink);font:inherit;font-size:12px}
+@media(max-width:560px){.auth-screen{padding:14px}.auth-card{padding:25px 20px;border-radius:16px}.hotel-switch{max-width:130px}}
