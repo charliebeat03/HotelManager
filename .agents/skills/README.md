@@ -55,4 +55,4 @@ Las skills externas son complementos y no sustituyen las ocho skills locales. No
 
 ## Status
 
-Initial skill pack authored 2026-12-05. It has been reviewed for required role coverage and project routing, but has not yet undergone independent multi-agent pressure testing. Treat it as version 0.1 and improve it when teammate agents expose gaps.
+Core pack expanded on 2026-12-31 from 8 to 11 portable skills. The three new skills were created for the foundation stage: domain rules, cross-layer validation, and local runtime/bootstrap. They are wired into AGENTS.md, agent profiles and the CI validator. The pack is version 0.2; independent multi-agent pressure testing remains pending.
