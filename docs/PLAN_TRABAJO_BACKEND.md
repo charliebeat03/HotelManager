@@ -62,4 +62,4 @@ Nelson entregó los módulos en su rama y PR #7, fusionado en main el 2026-12-31
 - Módulo 3 (departamentos, cargos, empleados y horarios): entregado por Nelson e integrado mediante PR #7.
 - Módulo 4 (servicios, tarifas y solicitudes): completado por el responsable.
 - Módulo 6 (instalaciones, equipamiento y mantenimiento): backend entregado por Nelson e integrado mediante PR #7 antes de la Etapa 3; pantallas y validación integral permanecen en Fase 9/10.
-- Evidencia de Etapa 2: 152 pruebas backend PostgreSQL, 117 operaciones OpenAPI y frontend typecheck/5 Vitest/build.
+- Evidencia de Etapa 2: 153 pruebas backend PostgreSQL, 117 operaciones OpenAPI y frontend typecheck/5 Vitest/build.
