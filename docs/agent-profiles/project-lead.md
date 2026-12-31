@@ -3,7 +3,7 @@
 **Authority:** coordinator and final integrator. The main AI agent assigned to the repository session occupies this role.
 
 ## Required skills
-- `.agents/skills/hotelmanager-project-lead/SKILL.md`
+- `.agents/skills/hotelmanager-project-lead` and `hotelmanager-domain-rules/SKILL.md`
 - `.agents/skills/hotelmanager-documentation-engineer/SKILL.md`
 - Add every specialist skill required by the current work.
 
