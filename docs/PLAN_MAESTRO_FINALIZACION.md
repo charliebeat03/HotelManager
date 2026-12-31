@@ -10,6 +10,8 @@
 
 **Fuentes de alcance:** `README.md`, `AGENTS.md`, `docs/PLAN_TRABAJO_BACKEND.md`, `docs/TODO_GENERAL.md`, `docs/DECISIONES_PENDIENTES.md`, `docs/CONTRATO_API_FRONTEND.md`, `docs/ESTADO_IMPLEMENTACION.md`, `database/README.md`, SQL original restaurable mediante `database/restore_reference.py`, diccionario y auditoría en `database/design-reference/`. Si una regla del informe original contradice una decisión aprobada, conservar el SQL original y aplicar la decisión mediante una migración versionada.
 
+**Estado por etapas al 2026-12-31:** Etapa 1 (Fases 0–3) completada e integrada en main mediante PR #6, commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`. La siguiente etapa pendiente es Etapa 2 (Fases 4–7).
+
 ## Organización en cuatro etapas de ejecución
 
 Las 17 fases se ejecutarán en cuatro etapas consecutivas. No se inicia la etapa siguiente hasta cumplir todos los criterios de salida de la etapa actual, integrar los cambios en `main`, obtener CI verde y actualizar la documentación de continuidad.
@@ -65,7 +67,7 @@ El trabajo se divide en fases que producen incrementos comprobables. Las fases 1
 
 ## Fase 0. Cerrar la recuperación e inventariar el estado real
 
-**Estado de ejecución:** recuperación frontend y tarifas integradas; inventario de las 13 operaciones OpenAPI creado y añadido a CI. Cierre de fase sujeto al CI de la Etapa 1.
+**Estado de ejecución:** completada. Recuperación frontend y tarifas integradas; inventario de 13 operaciones OpenAPI creado y validado por CI.
 
 **Responsable:** líder del proyecto + IA coordinadora.
 
