@@ -1,5 +1,8 @@
+import json
 import logging
+import time
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -9,9 +12,36 @@ from .api.v1.router import api_router
 from .core.config import settings
 from .db import lifespan_pool
 
+
+class JsonLogFormatter(logging.Formatter):
+    """Emit structured JSON logs without request bodies or query-string values."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        payload = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "level": record.levelname,
+            "logger": record.name,
+            "message": record.getMessage(),
+        }
+        for field in (
+            "request_method",
+            "request_path",
+            "status_code",
+            "duration_ms",
+            "exception_type",
+        ):
+            value = getattr(record, field, None)
+            if value is not None:
+                payload[field] = value
+        return json.dumps(payload, ensure_ascii=False)
+
+
+handler = logging.StreamHandler()
+handler.setFormatter(JsonLogFormatter())
 logging.basicConfig(
     level=getattr(logging, settings.log_level),
-    format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    handlers=[handler],
+    force=True,
 )
 logger = logging.getLogger(__name__)
 
@@ -38,12 +68,28 @@ app.add_middleware(
 )
 
 
+@app.middleware("http")
+async def structured_request_log(request: Request, call_next):
+    started = time.perf_counter()
+    response = await call_next(request)
+    logger.info(
+        "http_request",
+        extra={
+            "request_method": request.method,
+            "request_path": request.url.path,
+            "status_code": response.status_code,
+            "duration_ms": round((time.perf_counter() - started) * 1000, 2),
+        },
+    )
+    return response
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
-    # Do not log exception text/traceback: psycopg errors can contain SQL values
+    # Never log exception text/traceback: psycopg errors can contain SQL values
     # and submitted personal data. The error class is enough for initial diagnosis.
     logger.error(
-        "Unhandled API exception",
+        "unhandled_api_exception",
         extra={
             "request_method": request.method,
             "request_path": request.url.path,
