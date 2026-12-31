@@ -124,3 +124,60 @@ def test_password_change_invalidates_old_password(api_client):
     assert api_client.post(
         "/api/v1/auth/login", json={"email": email, "password": new_password}
     ).status_code == 200
+
+
+def test_application_role_and_tenant_views_enforce_row_security(api_client):
+    with pool.connection() as conn:
+        role = conn.execute(
+            "SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = 'hotelmanager_app'"
+        ).fetchone()
+        protected = conn.execute(
+            """
+            SELECT count(*) AS total
+            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = 'public' AND c.relkind = 'r'
+              AND c.relname IN (
+                'hotel','habitacion','reserva','reserva_habitacion','reserva_huesped',
+                'asignacion_huesped_habitacion','empleado','horario_empleado',
+                'instalacion','equipamiento','incidencia','intervencion_mantenimiento',
+                'intervencion_empleado','hotel_moneda','tarifa_habitacion','hotel_servicio',
+                'tarifa_servicio','solicitud_servicio','factura','detalle_factura','pago',
+                'cliente','persona','empresa','hotel_cliente','hotel_persona'
+              )
+              AND c.relrowsecurity AND c.relforcerowsecurity
+            """
+        ).fetchone()["total"]
+        secure_views = conn.execute(
+            """
+            SELECT count(*) AS total
+            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname = 'public' AND c.relkind = 'v'
+              AND c.reloptions @> ARRAY['security_invoker=true']
+            """
+        ).fetchone()["total"]
+    assert role == {"rolsuper": False, "rolbypassrls": False}
+    assert protected == 26
+    assert secure_views == 4
+
+
+def test_finance_records_from_another_hotel_are_not_visible(api_client):
+    with pool.connection() as conn:
+        hotels = [
+            row["id_hotel"]
+            for row in conn.execute("SELECT id_hotel FROM hotel ORDER BY id_hotel LIMIT 2").fetchall()
+        ]
+        other_invoice = conn.execute(
+            """
+            SELECT f.id_factura
+            FROM factura f JOIN reserva r ON r.id_reserva = f.id_reserva
+            WHERE r.id_hotel = %s ORDER BY f.id_factura LIMIT 1
+            """,
+            (hotels[1],),
+        ).fetchone()
+    assert other_invoice is not None
+    _, _, token = _create_account(api_client, "FINANZAS", [hotels[0]])
+    response = api_client.get(
+        f"/api/v1/invoices/{other_invoice['id_factura']}",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert response.status_code == 404
