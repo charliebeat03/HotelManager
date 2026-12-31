@@ -178,3 +178,33 @@ def update_room_rate(conn,hotel_id,rate_id,changes):
             RETURNING id_tarifa_habitacion,id_hotel,id_tipo_habitacion,id_moneda,precio_noche,fecha_inicio,fecha_fin""",
         [*(changes[c] for c in cols),hotel_id,rate_id],
     ).fetchone()
+
+
+def list_cities(conn,q,limit,offset):
+    pattern=f"%{q}%" if q else None
+    rows=conn.execute(
+        """SELECT c.id_ciudad,c.nombre,p.nombre AS pais
+           FROM ciudad c JOIN pais p USING (id_pais)
+           WHERE (%s::text IS NULL OR c.nombre ILIKE %s OR p.nombre ILIKE %s)
+           ORDER BY p.nombre,c.nombre,c.id_ciudad LIMIT %s OFFSET %s""",
+        (q,pattern,pattern,limit,offset),
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def list_hotel_categories(conn):
+    rows=conn.execute(
+        "SELECT id_categoria_hotel,nombre,estrellas FROM categoria_hotel ORDER BY estrellas,nombre,id_categoria_hotel"
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def list_currencies(conn,q,limit,offset):
+    pattern=f"%{q}%" if q else None
+    rows=conn.execute(
+        """SELECT id_moneda,codigo_iso,nombre,simbolo,decimales FROM moneda
+           WHERE (%s::text IS NULL OR codigo_iso ILIKE %s OR nombre ILIKE %s)
+           ORDER BY codigo_iso,id_moneda LIMIT %s OFFSET %s""",
+        (q,pattern,pattern,limit,offset),
+    ).fetchall()
+    return [dict(r) for r in rows]
