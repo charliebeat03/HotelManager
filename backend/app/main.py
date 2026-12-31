@@ -155,6 +155,10 @@ async def authentication_and_authorization(request: Request, call_next):
 async def structured_request_log(request: Request, call_next):
     started = time.perf_counter()
     response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
     logger.info(
         "http_request",
         extra={
