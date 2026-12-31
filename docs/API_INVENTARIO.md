@@ -35,12 +35,18 @@
 - Módulo 6: instalaciones, tipos/equipamiento, incidencias, intervenciones y asignación de empleados.
 - Seguridad: autenticación, autorización, permisos y aislamiento de hotel todavía no implementados.
 
+## Listados, límites y ordenación
+
+- Todos los listados iniciales usan `limit` (predeterminado 50, máximo 200) y `offset` no negativo.
+- Hoteles, habitaciones, monedas, tarifas, reservas y clientes tienen ordenación determinista con un identificador como desempate cuando corresponde.
+- El filtro `state` de habitaciones solo admite los cinco estados definidos por PostgreSQL.
+
 ## Contrato y errores
 
 - 404: hotel/cliente/reserva no encontrado.
 - 409: conflicto de integridad, unicidad, solapamiento o concurrencia.
-- 422: payload, formato, rango o relación inválida.
-- 500: error inesperado, con mensaje genérico al cliente.
+- 422: payload, formato, rango o relación inválida. Incluye `detail` y `error.fields` con ubicación/mensaje/tipo, sin devolver el valor enviado.
+- 500: error inesperado, con mensaje genérico al cliente y código `INTERNAL_ERROR`; no expone SQL, stack trace ni datos personales.
 - Las listas tienen límites máximos en los endpoints que ya implementan paginación. La homogeneización de todos los listados es parte de la Fase 3.
 - Las operaciones administrativas no deben exponerse públicamente hasta terminar autenticación, autorización y aislamiento por hotel.
 
