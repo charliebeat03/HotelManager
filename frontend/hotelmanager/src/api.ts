@@ -150,7 +150,7 @@ export type ApiRoomRate = {
   id_tarifa_habitacion: number; id_hotel: number; id_tipo_habitacion: number;
   id_moneda: number; precio_noche: string; fecha_inicio: string; fecha_fin: string | null;
 };
-export type ApiAvailabilityRoom = ApiRoom & { id_hotel: number };
+export type ApiAvailabilityRoom = ApiRoom;
 export type ApiPerson = {
   id_persona: number; nombres: string; apellidos: string; tipo_documento: string;
   numero_documento: string; fecha_nacimiento: string | null; id_pais_nacionalidad: number | null;
