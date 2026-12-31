@@ -54,3 +54,12 @@ def test_cors_preflight_allows_only_configured_frontend_origin(api_client):
         },
     )
     assert "access-control-allow-origin" not in denied.headers
+
+
+def test_production_requires_explicit_database_url(monkeypatch):
+    with pytest.raises(ValidationError, match="DATABASE_URL"):
+        Settings(
+            _env_file=None,
+            app_env="production",
+            auto_create_database=False,
+        )
