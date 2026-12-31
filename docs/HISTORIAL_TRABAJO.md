@@ -296,3 +296,17 @@ Añadir al inicio una sección nueva con:
 - Se añadió `docs/PLAN_MAESTRO_FINALIZACION.md` y se actualizó README, TODO, estado, contexto y README del frontend.
 - GitHub ejecutó workflow Frontend checks por push a main, run 52886642071; terminó en success con instalación, typecheck, 5 pruebas Vitest y build.
 - La validación CI no equivale a prueba visual ni funcional en navegador. Esas pruebas se realizarán localmente en PC con PostgreSQL local; no se crea Supabase ni servicio cloud.
+
+
+## 2026-12-31 — inicio de Etapa 1: cimientos y reglas
+
+- Se revisaron las instrucciones obligatorias, las ocho skills existentes, perfiles, plan maestro y estado GitHub. No había PRs abiertos ni nuevas ramas de contribución de Nelson al iniciar esta etapa.
+- Se creó `stage/01-foundation` desde main.
+- Se añadieron tres skills especializadas: reglas de negocio, validación transversal y runtime PostgreSQL local; se conectaron a AGENTS, perfiles, prompts y validador.
+- Se documentaron las decisiones PD-01…PD-08 y reglas complementarias con impactos y casos de prueba.
+- Se añadió el inventario de 13 operaciones HTTP y un script para impedir divergencias entre routers/OpenAPI y documentación.
+- Se diseñó la política de migraciones y el procedimiento de primer arranque local.
+- Se implementó el bootstrap de PostgreSQL en backend: check, CREATE DATABASE seguro, advisory lock, verificación SHA-256, esquema y seed solo en BD nueva. No toca una BD existente.
+- Se endurecieron settings, CORS, pool, logs JSON y respuesta genérica de error inesperado.
+- Se añadieron pruebas de configuración, CORS, bootstrap existente y smoke test de primer arranque contra PostgreSQL 16 CI.
+- La Etapa 1 no se considera finalizada hasta que CI PostgreSQL pase y el PR se revise y fusione en main.
