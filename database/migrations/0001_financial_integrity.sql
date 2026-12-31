@@ -243,6 +243,12 @@ END;
 $$;
 
 DROP TRIGGER IF EXISTS trg_pago_validar ON pago;
+-- Repair historical rows from the original trigger, which calculated but did not persist
+-- the converted amount. This runs before the immutable-payment trigger is reinstalled.
+UPDATE pago
+SET monto_aplicado = round(monto * tasa_cambio, 2)
+WHERE estado = 'APLICADO' AND monto_aplicado IS NULL;
+
 CREATE TRIGGER trg_pago_validar
 BEFORE INSERT OR UPDATE ON pago
 FOR EACH ROW EXECUTE FUNCTION fn_pago_validar();
