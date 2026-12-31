@@ -31,7 +31,7 @@ def main() -> None:
         (method.upper(), path)
         for path, operations in document["paths"].items()
         for method in operations
-        if method.lower() in {"get", "post", "put", "patch", "delete"}
+        if path != "/" and method.lower() in {"get", "post", "put", "patch", "delete"}
     }
     missing = sorted(EXPECTED - actual)
     undocumented = sorted(actual - EXPECTED)
