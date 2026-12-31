@@ -1,5 +1,5 @@
 import re
-from uuid import uuid4
+from decimal import Decimal\nfrom uuid import uuid4
 
 import psycopg
 import pytest
@@ -52,7 +52,7 @@ def test_financial_migration_is_registered_and_payment_trigger_persists_conversi
                     """,
                     (candidate["id_factura"], method["id_metodo_pago"], candidate["id_moneda"]),
                 ).fetchone()
-                assert payment["monto_aplicado"] == 0.01
+                assert payment["monto_aplicado"] == Decimal("0.01")
 
                 with pytest.raises(psycopg.errors.CheckViolation):
                     with conn.transaction():
