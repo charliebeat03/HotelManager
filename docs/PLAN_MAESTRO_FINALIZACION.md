@@ -444,7 +444,7 @@ Un módulo solo se considera terminado cuando:
 
 ## Próximo orden de ejecución recomendado
 
-1. Cerrar Etapa 1: revisar y fusionar PR #6 en main; confirmar ambos workflows sobre el último commit y actualizar el SHA de continuidad.
+1. [x] Cerrar Etapa 1: PR #6 fusionado en main mediante squash (commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`); CI del último SHA en success y documentación actualizada.
 2. Iniciar Etapa 2 por Fase 4: completar módulo 1 (hoteles, monedas, habitaciones y tarifas), incluida alta/edición y validaciones de referencias.
 3. Ejecutar Fase 5: completar clientes/personas, huéspedes, disponibilidad, reservas multi-habitación y ciclo de vida conforme a las decisiones aprobadas.
 4. Ejecutar Fase 6: recibir, revisar e integrar por PR el módulo 3 de Nelson y preparar la integración del módulo 6 según el reparto.
