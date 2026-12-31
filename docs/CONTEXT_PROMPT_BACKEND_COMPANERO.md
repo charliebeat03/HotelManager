@@ -12,7 +12,7 @@ Lee primero `AGENTS.md` y después carga/lee estas skills del repositorio:
 
 - `.agents/skills/hotelmanager-project-lead/SKILL.md` para entender la coordinación y los límites de integración.
 - `.agents/skills/hotelmanager-database-engineer/SKILL.md` para respetar el SQL original y PostgreSQL.
-- `.agents/skills/hotelmanager-backend-engineer, hotelmanager-validation-engineer, hotelmanager-domain-rules/SKILL.md` para implementar FastAPI.
+- `.agents/skills/hotelmanager-backend-engineer/SKILL.md`, `.agents/skills/hotelmanager-validation-engineer/SKILL.md` y `.agents/skills/hotelmanager-domain-rules/SKILL.md` para implementar FastAPI.
 - `.agents/skills/hotelmanager-qa-engineer/SKILL.md` para pruebas y verificación.
 - `.agents/skills/hotelmanager-documentation-engineer/SKILL.md` para TODO, historial y handoff.
 
