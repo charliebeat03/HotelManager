@@ -12,7 +12,7 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 
 ## Puesta en marcha
 
-Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La fuente original se restaura con `python database/restore_reference.py` y se documenta en database/README.md.
+Consulta backend/README.md. En desarrollo el backend crea e inicializa automáticamente la base PostgreSQL solo si no existe; nunca reinicializa una base existente. No requiere Supabase ni servicios cloud. La restauración manual de referencia se documenta en database/README.md.
 
 ## División del equipo
 
