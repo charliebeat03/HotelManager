@@ -136,6 +136,11 @@ def _ensure_pending(reservation):
         raise HTTPException(status_code=409, detail="Solo se puede modificar una reserva PENDIENTE")
 
 
+def _ensure_assignable(reservation):
+    if reservation["estado"] not in {"PENDIENTE", "CONFIRMADA"}:
+        raise HTTPException(status_code=409, detail="Solo se pueden cambiar asignaciones antes del check-in")
+
+
 def _validate_assignment_capacities(conn, reservation_id):
     rows = conn.execute(
         """SELECT rh.id_habitacion,tih.capacidad_maxima,count(ahh.id_persona) AS asignados
@@ -442,7 +447,7 @@ def replace_reservation_assignments(payload: AssignmentsReplace, reservation_id:
         with pool.connection() as conn:
             with conn.transaction():
                 reservation = _reservation_for_update(conn, reservation_id)
-                _ensure_pending(reservation)
+                _ensure_assignable(reservation)
                 rooms=conn.execute(
                     "SELECT id_habitacion FROM reserva_habitacion WHERE id_reserva=%s AND estado_asignacion='ACTIVA' FOR UPDATE",
                     (reservation_id,),
