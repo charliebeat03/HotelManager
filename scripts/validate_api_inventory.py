@@ -124,6 +124,7 @@ EXPECTED = {
     ("GET", "/api/v1/invoices"),
     ("GET", "/api/v1/invoices/{invoice_id}"),
     ("GET", "/api/v1/payment-methods"),
+    ("GET", "/api/v1/dashboard/summary"),
     ("PATCH", "/api/v1/invoices/{invoice_id}"),
     ("POST", "/api/v1/invoices"),
     ("POST", "/api/v1/invoices/{invoice_id}/issue"),
