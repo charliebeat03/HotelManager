@@ -20,3 +20,21 @@ def create_client(conn, payload):
         "id_persona": person_id,
         "id_empresa": company_id,
     }
+
+
+def link_existing_person_as_client(conn, person_id: int):
+    with conn.transaction():
+        exists = conn.execute(
+            "SELECT 1 FROM persona WHERE id_persona=%s",
+            (person_id,),
+        ).fetchone()
+        if exists is None:
+            return None
+        client = insert_client_link(conn, person_id, None)
+    return {
+        "id_cliente": client["id_cliente"],
+        "tipo_cliente": "PERSONA",
+        "fecha_registro": client["fecha_registro"],
+        "id_persona": person_id,
+        "id_empresa": None,
+    }
