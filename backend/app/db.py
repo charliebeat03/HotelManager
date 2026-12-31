@@ -36,7 +36,7 @@ class TenantScopedPool:
                 role = "ADMIN_CADENA"
                 user_id = ""
             elif auth:
-                ids = str(auth["id_hotel"])
+                ids = ",".join(str(item) for item in auth.get("hotel_ids", [auth["id_hotel"]]))
                 role = str(auth["rol"])
                 user_id = str(auth["id_usuario"])
             else:
