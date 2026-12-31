@@ -75,7 +75,7 @@ BEGIN
     END IF;
 
     IF OLD.estado = 'EMITIDA' AND NEW.estado = 'ANULADA' THEN
-        IF (to_jsonb(NEW) - 'estado' - 'monto_aplicado') IS DISTINCT FROM (to_jsonb(OLD) - 'estado' - 'monto_aplicado') THEN
+        IF (to_jsonb(NEW) - 'estado') IS DISTINCT FROM (to_jsonb(OLD) - 'estado' - 'monto_aplicado') THEN
             RAISE EXCEPTION 'Una factura emitida es inmutable; solo se permite anularla'
                 USING ERRCODE = 'check_violation';
         END IF;
@@ -170,7 +170,7 @@ BEGIN
                 USING ERRCODE = 'check_violation';
         END IF;
         IF OLD.estado = 'APLICADO' AND NEW.estado = 'ANULADO' THEN
-            IF (to_jsonb(NEW) - 'estado') IS DISTINCT FROM (to_jsonb(OLD) - 'estado') THEN
+            IF (to_jsonb(NEW) - 'estado' - 'monto_aplicado') IS DISTINCT FROM (to_jsonb(OLD) - 'estado' - 'monto_aplicado') THEN
                 RAISE EXCEPTION 'Para anular un pago no se pueden modificar sus datos históricos'
                     USING ERRCODE = 'check_violation';
             END IF;
