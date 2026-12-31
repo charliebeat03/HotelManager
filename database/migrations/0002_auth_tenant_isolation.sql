@@ -218,17 +218,13 @@ ALTER TABLE asignacion_huesped_habitacion FORCE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS tenant_scope ON asignacion_huesped_habitacion;
 CREATE POLICY tenant_scope ON asignacion_huesped_habitacion FOR ALL
 USING (EXISTS (
-    SELECT 1
-    FROM reserva_huesped rh
-    JOIN reserva r ON r.id_reserva = rh.id_reserva
-    WHERE rh.id_reserva_huesped = asignacion_huesped_habitacion.id_reserva_huesped
+    SELECT 1 FROM reserva r
+    WHERE r.id_reserva = asignacion_huesped_habitacion.id_reserva
       AND hotelmanager_can_access_hotel(r.id_hotel)
 ))
 WITH CHECK (EXISTS (
-    SELECT 1
-    FROM reserva_huesped rh
-    JOIN reserva r ON r.id_reserva = rh.id_reserva
-    WHERE rh.id_reserva_huesped = asignacion_huesped_habitacion.id_reserva_huesped
+    SELECT 1 FROM reserva r
+    WHERE r.id_reserva = asignacion_huesped_habitacion.id_reserva
       AND hotelmanager_can_access_hotel(r.id_hotel)
 ));
 
