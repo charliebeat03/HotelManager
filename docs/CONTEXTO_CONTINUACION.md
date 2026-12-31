@@ -2,7 +2,8 @@
 
 **Proyecto:** HotelManager  
 **Repositorio oficial:** https://github.com/charliebeat03/HotelManager  
-**Rama de integración:** main  
+**Rama estable:** main  
+**Rama de trabajo actual:** stage/01-foundation (PR #6; Etapa 1)  
 **Idioma de documentación y coordinación:** español.
 
 Este documento es el punto de entrada para cualquier nueva conversación o IA que continúe el proyecto. Debe leerse antes de modificar código. No asumir que una tarea está terminada solo porque aparezca descrita aquí: comprobar GitHub y actualizar este documento después de cada iteración.
@@ -28,31 +29,28 @@ Leer en este orden:
 
 Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md y los README de cada módulo. Si se trabaja en frontend, leer docs/CONTEXT_PROMPT_FRONTEND_COMPANERO.md. Todo PR debe completar .github/pull_request_template.md.
 
-## 2. Estado verificado en GitHub al 2026-12-21
+## 2. Estado histórico verificado en GitHub al 2026-12-21 (superado por las actualizaciones 2026-12-31)
 
 - Repositorio: charliebeat03/HotelManager.
-- Se encontró el PR #1 de frontend, rama `frontend/mock-first-delivery`, autor `jorge2207jdk`; sigue abierto y en borrador, no fusionado.
+- En esa fecha se encontró el PR #1 de frontend, rama `frontend/mock-first-delivery`, autor `jorge2207jdk`; posteriormente fue recuperado selectivamente mediante PR #5 y cerrado como reemplazado.
 - El PR incluye 32 archivos frontend y workflow. El run [49618186206](https://github.com/charliebeat03/HotelManager/actions/runs/49618186206) finalizó correctamente; declara 5 pruebas Vitest, typecheck y build aprobados.
 - La revisión estática de parches representativos encontró la estructura React + TypeScript + Vite, cliente API y vistas de hoteles, habitaciones, clientes y reservas. Faltan pruebas manuales de navegador contra PostgreSQL activo y validación de teclado/foco.
-- El PR no se ha integrado. La rama propia `docs/audit-db-constraints` contiene únicamente esta iteración documental.
+- Ese estado fue superado: PR #5 frontend y PR #4 tarifas están integrados en main.
 - Nelson tiene asignados módulos 3 y 6; debe trabajar en rama propia y PR. Jorge queda temporalmente fuera de la planificación activa; el responsable principal asume la continuidad del frontend.
 - No asumir que una entrega está integrada solo porque exista un PR; revisar y probar antes de fusionar.
 
 ## 3. Arquitectura y decisiones técnicas actuales
 
-- Base de datos objetivo: PostgreSQL.
-- Backend elegido: Python 3.11+ con FastAPI y psycopg 3.
-- API REST versionada bajo /api/v1.
-- OpenAPI interactivo en /docs.
-- Pool de conexiones compartido en backend/app/db.py.
-- Configuración mediante variables de entorno en backend/app/core/config.py.
-- Frontend debe usar VITE_API_BASE_URL.
-- La fuente SQL original y scripts de validación están preservados en `database/source/design-sql.tar.gz.b64`; restaurar con `python database/restore_reference.py`.
-- El SQL se ejecutó con éxito en PostgreSQL 16 de GitHub Actions. La CI corrió esquema, seed, consultas, pruebas negativas y 36 pruebas Python.
-- La CI verifica 36 tablas, 206 columnas, 56 FK, 8 funciones de proyecto, 8 triggers y 4 vistas.
-- El paquete de referencia tiene manifiesto SHA-256; la copia restaurada se valida antes de ejecutar.
-- `database/design-reference/VALIDACION_DICCIONARIO.md` registra la comparación del diccionario: 206/206 atributos y tipos/tamaños coinciden; SQL, DBML y Mermaid tienen 36 tablas; quedan por revisar restricciones individualmente.
-- No cambiar reglas de negocio PD-01 a PD-08 sin acuerdo documentado.
+- Persistencia: PostgreSQL 16 como referencia de CI y motor de ejecución local.
+- Backend: Python 3.11+, FastAPI, Pydantic, psycopg 3 y pool compartido.
+- API REST versionada bajo `/api/v1`; OpenAPI en `/openapi.json` y Swagger UI en `/docs`.
+- Frontend: React 18, TypeScript, Vite y Vitest. Consume la API mediante `VITE_API_BASE_URL`.
+- Bootstrap local: en development/test el backend consulta si existe la BD configurada; si no, la crea, restaura la fuente con SHA-256, aplica esquema y seed. Una BD existente nunca se reinicializa. En producción `AUTO_CREATE_DATABASE=false` y `DATABASE_URL` explícita.
+- La fuente SQL original permanece inmutable en `database/source/design-sql.tar.gz.b64`; las modificaciones futuras se versionan en `database/migrations/`.
+- Skills locales: 11, verificadas por CI y enlazadas a ocho perfiles.
+- Inventario API actual: 13 operaciones HTTP documentadas y verificadas contra OpenAPI.
+- Decisiones PD-01 a PD-08 resueltas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`.
+- No crear Supabase ni depender de servicios cloud para la entrega académica.
 
 ## 4. Reparto de responsabilidades
 
@@ -80,28 +78,30 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 
 ## 5. Estado funcional real, no sobrestimar
 
-En main hay estructura FastAPI, configuración, pool PostgreSQL, health check, lecturas de hoteles/habitaciones/monedas/reservas y clientes, creación transaccional de reservas y alta inicial de clientes persona/empresa.
+### Integraciones ya realizadas en main
 
-Validación registrada en GitHub Actions:
-- PostgreSQL 16: esquema, datos de prueba, consultas y pruebas negativas finalizaron correctamente.
-- 36 pruebas Python pasaron en GitHub Actions run [47571379329](https://github.com/charliebeat03/HotelManager/actions/runs/47571379329).
-- TestClient comprobó arranque/lifespan, conexión health, consultas de hoteles/habitaciones/monedas/reservas, creación/detalle de reserva, rechazo de solapamiento y rollback de escritura parcial.
-- El módulo de clientes incluye schemas Pydantic, repository, service, GET listado/búsqueda, GET detalle y POST persona/empresa, con respuestas tipadas.
-- Se probaron creación, búsqueda, detalle, duplicados de documento/identificador, rollback por FK y rechazo de habitaciones de otro hotel.
-- Prueba concurrente: dos conexiones intentan reservar la misma habitación/fechas; solo una tiene éxito y la otra recibe 409.
-- La CI valida 8 skills locales, 8 perfiles y ambos prompts de compañeros.
-- Se verificaron los conteos de objetos principales del esquema.
-- Los filtros opcionales que pasaban NULL sin tipo explícito se reescribieron con cláusulas SQL estáticas y parámetros enlazados.
-- Se corrigió la semántica 404 para subrecursos de hotel inexistente.
-- Se sustituyó `httpx` por `httpx2` en dependencias de desarrollo para el TestClient.
+- PR #4: GET/POST inicial de tarifas de habitación; CI PostgreSQL aprobada (run 50831817760).
+- PR #5: recuperación selectiva del frontend de Jorge; CI de instalación, typecheck, cinco pruebas Vitest y build aprobada (run 52886154588).
+- PR #1 y PR #3 cerrados como reemplazados/duplicados; ramas conservadas.
 
-Pendiente:
-- Comparación individual de todas las restricciones contra el diccionario.
-- Actualización de clientes y otras operaciones aún no implementadas, si el alcance las requiere.
-- Skills locales versión 0.1 aún sin evaluación independiente de varios agentes.
-- No existe autenticación ni autorización. No desplegar públicamente.
+### Etapa 1 en cierre
 
-La CI valida el alcance probado, no convierte el backend completo en producto terminado. La API todavía no está lista para producción.
+- Rama `stage/01-foundation`, PR #6.
+- Fases 0–3 ejecutadas: inventario de rutas, decisiones, bootstrap PostgreSQL, migraciones documentadas, hardening backend.
+- Skills nuevas: domain rules, validation engineer y local runtime engineer.
+- El CI del código Stage 1 aprobó: 57 pruebas Python, inventario OpenAPI, validación de 11 skills, restauración SQL, esquema, seed, consultas, restricciones y smoke test de primer arranque/idempotencia.
+- Frontend checks aprobaron typecheck, cinco pruebas Vitest y build.
+- Antes de iniciar Etapa 2, PR #6 debe quedar integrado en main y documentación/SHA actualizados.
+
+### Limitaciones funcionales reales
+
+- Módulos 1 y 2 solo tienen operaciones iniciales; falta completar disponibilidad, edición, ciclo de reservas, check-in/out y reglas de capacidad.
+- Módulos 3 y 6 siguen asignados a Nelson y pendientes de integración.
+- Módulo 4 (servicios) y módulo 5 (facturación/pagos) no están completos.
+- El dashboard del frontend continúa en modo demostración incluso cuando las vistas de hoteles/habitaciones/clientes/reservas consultan la API.
+- Huéspedes y facturación en frontend son placeholders.
+- No hay autenticación/autorización ni aislamiento multi-hotel todavía; no exponer públicamente.
+- No se han ejecutado pruebas visuales en navegador contra PostgreSQL local. Se harán en la PC en la Fase 13.
 
 ## 6. Reglas para cada iteración
 
@@ -120,29 +120,13 @@ La CI valida el alcance probado, no convierte el backend completo en producto te
 
 ## 7. Próxima secuencia recomendada
 
-**Estado de equipo actualizado el 2026-12-21**
-- Responsable principal: módulos 1, 2, 4 y 5, frontend asumido temporalmente, integración y seguridad.
-- Nelson: módulos 3 y 6, rama propia y PR.
-- Jorge: no disponible temporalmente. PR #1 frontend pendiente de revisión; no integrado.
-
-**Bloque A: cerrar la auditoría de base de datos**
-1. Revisar en detalle diccionario Excel, informe, normalización y diagramas.
-2. Comparar cada PK/FK/UNIQUE/CHECK/EXCLUDE/índice contra el diccionario. (PK/FK/UNIQUE/CHECK comparados; EXCLUDE e índices inventariados; revisar sus pruebas funcionales específicas.)
-3. Revisar la última ejecución CI después de cambios del restaurador.
-4. Añadir prueba de concurrencia simultánea y revisar funciones/triggers financieros.
-
-**Bloque B: completar módulos 1 y 2**
-1. Implementar tarifas de habitaciones y disponibilidad.
-2. Completar ciclo de vida de reservas, cancelación y auditoría.
-3. Añadir actualización de clientes solo si el alcance académico lo requiere.
-4. Mantener tests PostgreSQL y contrato OpenAPI actualizados.
-
-**Bloque C: completar el producto**
-1. Completar reservas y ciclo de vida.
-2. Servicios y tarifas.
-3. Facturación y pagos.
-4. Seguridad y roles.
-5. Integración de módulos 3 y 6 y del frontend.
+1. Cerrar PR #6 con ambas CI en verde y revisión final del diff.
+2. Fusionar PR #6 en main; actualizar SHA y estado de continuidad.
+3. Comenzar Etapa 2 por Fase 4: inventario de campos y operaciones faltantes del módulo 1; completar CRUD, tarifas y validaciones.
+4. Continuar Fase 5 con clientes, huéspedes, disponibilidad y ciclo de reservas conforme a decisiones aprobadas.
+5. Coordinar con Nelson el trabajo de módulos 3 y 6 mediante PR independiente; Fase 6 incluye su revisión/integración.
+6. Implementar servicios/tarifas y solicitudes en Fase 7.
+7. No empezar la Etapa 3 hasta que módulos 1–4 cumplan sus criterios de salida.
 
 ## 8. Instrucción para la IA que retome el trabajo
 
@@ -167,3 +151,45 @@ No te limites a proponer. Continúa ejecutando el siguiente trabajo que esté de
 - El plan detallado de cierre, con módulos, responsabilidades, decisiones pendientes, seguridad, pruebas locales, documentación y exposición, está en `docs/PLAN_MAESTRO_FINALIZACION.md`.
 - El usuario indicó que las pruebas visuales y de funcionamiento en navegador se realizarán localmente en una PC. Preparar checklist y datos, pero no crear proyecto Supabase ni servicios cloud.
 - PR #1 quedó cerrado como reemplazado por PR #5; PR #3 quedó cerrado como duplicado de PR #4. La ejecución push de main 52886642071 también terminó en success (instalación, typecheck, 5 Vitest y build). Después iniciar la Fase 1 del plan: resolver decisiones de negocio que bloqueen el siguiente módulo.
+
+
+## Etapa 1 — continuidad actualizada (2026-12-31)
+
+**Rama activa:** `stage/01-foundation`, creada desde main.  
+**PR de la Etapa 1:** pendiente de abrir/revisar cuando el conjunto esté listo.  
+**Main base:** `ee6cf1a8376ac6279478b97c0c8273fd5b52e77d` al iniciar esta etapa.
+
+### Distribución de fases
+- Etapa 1: fases 0–3 (cimientos y reglas).
+- Etapa 2: fases 4–7 (módulos 1–4).
+- Etapa 3: fases 8–11 (módulos 5–6, frontend y seguridad).
+- Etapa 4: fases 12–16 (integración, pruebas locales, manuales, exposición y aceptación).
+
+### Decisiones ya aprobadas
+PD-01 a PD-08 y reglas complementarias se encuentran en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`. No volver a preguntarlas salvo que aparezca una contradicción real o cambie el alcance.
+
+### Skills nuevas
+- `.agents/skills/hotelmanager-domain-rules/SKILL.md`
+- `.agents/skills/hotelmanager-validation-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-local-runtime-engineer/SKILL.md`
+
+El pack cuenta con 11 skills; `scripts/validate_agent_assets.py` comprueba que se encuentren enlazadas a AGENTS, perfiles y prompts.
+
+### Implementación de la Etapa 1
+- Inventario API: `docs/API_INVENTARIO.md` (13 operaciones) y `scripts/validate_api_inventory.py`.
+- Registro de migraciones: `database/migrations/README.md`.
+- Guía bootstrap local: `docs/database/INICIALIZACION_LOCAL_Y_MIGRACIONES.md`.
+- Bootstrap runtime: `backend/app/core/database_bootstrap.py`, integrado al lifespan.
+- Configuración: `backend/app/core/config.py`; pool: `backend/app/db.py`; app/CORS/logging/500: `backend/app/main.py`.
+- Smoke test real PostgreSQL: `scripts/verify_backend_bootstrap.py`, invocado desde `.github/workflows/backend-postgres.yml`.
+- Tests añadidos: `backend/tests/test_runtime_config.py` y `backend/tests/test_database_bootstrap_unit.py`.
+
+### Reglas importantes del bootstrap
+- En desarrollo/test, el backend comprueba si la BD existe. Si no existe, la crea, verifica hashes de la referencia, aplica esquema y seed.
+- Solo inicializa una base creada por esa misma operación; una existente no se borra, trunca ni reinicializa.
+- Requiere usuario con CREATEDB y acceso a base administrativa `postgres`.
+- Producción exige `AUTO_CREATE_DATABASE=false`.
+- No crear Supabase ni servicios cloud.
+
+### Estado de verificación
+CI PostgreSQL run 52891725142 terminó en success con 57 pruebas Python; Frontend checks run 52891725105 también terminó en success. PR #6 permanece como integración de Etapa 1; fusionarlo en main tras confirmar los checks del último SHA. Las pruebas visuales locales se realizarán en la PC del responsable en Fase 13. No iniciar Etapa 2 antes del merge y actualización del SHA.

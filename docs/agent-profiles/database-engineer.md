@@ -4,6 +4,7 @@
 
 ## Required skills
 - `.agents/skills/hotelmanager-database-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-local-runtime-engineer/SKILL.md`
 - `.agents/skills/hotelmanager-qa-engineer/SKILL.md`
 
 ## Owns

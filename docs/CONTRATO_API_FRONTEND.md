@@ -1,6 +1,6 @@
 # Contrato inicial de integración frontend
 
-**Estado: provisional.** Este contrato describe las rutas implementadas en el código actual, pero todavía debe cotejarse con el SQL original ejecutado en PostgreSQL y con pruebas reales. No asumir que las restricciones de disponibilidad están verificadas.
+**Estado: inicial, contrastado con los routers y OpenAPI.** El inventario de las 13 operaciones HTTP actuales está en `docs/API_INVENTARIO.md`. Los contratos de cada módulo siguen siendo parciales hasta completar las operaciones restantes y pruebas de aceptación.
 
 ## Configuración
 
@@ -18,8 +18,8 @@ Todas las respuestas son JSON. La documentación OpenAPI de desarrollo estará e
 
 ### Hoteles
 
-- `GET /hotels/{id}/rooms`: devuelve 404 si el hotel no existe; devuelve `[]` si el hotel existe y no tiene habitaciones.
-- `GET /hotels/{id}/currencies`: devuelve 404 si el hotel no existe; devuelve `[]` si existe y no tiene monedas habilitadas.
+- `GET /hotels/{id}/rooms?state=DISPONIBLE&limit=50&offset=0`: estados permitidos DISPONIBLE, OCUPADA, LIMPIEZA, MANTENIMIENTO y FUERA_DE_SERVICIO; límite 1–200 y offset no negativo. Devuelve 404 si el hotel no existe y `[]` si no hay habitaciones.
+- `GET /hotels/{id}/currencies?limit=50&offset=0`: límite 1–200 y offset no negativo. Devuelve 404 si el hotel no existe y `[]` si no hay monedas habilitadas.
 
 
 
@@ -34,7 +34,7 @@ La lista/detalle de hotel devuelve id_hotel, nombre, direccion, telefono, email,
 
 - GET /reservations?hotel_id={id}&status=PENDIENTE&limit=50&offset=0
 - GET /reservations/{reservationId}
-- POST /reservations crea una reserva y sus habitaciones, huéspedes y asignaciones en una sola transacción (implementación preliminar no validada contra PostgreSQL real).
+- POST /reservations crea una reserva y sus habitaciones, huéspedes y asignaciones en una sola transacción. El flujo se valida en CI contra PostgreSQL 16, pero no cubre todavía el ciclo de vida completo.
 
 Payload preliminar de creación:
 
@@ -58,7 +58,7 @@ Payload preliminar de creación:
 }
 ~~~
 
-rooms y guests requieren al menos un elemento. Las fechas de salida deben ser posteriores a las de entrada. El código comprueba que la habitación pertenezca al hotel y que la moneda esté habilitada. El resto de claves foráneas, unicidad, disponibilidad y solapamientos depende de restricciones de base de datos que todavía deben verificarse ejecutando el SQL original.
+rooms y guests requieren al menos un elemento. Las fechas de salida deben ser posteriores a las de entrada. El código comprueba que la habitación pertenezca al hotel y que la moneda esté habilitada. Las claves foráneas, unicidad y exclusión GiST se ejecutan en PostgreSQL 16 CI. Las reglas de capacidad y asignación completa de huéspedes se incorporarán al completar el ciclo de reservas conforme a PD-06.
 
 HTTP 201 devuelve el encabezado de la reserva; HTTP 409 se usa para conflictos de integridad; HTTP 422 para datos o relaciones inválidas. El detalle incluye rooms[], guests[] y assignments[].
 
@@ -72,6 +72,14 @@ HTTP 201 devuelve el encabezado de la reserva; HTTP 409 se usa para conflictos d
 - Los nombres de campos siguen el esquema SQL esperado (snake_case), sujeto a cotejo con la fuente real.
 
 
+## Formato de errores
+
+Todas las respuestas de error conservan la clave superior `detail` para compatibilidad con el cliente actual e incluyen un objeto `error`:
+
+- HTTP de negocio (404/409 y otros): `error.code = HTTP_ERROR`, con mensaje seguro.
+- Validación de parámetros/payload (422): `error.code = VALIDATION_ERROR` y `error.fields[]` con `field`, `message` y `type`. Nunca se devuelve el valor enviado por el usuario.
+- Error inesperado (500): `error.code = INTERNAL_ERROR`; mensaje genérico. SQL, stack trace, credenciales y datos personales no se envían al cliente ni se escriben en logs.
+
 ## Clientes y personas (módulo 2, implementación inicial)
 
 Estos endpoints se implementaron usando las tablas verificadas `cliente`, `persona` y `empresa`. El contrato usa modelos de respuesta Pydantic tipados y la suite PostgreSQL incluye creación, búsqueda, detalle, duplicados y rollback.
@@ -79,7 +87,7 @@ Estos endpoints se implementaron usando las tablas verificadas `cliente`, `perso
 | Método | Ruta | Descripción |
 |---|---|---|
 | GET | `/api/v1/clients` | Listar clientes; filtros `q`, `tipo_cliente`, `limit`, `offset` |
-| GET | `/api/v1/clients/{id_cliente}` | Detalle del cliente y su persona/empresa |
+| GET | `/api/v1/clients/{client_id}` | Detalle del cliente y su persona/empresa |
 | POST | `/api/v1/clients` | Crear cliente persona o empresa en una transacción |
 
 `POST /clients` persona:
@@ -179,4 +187,4 @@ La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_regi
 - Precio/IDs inválidos o rango invertido: 422.
 - Conflicto de integridad o vigencias solapadas: 409.
 - La creación es transaccional; PostgreSQL aplica la restricción `ex_tah_sin_solape`.
-- Esta implementación se encuentra en una rama de integración y requiere CI PostgreSQL aprobada antes de fusionarse.
+- Esta implementación está integrada en `main` mediante PR #4 y su CI PostgreSQL terminó en success (run 50831817760).

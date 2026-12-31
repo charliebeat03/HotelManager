@@ -6,8 +6,8 @@
 - FastAPI + psycopg 3 como API REST (elección técnica de implementación).
 - Prefijo /api/v1; OpenAPI en /docs.
 - Fuente de verdad del diseño: SQL original hotelmanager.sql incluido en el ZIP HotelManager_Diseno_Base_Datos.zip.
-- El SQL no se considera validado hasta ejecutarlo en PostgreSQL real y comprobar consultas, restricciones, funciones y triggers.
-- No existe actualmente en main una copia completa del esquema SQL validado. No crear un esquema parcial ni asumir que backend/database/schema.sql está disponible.
+- El SQL de referencia se restaura con SHA-256 y se ejecuta en PostgreSQL 16 en CI, incluyendo esquema, seed, consultas y pruebas negativas. La verificación en la PC local del responsable queda para la Fase 13.
+- El SQL original completo se conserva empaquetado en `database/source/` y no se modifica. Los cambios futuros van en `database/migrations/`.
 
 ## División del equipo
 
@@ -50,6 +50,6 @@ El compañero debe trabajar en archivos separados bajo backend/app/modules/emplo
 3. Usar transacciones para operaciones que escriban en varias tablas.
 4. Errores de validación: HTTP 422; no encontrado: 404; conflicto de negocio: 409.
 5. No almacenar totales/saldos derivados; consultar las vistas definidas en PostgreSQL cuando corresponda.
-6. Toda decisión pendiente PD-01…PD-08 se mantiene explícitamente pendiente.
+6. Aplicar las decisiones PD-01…PD-08 aprobadas y registradas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`; no inventar reglas nuevas.
 7. Los compañeros deben abrir Pull Requests; revisar antes de integrar.
 8. Actualizar docs/TODO_GENERAL.md, docs/HISTORIAL_TRABAJO.md y docs/CONTEXTO_CONTINUACION.md al cerrar iteraciones.

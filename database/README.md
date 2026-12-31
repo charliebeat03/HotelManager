@@ -18,9 +18,9 @@ python database/restore_reference.py
 
 Los archivos restaurados aparecen en `database/source/restored/`. No editar estos archivos restaurados como si fueran migraciones. El SQL de referencia debe permanecer intacto; los cambios aprobados se versionarán por separado en `database/migrations/`.
 
-**Importante:** el README original declara que el esquema no se ejecutó en PostgreSQL real. La incorporación al repositorio no cambia ese estado de validación. Ejecutar esquema, datos, consultas y pruebas negativas en una base PostgreSQL desechable.
+**Validación actualizada:** el README dentro del paquete original conserva su texto histórico. El workflow `.github/workflows/backend-postgres.yml` ejecuta el SQL, seed, consultas y pruebas negativas sobre PostgreSQL 16 en CI. El arranque local del backend también aplica esquema y seed únicamente cuando acaba de crear una base inexistente. No se ha afirmado una prueba local en la PC del usuario.
 
 
 ## Diccionario y modelos de diseño
 
-Consulta `database/design-reference/VALIDACION_DICCIONARIO.md` para los resultados de comparación del diccionario Excel, SQL, DBML y Mermaid. Los nombres, tipos y tamaños de los 206 atributos coinciden. La comparación individual de restricciones queda pendiente.
+Consulta `database/design-reference/VALIDACION_DICCIONARIO.md` para la comparación del diccionario y `database/design-reference/AUDITORIA_RESTRICCIONES.md` para la auditoría individual: PK, FK, UNIQUE y CHECK coinciden; EXCLUDE e índices fueron inventariados.

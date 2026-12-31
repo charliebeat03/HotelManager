@@ -1,0 +1,72 @@
+"""Smoke-test first-run backend bootstrap against a disposable PostgreSQL database."""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "backend"))
+
+import psycopg  # noqa: E402
+from psycopg.conninfo import conninfo_to_dict, make_conninfo  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from app.core.config import settings  # noqa: E402
+from app.core.database_bootstrap import ensure_database_exists  # noqa: E402
+from app.db import pool  # noqa: E402
+from app.main import app  # noqa: E402
+
+
+def main() -> None:
+    target_name = conninfo_to_dict(settings.database_url)["dbname"]
+    admin_conninfo = make_conninfo(
+        settings.database_url,
+        dbname=settings.database_admin_db,
+    )
+    with psycopg.connect(admin_conninfo) as admin:
+        exists = admin.execute(
+            "SELECT 1 FROM pg_database WHERE datname = %s",
+            (target_name,),
+        ).fetchone()
+    assert exists is None, "The bootstrap smoke-test database must not exist before first startup"
+
+    with TestClient(app) as client:
+        response = client.get("/api/v1/health")
+        assert response.status_code == 200, response.text
+        assert response.json() == {"status": "ok", "database": "connected"}
+
+        with pool.connection() as connection:
+            result = connection.execute(
+                """
+                SELECT
+                    (SELECT count(*) FROM information_schema.tables
+                     WHERE table_schema='public' AND table_type='BASE TABLE') AS tables,
+                    (SELECT count(*) FROM information_schema.columns
+                     WHERE table_schema='public'
+                       AND table_name IN (
+                           SELECT table_name FROM information_schema.tables
+                           WHERE table_schema='public' AND table_type='BASE TABLE'
+                       )) AS columns,
+                    (SELECT count(*) FROM information_schema.views
+                     WHERE table_schema='public') AS views,
+                    (SELECT count(*) FROM hotel) AS hotels
+                """
+            ).fetchone()
+        assert result["tables"] == 36, result
+        assert result["columns"] == 206, result
+        assert result["views"] == 4, result
+        assert result["hotels"] > 0, "The first-run bootstrap must load fictitious seed data"
+
+    # Idempotence: the existing DB is detected and its data remains unchanged.
+    assert ensure_database_exists() is False
+    with psycopg.connect(settings.database_url) as connection:
+        hotels_after_second_check = connection.execute(
+            "SELECT count(*) FROM hotel"
+        ).fetchone()[0]
+    assert hotels_after_second_check == result["hotels"]
+
+    print("OK: first-run bootstrap created the DB, loaded schema and seed, and left an existing DB untouched.")
+
+
+if __name__ == "__main__":
+    main()

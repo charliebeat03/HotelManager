@@ -76,7 +76,7 @@ def list_reservations(hotel_id: int | None = None, status_filter: str | None = Q
                      r.id_cliente, r.id_moneda, r.fecha_creacion, r.estado, r.observaciones
               FROM reserva r JOIN hotel h ON h.id_hotel=r.id_hotel
               {where_sql}
-              ORDER BY r.fecha_creacion DESC LIMIT %s OFFSET %s"""
+              ORDER BY r.fecha_creacion DESC, r.id_reserva DESC LIMIT %s OFFSET %s"""
     params.extend((limit, offset))
     with pool.connection() as conn:
         rows = conn.execute(sql, params).fetchall()

@@ -1,7 +1,18 @@
+from typing import Literal
+
 from fastapi import APIRouter, HTTPException, Query
+
 from ....db import pool
 
 router = APIRouter()
+
+RoomState = Literal[
+    "DISPONIBLE",
+    "OCUPADA",
+    "LIMPIEZA",
+    "MANTENIMIENTO",
+    "FUERA_DE_SERVICIO",
+]
 
 
 def _ensure_hotel_exists(conn, hotel_id: int) -> None:
@@ -14,7 +25,11 @@ def _ensure_hotel_exists(conn, hotel_id: int) -> None:
 
 
 @router.get("")
-def list_hotels(active: bool | None = Query(default=None), limit: int = Query(default=50, ge=1, le=200), offset: int = Query(default=0, ge=0)):
+def list_hotels(
+    active: bool | None = Query(default=None),
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+):
     filters = []
     params = []
     if active is not None:
@@ -27,7 +42,7 @@ def list_hotels(active: bool | None = Query(default=None), limit: int = Query(de
               JOIN pais p ON p.id_pais=c.id_pais
               JOIN categoria_hotel ch ON ch.id_categoria_hotel=h.id_categoria_hotel
               {where_sql}
-              ORDER BY h.nombre LIMIT %s OFFSET %s"""
+              ORDER BY h.nombre, h.id_hotel LIMIT %s OFFSET %s"""
     params.extend((limit, offset))
     with pool.connection() as conn:
         rows = conn.execute(sql, params).fetchall()
@@ -51,7 +66,12 @@ def get_hotel(hotel_id: int):
 
 
 @router.get("/{hotel_id}/rooms")
-def list_hotel_rooms(hotel_id: int, state: str | None = None):
+def list_hotel_rooms(
+    hotel_id: int,
+    state: RoomState | None = Query(default=None),
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+):
     filters = ["hab.id_hotel=%s"]
     params = [hotel_id]
     if state is not None:
@@ -62,7 +82,8 @@ def list_hotel_rooms(hotel_id: int, state: str | None = None):
                      th.id_tipo_habitacion, th.nombre AS tipo, th.capacidad_maxima
               FROM habitacion hab JOIN tipo_habitacion th ON th.id_tipo_habitacion=hab.id_tipo_habitacion
               WHERE {where_sql}
-              ORDER BY hab.numero"""
+              ORDER BY hab.numero, hab.id_habitacion LIMIT %s OFFSET %s"""
+    params.extend((limit, offset))
     with pool.connection() as conn:
         _ensure_hotel_exists(conn, hotel_id)
         rows = conn.execute(sql, params).fetchall()
@@ -70,12 +91,18 @@ def list_hotel_rooms(hotel_id: int, state: str | None = None):
 
 
 @router.get("/{hotel_id}/currencies")
-def list_hotel_currencies(hotel_id: int):
+def list_hotel_currencies(
+    hotel_id: int,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+):
     sql = """SELECT m.id_moneda, m.codigo_iso, m.nombre, m.simbolo, m.decimales,
                      hm.es_principal, hm.fecha_habilitacion
               FROM hotel_moneda hm JOIN moneda m ON m.id_moneda=hm.id_moneda
-              WHERE hm.id_hotel=%s ORDER BY hm.es_principal DESC, m.codigo_iso"""
+              WHERE hm.id_hotel=%s
+              ORDER BY hm.es_principal DESC, m.codigo_iso, m.id_moneda
+              LIMIT %s OFFSET %s"""
     with pool.connection() as conn:
         _ensure_hotel_exists(conn, hotel_id)
-        rows = conn.execute(sql, (hotel_id,)).fetchall()
+        rows = conn.execute(sql, (hotel_id, limit, offset)).fetchall()
     return [dict(row) for row in rows]

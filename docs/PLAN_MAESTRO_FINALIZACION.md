@@ -8,7 +8,27 @@
 
 **Stack:** PostgreSQL 16 como referencia de CI; Python 3.11+; FastAPI; Pydantic; psycopg 3; pytest; React 18; TypeScript; Vite; npm; Vitest; GitHub Actions.
 
-**Fuentes de alcance:** `README.md`, `AGENTS.md`, `docs/PLAN_TRABAJO_BACKEND.md`, `docs/TODO_GENERAL.md`, `docs/DECISIONES_PENDIENTES.md`, `docs/CONTRATO_API_FRONTEND.md`, `docs/ESTADO_IMPLEMENTACION.md`, `database/README.md`, SQL original restaurable mediante `database/restore_reference.py`, diccionario y auditoría en `database/design-reference/`. Si una regla del informe original contradice una decisión pendiente, no inventar una resolución: registrar la pregunta y obtener confirmación.
+**Fuentes de alcance:** `README.md`, `AGENTS.md`, `docs/PLAN_TRABAJO_BACKEND.md`, `docs/TODO_GENERAL.md`, `docs/DECISIONES_PENDIENTES.md`, `docs/CONTRATO_API_FRONTEND.md`, `docs/ESTADO_IMPLEMENTACION.md`, `database/README.md`, SQL original restaurable mediante `database/restore_reference.py`, diccionario y auditoría en `database/design-reference/`. Si una regla del informe original contradice una decisión aprobada, conservar el SQL original y aplicar la decisión mediante una migración versionada.
+
+## Organización en cuatro etapas de ejecución
+
+Las 17 fases se ejecutarán en cuatro etapas consecutivas. No se inicia la etapa siguiente hasta cumplir todos los criterios de salida de la etapa actual, integrar los cambios en `main`, obtener CI verde y actualizar la documentación de continuidad.
+
+| Etapa | Fases incluidas | Objetivo |
+|---|---|---|
+| **Etapa 1. Cimientos y reglas** | 0, 1, 2, 3 | Inventario real, decisiones de negocio, base de datos reproducible y backend endurecido. |
+| **Etapa 2. Operación hotelera y servicios** | 4, 5, 6, 7 | Completar módulos 1, 2, 3 y 4 con contratos, pruebas y frontend funcional asociado. |
+| **Etapa 3. Finanzas, mantenimiento, experiencia y seguridad** | 8, 9, 10, 11 | Completar facturación/pagos, módulo 6, rediseño profesional integral y seguridad multi-hotel. |
+| **Etapa 4. Validación y entrega académica** | 12, 13, 14, 15, 16 | Cinco fases finales: integración y pruebas de sistema; pruebas locales en PC; manuales; exposición; congelación y aceptación final. |
+
+### Puertas de salida por etapa
+
+- **Etapa 1:** las decisiones PD-01 a PD-08 y reglas complementarias están registradas; inventario OpenAPI coincide con routers; PostgreSQL se inicializa de forma segura al primer arranque; configuración, CORS, errores y pool tienen controles y CI; fuente SQL permanece intacta.
+- **Etapa 2:** módulos 1 a 4 cumplen su Definition of Done; contribución de Nelson se integra por PR; disponibilidad/reservas y servicios tienen pruebas PostgreSQL; la interfaz cubre los flujos reales sin simulaciones.
+- **Etapa 3:** módulos 5 y 6 completos; identidad visual, iconografía y sistema UI aplicados; animaciones justificadas por UX y con reduced-motion; autenticación, autorización y aislamiento por hotel probados.
+- **Etapa 4:** CI completa verde; ejecución local real en PC documentada; manual técnico y de usuario listos; exposición y evidencias preparadas; versión etiquetada y checklist de aceptación completo.
+
+La etapa actual solo puede cerrarse después de cumplir el criterio de salida de todas sus fases. Si una validación local requiere la PC del usuario, no se declarará ejecutada en CI: se documentará para la Fase 13 y no se confundirá con una prueba automatizada.
 
 ## Restricciones globales
 
@@ -45,18 +65,22 @@ El trabajo se divide en fases que producen incrementos comprobables. Las fases 1
 
 ## Fase 0. Cerrar la recuperación e inventariar el estado real
 
+**Estado de ejecución:** recuperación frontend y tarifas integradas; inventario de las 13 operaciones OpenAPI creado y añadido a CI. Cierre de fase sujeto al CI de la Etapa 1.
+
 **Responsable:** líder del proyecto + IA coordinadora.
 
-1. Revisar PR #5: comprobar los 28 archivos, el diff, el estado de mergeabilidad y el workflow Frontend checks. Corregir errores reales de typecheck, Vitest o build antes de integrar.
-2. Integrar PR #5 a `main` solo con CI aprobado y revisión final del diff. Después cerrar PR #1 como duplicado/reemplazado, dejando comentario que indique que su contenido se recuperó mediante PR #5. No borrar la rama original.
-3. Confirmar que PR #4 aparece fusionado y que los endpoints de tarifas están registrados en el router de `main`.
-4. Actualizar documentación para que describa el estado presente, eliminando frases obsoletas que digan que la entrega frontend sigue pendiente de incorporar o que tarifas continúan sin fusionarse.
-5. Crear inventario de rutas reales leyendo OpenAPI y comparar cada operación con `docs/CONTRATO_API_FRONTEND.md`.
-6. Registrar cada recurso con estado: no iniciado, en curso, implementado, probado en CI, integrado, pendiente de prueba local.
+1. [x] Revisar PR #5: 28 archivos funcionales recuperados; diff y mergeabilidad revisados; Frontend checks aprobadas.
+2. [x] Integrar PR #5 a `main`; cerrar PR #1 como reemplazado con comentario. La rama original se conserva.
+3. [x] Confirmar PR #4 fusionado y endpoints de tarifas registrados.
+4. [x] Actualizar documentación de estado, historial, continuidad y README.
+5. [x] Crear `docs/API_INVENTARIO.md` con las 13 operaciones actuales y añadir un validador OpenAPI a CI.
+6. [x] Registrar el estado de recursos y limitaciones en el inventario API y documentación.
 
-**Criterio de salida:** frontend recuperado en main; PR duplicado documentado/cerrado; CI frontend y backend visibles; documentación de estado coherente; ninguna afirmación de prueba visual no ejecutada.
+**Criterio de salida:** cumplido en cuanto a recuperación, PRs, CI e inventario. Las pruebas visuales siguen correctamente pendientes para la Fase 13.
 
 ## Fase 1. Resolver requisitos y decisiones de negocio
+
+**Estado de ejecución:** decisiones PD-01 a PD-08 y reglas complementarias aprobadas por delegación expresa del responsable y registradas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`.
 
 **Responsable:** líder del proyecto con confirmación del equipo.
 
@@ -74,14 +98,16 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 **Entregable:** tabla de decisiones con responsable, fecha, alternativa elegida, impacto en SQL/API/UI y pruebas que deben añadirse.
 
-**Criterio de salida:** no queda ninguna decisión pendiente que afecte al módulo que se vaya a implementar. Si una decisión no se puede confirmar, el módulo dependiente queda limitado explícitamente y no se simula una regla definitiva.
+**Criterio de salida:** cumplido para el alcance académico actual; no quedan decisiones PD-01 a PD-08 pendientes. Las decisiones están registradas con impacto y pruebas. Cualquier cambio futuro requiere una nueva decisión versionada.
 
 ## Fase 2. Consolidar base de datos y estrategia de cambios
+
+**Estado de ejecución:** completada. Restauración SHA-256, esquema, seed, consultas, pruebas negativas y bootstrap de primer arranque/idempotencia aprobados en PostgreSQL 16 CI (run 52891725142). Política de migraciones y guía local documentadas.
 
 **Responsable:** líder + perfil Database Engineer; apoyo de Nelson para sus tablas.
 
 1. Restaurar la referencia con `python database/restore_reference.py` y verificar hashes.
-2. Ejecutar el SQL, seed, consultas y pruebas negativas en PostgreSQL 16 local y en CI. No usar la base de datos de una demostración para pruebas destructivas.
+2. Ejecutar el SQL, seed, consultas y pruebas negativas en PostgreSQL 16 CI; documentar el procedimiento local para ejecutarlo en una BD desechable. La validación de la PC del responsable se reserva para la Fase 13. No usar una BD de demostración para pruebas destructivas.
 3. Mantener el SQL original de solo lectura. Crear una primera migración/versionado para cualquier cambio necesario, con identificador, descripción, precondiciones y rollback cuando sea seguro.
 4. Crear un comando o guía reproducible para crear una base vacía, aplicar referencia, aplicar migraciones y cargar seed.
 5. Separar datos de demostración de datos de producción; los seeds deben ser repetibles y no depender de IDs accidentales cuando sea posible.
@@ -90,23 +116,25 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 **Archivos previstos:** `database/migrations/`, `database/README.md`, `scripts/` para inicialización/validación si procede, workflow PostgreSQL y pruebas.
 
-**Criterio de salida:** una PC limpia puede crear la base local desde cero siguiendo instrucciones verificadas; la fuente original sigue preservada; migraciones y seeds tienen orden reproducible.
+**Criterio de salida:** cumplido. Bootstrap de primer arranque aprobado en PostgreSQL 16 CI, restaurador verifica SHA-256, esquema y seed se cargan solo en BD recién creada, instrucciones Windows/Linux documentadas, fuente original preservada y migraciones con política reproducible. La prueba visual local de PC se realiza en Fase 13.
 
 ## Fase 3. Endurecer infraestructura backend
+
+**Estado de ejecución:** completada. Configuración validada, CORS explícito, errores HTTP/422/500 normalizados, logs JSON sanitizados, pool con cierre probado, bootstrap integrado y paginación acotada en los listados iniciales. CI PostgreSQL run 52891725142 aprobada con 57 pruebas Python.
 
 **Responsable:** líder + Backend Engineer + Security Engineer.
 
 1. Revisar `backend/app/core/config.py`, `backend/app/db.py`, `backend/app/main.py` y `backend/app/api/v1/router.py`.
 2. Separar configuración de desarrollo, pruebas y entrega local; validar variables obligatorias al arrancar y evitar valores secretos por defecto.
 3. Configurar CORS con orígenes explícitos para desarrollo local; evitar comodines junto a credenciales.
-4. Unificar el formato de errores y registrar excepciones inesperadas sin filtrar SQL, credenciales ni datos personales.
+4. Unificar el formato de errores 4xx/422/500 y registrar excepciones inesperadas sin filtrar SQL, credenciales ni datos personales.
 5. Añadir logging estructurado y niveles configurables; excluir documentos de identidad, emails, teléfonos, tokens y datos financieros sensibles.
 6. Revisar ciclo de vida del pool psycopg: apertura, cierre, fallo de conexión, límites y recuperación.
-7. Homogeneizar paginación, filtros, ordenación y límites máximos en todos los listados.
-8. Añadir pruebas unitarias de configuración, errores, CORS permitido/denegado y cierre del pool.
+7. Homogeneizar paginación, filtros, ordenación determinista y límites máximos en todos los listados existentes.
+8. Añadir pruebas unitarias de configuración, errores, CORS permitido/denegado y cierre del pool (incluido fallo al abrir).
 9. Mantener OpenAPI como contrato verificable, no como documentación manual desconectada del código.
 
-**Criterio de salida:** arranque y apagado previsibles; errores uniformes; configuración local documentada; suite backend verde en CI.
+**Criterio de salida:** cumplido. Arranque y apagado previsibles; errores uniformes; configuración local documentada; suite backend verde en CI (57 pruebas).
 
 ## Fase 4. Completar módulo 1: hoteles, monedas, habitaciones y tarifas
 
@@ -414,17 +442,11 @@ Un módulo solo se considera terminado cuando:
 
 ## Próximo orden de ejecución recomendado
 
-1. Terminar revisión, CI e integración del PR #5 y sincronizar documentación.
-2. Resolver las decisiones PD que bloquean los siguientes módulos.
-3. Consolidar migraciones y guía de base local.
-4. Corregir dashboard API y completar módulo 1.
-5. Completar el ciclo de vida del módulo 2.
-6. Integrar módulos 3 y 6 de Nelson por PR.
-7. Implementar módulos 4 y 5 con reglas financieras aprobadas.
-8. Completar frontend por módulo y seguridad.
-9. Ejecutar integración automatizada.
-10. Realizar pruebas visuales y funcionales en la PC local.
-11. Completar manuales, evidencias y materiales de exposición.
-12. Congelar versión académica y preparar la entrega.
-
+1. Cerrar Etapa 1: revisar y fusionar PR #6 en main; confirmar ambos workflows sobre el último commit y actualizar el SHA de continuidad.
+2. Iniciar Etapa 2 por Fase 4: completar módulo 1 (hoteles, monedas, habitaciones y tarifas), incluida alta/edición y validaciones de referencias.
+3. Ejecutar Fase 5: completar clientes/personas, huéspedes, disponibilidad, reservas multi-habitación y ciclo de vida conforme a las decisiones aprobadas.
+4. Ejecutar Fase 6: recibir, revisar e integrar por PR el módulo 3 de Nelson y preparar la integración del módulo 6 según el reparto.
+5. Ejecutar Fase 7: catálogo de servicios, oferta por hotel, tarifas y solicitudes.
+6. No iniciar Etapa 3 hasta que módulos 1–4 cumplan su Definition of Done y CI.
+7. Mantener pruebas visuales locales en la PC para la Fase 13; no simular su ejecución en CI.
 Este plan es una hoja de ruta viva: al cambiar una decisión o descubrir una restricción real, se actualiza aquí y en los documentos de estado antes de continuar con código.

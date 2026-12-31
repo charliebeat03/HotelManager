@@ -12,7 +12,7 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 
 ## Puesta en marcha
 
-Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La fuente original se restaura con `python database/restore_reference.py` y se documenta en database/README.md.
+Consulta backend/README.md. En desarrollo el backend crea e inicializa automáticamente la base PostgreSQL solo si no existe; nunca reinicializa una base existente. No requiere Supabase ni servicios cloud. La restauración manual de referencia se documenta en database/README.md.
 
 ## División del equipo
 
@@ -23,13 +23,16 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La 
 ## Documentación principal
 
 - AGENTS.md: instrucciones obligatorias para agentes de IA.
-- .agents/skills/: skills locales especializadas para líder, base de datos, backend, frontend, UI/UX, QA, seguridad y documentación.
+- .agents/skills/: 11 skills locales para coordinación, reglas de negocio, base de datos, runtime PostgreSQL, validación, backend, frontend, UI/UX, QA, seguridad y documentación.
 - docs/agent-profiles/: perfiles de ocho agentes especializados y reglas de delegación.
 - docs/architecture/BACKEND_BASELINE_DESIGN.md: diseño de agentes y backend.
 - docs/architecture/CLIENTS_API_DESIGN.md: diseño del módulo de clientes.
 - database/design-reference/VALIDACION_DICCIONARIO.md: comparación del diccionario y modelos DBML/Mermaid contra SQL.
 - docs/superpowers/plans/2026-12-05-backend-baseline.md: plan de validación y mejoras.
 - docs/CONTEXTO_CONTINUACION.md: punto de entrada obligatorio para nuevas conversaciones e IAs.
+- docs/API_INVENTARIO.md: inventario de operaciones HTTP contrastado con OpenAPI.
+- docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md: reglas PD-01 a PD-08 y decisiones complementarias.
+- docs/database/INICIALIZACION_LOCAL_Y_MIGRACIONES.md: bootstrap local y política de migraciones.
 - docs/PLAN_MAESTRO_FINALIZACION.md: hoja de ruta detallada hasta las pruebas locales, exposición y entrega académica.
 - AGENTS.md: instrucciones obligatorias y enrutamiento a skills.
 - docs/TODO_GENERAL.md: lista maestra de tareas de todo el proyecto.
@@ -37,7 +40,7 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La 
 - docs/PLAN_TRABAJO_BACKEND.md: responsabilidades y reglas de integración.
 - docs/CONTEXT_PROMPT_BACKEND_COMPANERO.md: prompt listo para la IA del compañero backend.
 - docs/CONTEXT_PROMPT_FRONTEND_COMPANERO.md: prompt listo para la IA del compañero frontend.
-- docs/DECISIONES_PENDIENTES.md: decisiones PD-01 a PD-08 aún no confirmadas.
+- docs/DECISIONES_PENDIENTES.md: índice de decisiones PD-01 a PD-08 ya resueltas.
 - docs/ESTADO_IMPLEMENTACION.md: avance real y próximos pasos.
-- docs/CONTRATO_API_FRONTEND.md: contrato inicial, provisional hasta validación con PostgreSQL.
+- docs/CONTRATO_API_FRONTEND.md: contrato inicial y estado de integración frontend/API.
 - .github/pull_request_template.md: checklist obligatorio de revisión e integración.

@@ -24,7 +24,11 @@ pip install -r requirements-dev.txt
 copy .env.example .env
 ~~~
 
-Edita .env y configura DATABASE_URL para tu PostgreSQL local.
+Edita .env y configura DATABASE_URL para tu PostgreSQL local. En desarrollo, el backend comprueba si esa base existe; si no existe, la crea y carga el esquema de referencia y los datos ficticios. El usuario PostgreSQL necesita permiso CREATEDB y acceso a la base administrativa postgres. Una base existente nunca se reinicializa ni se borra.
+
+### Importación manual alternativa
+
+Este procedimiento solo se utiliza si se desea preparar la base manualmente. No lo ejecutes después de que el backend haya inicializado automáticamente una base nueva.
 
 ### Importar el esquema entregado
 
@@ -37,7 +41,11 @@ psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restor
 psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restored/datos_prueba.sql
 ~~~
 
-Los archivos restaurados son la copia de referencia original. No los edites para cambios de esquema: las migraciones aprobadas deben ir en database/migrations/. La ejecución automatizada del 2026-12-05 en PostgreSQL 16 completó esquema, seed, consultas y pruebas negativas.
+Los archivos restaurados son la copia de referencia original. No los edites para cambios de esquema: las migraciones aprobadas deben ir en database/migrations/. La ejecución automatizada de CI sobre PostgreSQL 16 valida esquema, seed, consultas y pruebas negativas. El smoke test de bootstrap se añadió en la Etapa 1.
+
+## Inicio automático de base de datos local
+
+El primer arranque usa `AUTO_CREATE_DATABASE=true` en desarrollo. La inicialización valida los seis SHA-256 del paquete, ejecuta el SQL original y carga `datos_prueba.sql` únicamente en la base recién creada. Si falla, elimina solo esa base recién creada y falla el arranque. En producción debe configurarse `AUTO_CREATE_DATABASE=false`. Detalles en `../docs/database/INICIALIZACION_LOCAL_Y_MIGRACIONES.md`.
 
 ## Iniciar API
 
@@ -60,6 +68,8 @@ uvicorn app.main:app --reload
 | GET | /api/v1/hotels/{id} | Detalle de hotel |
 | GET | /api/v1/hotels/{id}/rooms | Habitaciones de hotel |
 | GET | /api/v1/hotels/{id}/currencies | Monedas habilitadas |
+| GET | /api/v1/hotels/{id}/room-rates | Consultar tarifas de habitación |
+| POST | /api/v1/hotels/{id}/room-rates | Crear tarifa de habitación con control de vigencia |
 | GET | /api/v1/reservations | Listar reservas, filtros hotel/estado |
 | GET | /api/v1/reservations/{id} | Reserva con habitaciones, huéspedes y asignaciones |
 | POST | /api/v1/reservations | Creación de reserva y detalles en una transacción |
@@ -79,7 +89,7 @@ La CI PostgreSQL registró 36 pruebas aprobadas en la última ejecución complet
 
 ## Estado y límites
 
-Esta es una primera base de API, no el backend completo. Los endpoints actuales de lectura y el flujo básico de creación de reservas se validaron en CI contra PostgreSQL 16, incluida la exclusión de solapamientos y rollback. Todavía faltan edición/cancelación de reservas, actualización/eliminación de clientes, búsqueda avanzada y paginación completa, tarifas, servicios, facturación y pagos, así como los módulos 3 y 6 asignados al compañero.
+Esta es una primera base de API, no el backend completo. Los endpoints actuales de lectura y el flujo básico de creación de reservas se validaron en CI contra PostgreSQL 16, incluida la exclusión de solapamientos y rollback. Todavía faltan edición/cancelación y ciclo completo de reservas, disponibilidad avanzada, servicios y tarifas de servicios, facturación y pagos, así como los módulos 3 y 6 asignados al compañero. La gestión de tarifas de habitación tiene GET/POST iniciales; no está completa.
 
 No se debe exponer públicamente ni conectar a producción hasta añadir autenticación/autorización y pruebas.
 

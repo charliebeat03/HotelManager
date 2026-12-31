@@ -256,3 +256,23 @@ def test_concurrent_reservations_for_same_room_allow_only_one(api_client):
     assert sorted(result[0] for result in results) == ["created", "rejected"]
     rejected = next(result for result in results if result[0] == "rejected")
     assert rejected[1] == 409
+
+
+def test_hotel_subresource_lists_are_bounded_and_validate_room_state(api_client):
+    with pool.connection() as conn:
+        hotel = conn.execute(
+            "SELECT id_hotel FROM hotel ORDER BY id_hotel LIMIT 1"
+        ).fetchone()
+    assert hotel is not None
+
+    hotel_id = hotel["id_hotel"]
+    rooms = api_client.get(f"/api/v1/hotels/{hotel_id}/rooms?limit=1&offset=0")
+    currencies = api_client.get(f"/api/v1/hotels/{hotel_id}/currencies?limit=1&offset=0")
+    assert rooms.status_code == 200, rooms.text
+    assert currencies.status_code == 200, currencies.text
+    assert len(rooms.json()) <= 1
+    assert len(currencies.json()) <= 1
+
+    assert api_client.get(f"/api/v1/hotels/{hotel_id}/rooms?limit=201").status_code == 422
+    assert api_client.get(f"/api/v1/hotels/{hotel_id}/rooms?state=INVALID").status_code == 422
+    assert api_client.get(f"/api/v1/hotels/{hotel_id}/currencies?offset=-1").status_code == 422

@@ -262,3 +262,38 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 - [ ] Ejecutar las pruebas visuales y funcionales locales en PC; no se consideran realizadas por CI.
 
 La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO_FINALIZACION.md`. El frontend recuperado ya está integrado en main. Las pruebas visuales locales y la ampliación funcional siguen pendientes.
+
+
+## Etapa 1 — Cimientos y reglas (Fases 0–3)
+
+### Fase 0 — Inventario real
+- [x] Confirmar recuperación del frontend (PR #5) y tarifas de habitación (PR #4) en main.
+- [x] Cerrar PR #1 y #3 como sustituidos/duplicados, conservando las ramas.
+- [x] Crear inventario de las 13 operaciones HTTP actuales.
+- [x] Añadir validación del inventario OpenAPI a CI.
+- [x] Sincronizar contrato API, README y documentos de continuidad.
+
+### Fase 1 — Decisiones de negocio
+- [x] Resolver PD-01 a PD-08 por delegación expresa del responsable.
+- [x] Registrar estados y transiciones de reserva, cancelación y NO_SHOW.
+- [x] Definir política de facturas, pagos parciales, monedas, cambio, impuestos y numeración.
+- [x] Definir capacidad de habitación, asignación de huéspedes, reservas multi-hotel y servicios facturables.
+- [x] Registrar impactos y pruebas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`.
+
+### Fase 2 — Base de datos y migraciones
+- [x] Crear política de migraciones sin modificar la fuente SQL.
+- [x] Crear inicializador local seguro que restaura y verifica SHA-256.
+- [x] Limitar esquema y seed automáticos a una base recién creada.
+- [x] Añadir smoke test CI para primer arranque e idempotencia.
+- [x] Obtener CI PostgreSQL verde para el nuevo bootstrap (run 52891725142).
+- [x] Confirmar consultas y pruebas negativas en PostgreSQL 16 CI.
+
+### Fase 3 — Infraestructura backend
+- [x] Validar configuración, CORS explícito, límites del pool y timeout.
+- [x] Integrar ciclo de vida del pool y bootstrap al arranque.
+- [x] Añadir logging JSON sin payloads, query strings ni datos personales.
+- [x] Responder 500 con mensaje genérico sin exponer excepción/SQL.
+- [x] Añadir pruebas de configuración y CORS.
+- [x] Obtener CI verde para todas las pruebas y validar apagado del pool incluso si la apertura falla (57 pruebas Python).
+
+**Puerta de salida de Etapa 1:** todas las tareas técnicas están completas; CI PostgreSQL y Frontend checks del PR #6 terminaron en success. Resta integrar el PR en main y actualizar SHA/continuidad. La prueba visual local queda reservada para Fase 13.
