@@ -40,7 +40,7 @@ def main() -> None:
                 """
                 SELECT
                     (SELECT count(*) FROM information_schema.tables
-                     WHERE table_schema='public' AND table_type='BASE TABLE') AS tables,
+                     WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name <> 'schema_migrations') AS tables,
                     (SELECT count(*) FROM information_schema.columns
                      WHERE table_schema='public'
                        AND table_name IN (
@@ -55,7 +55,7 @@ def main() -> None:
         assert result["tables"] == 36, result
         assert result["columns"] == 206, result
         assert result["views"] == 4, result
-        assert result["hotels"] > 0, "The first-run bootstrap must load fictitious seed data"
+        assert result["hotels"] > 0, "The first-run bootstrap must load fictitious seed data"\n        assert result["migrations"] == 1, result
 
     # Idempotence: the existing DB is detected and its data remains unchanged.
     assert ensure_database_exists() is False
