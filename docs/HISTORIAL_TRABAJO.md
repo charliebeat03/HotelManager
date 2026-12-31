@@ -415,9 +415,9 @@ Añadir al inicio una sección nueva con:
 - La fuente SQL original permanece intacta; no se creó proyecto Supabase ni se incorporaron servicios cloud.
 
 ### Evidencia de CI en la rama de Etapa 2
-- Backend PostgreSQL 16: 152 pruebas aprobadas (run 52978054201).
+- Backend PostgreSQL 16: 153 pruebas aprobadas (run 52979131020).
 - Inventario OpenAPI: 117 operaciones verificadas por el validador dentro de CI backend.
-- Frontend checks: typecheck, 5 pruebas Vitest y build aprobados (run 52978054380).
+- Frontend checks: typecheck, 5 pruebas Vitest y build aprobados (run 52979130910).
 - No se realizaron pruebas visuales/manuales en navegador ni contra PostgreSQL local; se reservan para la Fase 13.
 
 ### Pendiente después de Etapa 2
