@@ -116,7 +116,7 @@ AS $body$
         THEN ARRAY(
             SELECT id_hotel
             FROM usuario_hotel
-            WHERE id_usuario = current_setting('app.user_id', true)::bigint
+            WHERE id_usuario = NULLIF(current_setting('app.user_id', true), '')::bigint
               AND activo = true
             ORDER BY id_hotel
         )
