@@ -20,6 +20,10 @@ Consulta backend/README.md. En desarrollo el backend crea e inicializa automáti
 - Compañero backend: módulos 3 (Empleados y organización) y 6 (Instalaciones, equipamiento y mantenimiento).
 - Compañero frontend: interfaz y consumo del contrato publicado en docs/CONTRATO_API_FRONTEND.md.
 
+## Estado de ejecución
+
+Etapa 1 (Fases 0–3) completada e integrada en `main` mediante PR #6. La siguiente etapa aborda los módulos operativos 1–4. Las pruebas visuales locales se realizarán en la PC del responsable durante la Fase 13.
+
 ## Documentación principal
 
 - AGENTS.md: instrucciones obligatorias para agentes de IA.
