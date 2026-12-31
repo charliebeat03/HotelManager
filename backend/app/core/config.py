@@ -32,6 +32,14 @@ class Settings(BaseSettings):
             raise ValueError("API_V1_PREFIX debe ser una ruta absoluta no vacía")
         return value.rstrip("/")
 
+    @field_validator("database_url")
+    @classmethod
+    def validate_database_url(cls, value: str) -> str:
+        value = value.strip()
+        if not value.startswith(("postgresql://", "postgres://")):
+            raise ValueError("DATABASE_URL debe ser una URL PostgreSQL válida")
+        return value
+
     @field_validator("database_admin_db")
     @classmethod
     def validate_admin_database(cls, value: str) -> str:
@@ -58,8 +66,11 @@ class Settings(BaseSettings):
             raise ValueError("DB_POOL_MAX_SIZE debe ser mayor o igual al mínimo y al menos 1")
         if self.db_pool_timeout_seconds <= 0:
             raise ValueError("DB_POOL_TIMEOUT_SECONDS debe ser mayor que cero")
-        if self.auto_create_database and self.app_env == "production":
-            raise ValueError("AUTO_CREATE_DATABASE debe ser false en producción")
+        if self.app_env == "production":
+            if self.auto_create_database:
+                raise ValueError("AUTO_CREATE_DATABASE debe ser false en producción")
+            if self.database_url == "postgresql://postgres:postgres@127.0.0.1:5432/hotelmanager":
+                raise ValueError("DATABASE_URL debe configurarse explícitamente en producción; no se permite el valor local predeterminado")
         return self
 
     @property
