@@ -154,6 +154,9 @@ def test_checkin_requires_complete_assignment_and_capacity(api_client):
     assert checkin.status_code==200,checkin.text
     checkout=api_client.patch(f"/api/v1/reservations/{reservation_id}/status",json={"estado":"FINALIZADA"})
     assert checkout.status_code==200,checkout.text
+    with pool.connection() as conn:
+        room_state=conn.execute("SELECT estado FROM habitacion WHERE id_habitacion=%s",(available["id_habitacion"],)).fetchone()["estado"]
+    assert room_state=="LIMPIEZA"
 
 def test_reservation_supports_independent_room_dates(api_client):
     source=_source()
@@ -208,3 +211,22 @@ def test_reservation_creation_rejects_guest_capacity_overflow(api_client):
         "assignments":[{"id_habitacion":source["id_habitacion"],"id_persona":person} for person in people],
     })
     assert response.status_code==422,response.text
+
+
+def test_reservation_confirmation_requires_exactly_one_titular(api_client):
+    source=_source()
+    assert source is not None
+    person=_create_person(api_client)
+    created=_create_reservation(
+        api_client,source,
+        guests=[{"id_persona":person,"es_titular":False}],
+        assignments=[],
+    )
+    assert created.status_code==201,created.text
+    reservation_id=created.json()["id_reserva"]
+    blocked=api_client.patch(f"/api/v1/reservations/{reservation_id}/status",json={"estado":"CONFIRMADA"})
+    assert blocked.status_code==409
+    titular=api_client.patch(f"/api/v1/reservations/{reservation_id}/guests/{person}",json={"es_titular":True})
+    assert titular.status_code==200,titular.text
+    confirmed=api_client.patch(f"/api/v1/reservations/{reservation_id}/status",json={"estado":"CONFIRMADA"})
+    assert confirmed.status_code==200,confirmed.text
