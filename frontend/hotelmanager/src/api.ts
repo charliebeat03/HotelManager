@@ -314,3 +314,41 @@ export const referenceApi = {
   hotelCategories: () => request<ApiHotelCategory[]>('/hotel-categories'),
   currencies: (q?: string) => request<ApiGlobalCurrency[]>(`/currencies${query({ q, limit: 200, offset: 0 })}`),
 };
+
+
+export type ApiInvoiceLine = {
+  id_detalle_factura: number; id_factura: number; id_reserva_habitacion: number | null;
+  id_solicitud_servicio: number | null; descripcion: string; cantidad: string; precio_unitario: string; subtotal: string;
+};
+export type ApiPayment = {
+  id_pago: number; id_factura: number; id_metodo_pago: number; metodo_pago: string;
+  id_moneda: number; moneda_pago: string; monto: string; tasa_cambio: string;
+  monto_aplicado: string | null; fecha_pago: string; referencia: string | null;
+  estado: 'APLICADO' | 'ANULADO'; id_empleado: number | null;
+};
+export type ApiInvoice = {
+  id_factura: number; id_reserva: number; id_hotel: number; hotel: string;
+  numero_factura: string; fecha_emision: string; estado: 'BORRADOR' | 'EMITIDA' | 'ANULADA';
+  observaciones: string | null; moneda: string; total: string; pagado: string;
+  saldo_pendiente: string; id_factura_rectificada: number | null;
+  lineas: ApiInvoiceLine[]; pagos: ApiPayment[];
+};
+export type ApiPaymentMethod = { id_metodo_pago: number; nombre: string; descripcion: string | null; activo: boolean };
+export const financeApi = {
+  invoices: (params: { id_hotel?: number; estado?: ApiInvoice['estado']; q?: string; limit?: number; offset?: number } = {}) =>
+    request<ApiInvoice[]>(`/invoices${query(params)}`),
+  invoice: (id: number) => request<ApiInvoice>(`/invoices/${id}`),
+  createInvoice: (payload: {
+    id_reserva: number; observaciones?: string | null; id_factura_rectificada?: number | null;
+    lineas: { id_reserva_habitacion?: number | null; id_solicitud_servicio?: number | null;
+      descripcion: string; cantidad: number; precio_unitario: number }[];
+  }) => request<ApiInvoice>('/invoices', { method: 'POST', body: JSON.stringify(payload) }),
+  issueInvoice: (id: number) => request<ApiInvoice>(`/invoices/${id}/issue`, { method: 'POST' }),
+  voidInvoice: (id: number) => request<ApiInvoice>(`/invoices/${id}/void`, { method: 'POST' }),
+  paymentMethods: () => request<ApiPaymentMethod[]>('/payment-methods'),
+  createPayment: (id: number, payload: {
+    id_metodo_pago: number; id_moneda: number; monto: number; tasa_cambio: number;
+    referencia?: string | null; id_empleado?: number | null;
+  }) => request<ApiPayment>(`/invoices/${id}/payments`, { method: 'POST', body: JSON.stringify(payload) }),
+  voidPayment: (id: number) => request<ApiPayment>(`/payments/${id}/void`, { method: 'POST' }),
+};
