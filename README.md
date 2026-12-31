@@ -30,6 +30,7 @@ Consulta backend/README.md para instalar dependencias y conectar PostgreSQL. La 
 - database/design-reference/VALIDACION_DICCIONARIO.md: comparación del diccionario y modelos DBML/Mermaid contra SQL.
 - docs/superpowers/plans/2026-12-05-backend-baseline.md: plan de validación y mejoras.
 - docs/CONTEXTO_CONTINUACION.md: punto de entrada obligatorio para nuevas conversaciones e IAs.
+- docs/PLAN_MAESTRO_FINALIZACION.md: hoja de ruta detallada desde la recuperación del frontend hasta las pruebas locales, exposición y entrega académica.
 - AGENTS.md: instrucciones obligatorias y enrutamiento a skills.
 - docs/TODO_GENERAL.md: lista maestra de tareas de todo el proyecto.
 - docs/HISTORIAL_TRABAJO.md: historial cronológico de avances, validaciones y pendientes.
