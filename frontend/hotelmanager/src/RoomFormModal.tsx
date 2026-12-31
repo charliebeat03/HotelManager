@@ -12,7 +12,7 @@ export default function RoomFormModal({hotelId,room,onClose,onSaved}:{hotelId:nu
   const [saving,setSaving]=useState(false);const [loading,setLoading]=useState(true);const [error,setError]=useState('');
   useEffect(()=>{let active=true;catalogApi.roomTypes().then(rows=>{if(active){setTypes(rows);if(!room&&rows[0])setTypeId(String(rows[0].id_tipo_habitacion));}}).catch(cause=>{if(active)setError(cause instanceof ApiError?cause.message:'No se pudieron cargar los tipos de habitación.')}).finally(()=>{if(active)setLoading(false)});return()=>{active=false}},[room]);
   async function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setSaving(true);setError('');try{
-    const payload={id_tipo_habitacion:Number(typeId),numero:number.trim(),piso:floor===''?null:Number(floor),estado};
+    const payload={id_tipo_habitacion:Number(typeId),numero:number.trim(),piso:floor===''?null:Number(floor),estado:state};
     if(room)await catalogApi.updateRoom(hotelId,room.id_habitacion,payload);else await catalogApi.createRoom(hotelId,payload);
     onSaved();onClose();
   }catch(cause){setError(cause instanceof ApiError?cause.message:'No se pudo guardar la habitación.')}finally{setSaving(false)}}
