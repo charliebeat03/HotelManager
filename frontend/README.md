@@ -1,37 +1,42 @@
-# Frontend HotelManager — paquete inicial recibido
+# Frontend HotelManager
 
-El paquete de trabajo recibido se identifica como `HotelManager_frontend_limpio.zip`. La versión limpia excluye artefactos temporales de `node_modules`, conserva React + TypeScript + Vite y usa npm en las instrucciones de instalación.
+Entrega inicial recuperada desde la rama de Jorge `frontend/mock-first-delivery` mediante una integración selectiva en `integration/frontend-recovery` (PR #5). La rama original tenía historial divergente y no se fusionó directamente.
 
-## Incorporación pendiente
+## Estado de integración
 
-El archivo ZIP debe quedar en esta carpeta como `HotelManager_frontend.zip` y luego extraerse aquí para que el código quede versionado como `frontend/hotelmanager/`. En esta iteración se prepara el punto de integración y no se afirma que el código fuente esté ya incorporado: la conexión GitHub disponible permite operaciones Git de texto, pero no ofrece una operación de carga de archivos binarios desde el adjunto de esta conversación.
+- Código fuente React + TypeScript + Vite recuperado en `frontend/hotelmanager/`.
+- Incluye modo mock, cliente REST tipado, vistas iniciales conectadas a la API para hoteles, habitaciones, clientes y reservas, y pruebas unitarias Vitest.
+- La integración a `main` depende de que PR #5 pase el workflow Frontend checks y sea fusionado.
+- Las pruebas visuales y de navegador contra PostgreSQL local quedan pendientes para ejecutarse en una PC. No se han realizado en esta iteración.
 
-## Alcance observado en el paquete
+## Ejecución
 
-- React 18, TypeScript, Vite, React Router, Lucide y Recharts.
-- Modo de demostración basado en `localStorage`.
-- Pantallas iniciales para dashboard, hoteles, habitaciones, calendario, reservas, huéspedes, clientes, empleados, servicios, tarifas, facturación, pagos y monedas.
-- Secciones de departamentos, cargos, horarios, mantenimiento, perfil y preferencias aún no implementadas como CRUD completo.
-- El adaptador API es un punto de partida y no está integrado con el contrato REST actual.
+Requiere Node.js 20 o superior y npm 10 o superior.
 
-## Ejecución local
-
-Requiere Node.js 20 o superior. No requiere pnpm.
+Desde `frontend/hotelmanager/`:
 
 ```powershell
 npm install
 npm run dev
+npm run typecheck
+npm test
 npm run build
-npm run preview
 ```
 
-El modo predeterminado es mock. No activar modo API hasta adaptar y probar cada recurso contra `docs/CONTRATO_API_FRONTEND.md` y OpenAPI. No hay autenticación ni autorización en el backend; no desplegar como sistema administrativo público.
+El modo predeterminado es mock. Para consumir el backend local, copiar `.env.example` a `.env.local` y configurar:
 
-## Siguiente trabajo de integración
+```dotenv
+VITE_DATA_MODE=api
+VITE_API_BASE_URL=http://127.0.0.1:8000/api/v1
+```
 
-1. Incorporar el código fuente extraído bajo `frontend/hotelmanager/`.
-2. Alinear el cliente REST con `VITE_API_BASE_URL=http://localhost:8000/api/v1` y solo con endpoints documentados.
-3. Mantener el modo mock independiente y probar persistencia, CRUD y reglas de reservas.
-4. Añadir pruebas de componentes y flujos.
-5. Ejecutar `npm install`, `npm run typecheck` y `npm run build` en un entorno con acceso al registro npm.
-6. Actualizar el contrato, TODO e historial con los endpoints realmente consumidos.
+El backend y PostgreSQL deben estar arrancados localmente. No requiere Supabase ni una base de datos alojada.
+
+## Alcance y limitaciones actuales
+
+- Operaciones API iniciales: consulta de hoteles, habitaciones, monedas, clientes y reservas; alta/detalle de clientes; alta/detalle inicial de reservas; detalle de hotel; estado de salud de API.
+- El dashboard aún utiliza datos mock incluso en modo API. No interpretar sus métricas como datos reales.
+- Huéspedes, servicios, tarifas en interfaz, facturación/pagos, empleados/horarios e instalaciones/mantenimiento todavía no son módulos operativos completos.
+- No existe autenticación ni autorización; no utilizar con datos reales ni exponer públicamente.
+
+La hoja de ruta completa está en `../docs/PLAN_MAESTRO_FINALIZACION.md`.
