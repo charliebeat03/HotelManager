@@ -42,7 +42,11 @@ def main() -> None:
                     (SELECT count(*) FROM information_schema.tables
                      WHERE table_schema='public' AND table_type='BASE TABLE') AS tables,
                     (SELECT count(*) FROM information_schema.columns
-                     WHERE table_schema='public') AS columns,
+                     WHERE table_schema='public'
+                       AND table_name IN (
+                           SELECT table_name FROM information_schema.tables
+                           WHERE table_schema='public' AND table_type='BASE TABLE'
+                       )) AS columns,
                     (SELECT count(*) FROM information_schema.views
                      WHERE table_schema='public') AS views,
                     (SELECT count(*) FROM hotel) AS hotels
