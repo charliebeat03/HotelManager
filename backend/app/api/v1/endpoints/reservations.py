@@ -501,6 +501,21 @@ def update_reservation_status(payload: ReservationStatusUpdate, reservation_id: 
                 target=payload.estado
                 if target not in transitions[reservation["estado"]]:
                     raise HTTPException(status_code=409, detail=f"Transición no permitida: {reservation['estado']} → {target}")
+                if target == "CONFIRMADA":
+                    titular_count=conn.execute(
+                        "SELECT count(*) AS total FROM reserva_huesped WHERE id_reserva=%s AND es_titular=true",
+                        (reservation_id,),
+                    ).fetchone()["total"]
+                    guest_count=conn.execute(
+                        "SELECT count(*) AS total FROM reserva_huesped WHERE id_reserva=%s",
+                        (reservation_id,),
+                    ).fetchone()["total"]
+                    active_room_count=conn.execute(
+                        "SELECT count(*) AS total FROM reserva_habitacion WHERE id_reserva=%s AND estado_asignacion='ACTIVA'",
+                        (reservation_id,),
+                    ).fetchone()["total"]
+                    if guest_count==0 or titular_count!=1 or active_room_count==0:
+                        raise HTTPException(status_code=409,detail="Para confirmar la reserva se requiere al menos un huésped, exactamente un titular y una habitación activa")
                 if target == "EN_CURSO":
                     rooms=conn.execute(
                         """SELECT rh.id_habitacion,rh.fecha_entrada,rh.fecha_salida,tih.capacidad_maxima,hab.estado
@@ -515,8 +530,8 @@ def update_reservation_status(payload: ReservationStatusUpdate, reservation_id: 
                     today=conn.execute("SELECT CURRENT_DATE AS today").fetchone()["today"]
                     if any(today < row["fecha_entrada"] for row in rooms):
                         raise HTTPException(status_code=409,detail="No se permite el check-in antes de la fecha de entrada de todas las habitaciones")
-                    if any(row["estado"] not in {"DISPONIBLE","OCUPADA"} for row in rooms):
-                        raise HTTPException(status_code=409,detail="Una o más habitaciones no están habilitadas para check-in")
+                    if any(row["estado"] != "DISPONIBLE" for row in rooms):
+                        raise HTTPException(status_code=409,detail="Una o más habitaciones no están disponibles para check-in")
                     guest_count=conn.execute("SELECT count(*) AS total FROM reserva_huesped WHERE id_reserva=%s",(reservation_id,)).fetchone()["total"]
                     assigned_count=conn.execute("SELECT count(DISTINCT id_persona) AS total FROM asignacion_huesped_habitacion WHERE id_reserva=%s",(reservation_id,)).fetchone()["total"]
                     duplicate_assignment=conn.execute(
@@ -547,6 +562,22 @@ def update_reservation_status(payload: ReservationStatusUpdate, reservation_id: 
                     "UPDATE reserva SET estado=%s WHERE id_reserva=%s RETURNING id_reserva,codigo_reserva,estado",
                     (target,reservation_id),
                 ).fetchone()
+                if target == "EN_CURSO":
+                    conn.execute(
+                        """UPDATE habitacion SET estado='OCUPADA'
+                           WHERE id_habitacion IN (
+                             SELECT id_habitacion FROM reserva_habitacion
+                             WHERE id_reserva=%s AND estado_asignacion='ACTIVA')""",
+                        (reservation_id,),
+                    )
+                elif target == "FINALIZADA":
+                    conn.execute(
+                        """UPDATE habitacion SET estado='LIMPIEZA'
+                           WHERE id_habitacion IN (
+                             SELECT id_habitacion FROM reserva_habitacion
+                             WHERE id_reserva=%s AND estado_asignacion='ACTIVA')""",
+                        (reservation_id,),
+                    )
                 return dict(row)
     except HTTPException:
         raise
