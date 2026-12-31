@@ -38,6 +38,17 @@ export default function App(){
   authApi.me().then(session=>{if(active)setAuthSession(session);}).catch(()=>{authApi.clearToken();if(active)setAuthSession(null);}).finally(()=>{if(active)setAuthLoading(false);});
   return ()=>{active=false;};
  },[apiMode]);
+ const visibleNav=useMemo(()=>{
+  const role=authSession?.selected_hotel.rol;
+  if(!apiMode||!role||role==='ADMIN_CADENA'||role==='ADMIN_HOTEL')return nav;
+  const allowed:Record<string,Section[]> = {
+   RECEPCION:['Dashboard','Reservas','Clientes','Huéspedes','Servicios'],
+   FINANZAS:['Dashboard','Reservas','Facturación'],
+   MANTENIMIENTO:['Dashboard','Mantenimiento'],
+  };
+  return nav.filter(item=>(allowed[role]||['Dashboard']).includes(item.label));
+ },[apiMode,authSession?.selected_hotel.rol]);
+ useEffect(()=>{if(!visibleNav.some(item=>item.label===section))setSection('Dashboard');},[visibleNav,section]);
  const filtered=useMemo(()=>reservations.filter(r=>(hotelFilter==='Todos'||r.hotel===hotelFilter)&&[r.id,r.guest,r.hotel].join(' ').toLowerCase().includes(query.toLowerCase())),[reservations,hotelFilter,query]);
  const occupied=hotels.reduce((n,h)=>n+Math.round(h.rooms*h.occupancy/100),0), rooms=hotels.reduce((n,h)=>n+h.rooms,0);
  const revenue=reservations.filter(r=>!['Cancelada','Pendiente'].includes(r.status)).reduce((n,r)=>n+r.amount,0);
@@ -51,7 +62,7 @@ export default function App(){
  return <div className="shell">
   <aside className={menu?'sidebar open':'sidebar'}><div className="brand"><span className="brand-mark"><Building2 size={21}/></span><span>hotel<span className="brand-light">manager</span><small>HOSPITALITY PLATFORM</small></span><button className="icon-btn mobile-close" onClick={()=>setMenu(false)} aria-label="Cerrar menú"><X/></button></div>
    <div className="workspace"><span className="workspace-dot"/> {authSession?.selected_hotel.hotel || 'Cadena hotelera'} <ChevronDown size={15}/></div>
-   <div className="nav-caption">GENERAL</div><nav>{nav.map(item=><button key={item.label} className={section===item.label?'nav-item active':'nav-item'} onClick={()=>{setSection(item.label);setMenu(false)}}><item.icon size={18}/>{item.label}</button>)}</nav>
+   <div className="nav-caption">GENERAL</div><nav>{visibleNav.map(item=><button key={item.label} className={section===item.label?'nav-item active':'nav-item'} onClick={()=>{setSection(item.label);setMenu(false)}}><item.icon size={18}/>{item.label}</button>)}</nav>
    <div className="sidebar-bottom"><div className="help-card"><span>¿Necesitas ayuda?</span><small>Consulta la guía de operaciones.</small></div><div className="user"><div className="avatar">{authSession?.user.nombre.split(/\s+/).map(part=>part[0]).slice(0,2).join('').toUpperCase() || 'JA'}</div><div><b>{authSession?.user.nombre || 'Administrador'}</b><small>{authSession?.selected_hotel.rol || 'Gestión de cadena'}</small></div><ChevronDown size={15}/></div></div>
   </aside>
   {menu&&<button className="scrim" onClick={()=>setMenu(false)} aria-label="Cerrar navegación"/>}
