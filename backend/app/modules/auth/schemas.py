@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class StrictModel(BaseModel):
@@ -6,7 +6,15 @@ class StrictModel(BaseModel):
 
 
 class LoginInput(StrictModel):
-    email: EmailStr
+    email: str = Field(min_length=5, max_length=254)
+
+    @field_validator('email')
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        value = value.strip().lower()
+        if '@' not in value or '.' not in value.rsplit('@', 1)[-1]:
+            raise ValueError('Debe indicar un correo electrónico válido.')
+        return value
     password: str = Field(min_length=1, max_length=256)
 
 
