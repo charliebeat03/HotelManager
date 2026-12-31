@@ -4,7 +4,8 @@ import time
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -84,6 +85,42 @@ async def structured_request_log(request: Request, call_next):
     return response
 
 
+@app.exception_handler(HTTPException)
+async def http_exception_handler(request: Request, exc: HTTPException):
+    message = exc.detail if isinstance(exc.detail, str) else "La solicitud no pudo completarse."
+    return JSONResponse(
+        status_code=exc.status_code,
+        headers=exc.headers,
+        content={
+            "detail": message,
+            "error": {"code": "HTTP_ERROR", "message": message},
+        },
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_exception_handler(request: Request, exc: RequestValidationError):
+    fields = [
+        {
+            "field": ".".join(str(part) for part in error.get("loc", ())),
+            "message": error.get("msg", "Valor inválido"),
+            "type": error.get("type", "value_error"),
+        }
+        for error in exc.errors()
+    ]
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": "Los datos enviados no son válidos.",
+            "error": {
+                "code": "VALIDATION_ERROR",
+                "message": "Los datos enviados no son válidos.",
+                "fields": fields,
+            },
+        },
+    )
+
+
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception):
     # Never log exception text/traceback: psycopg errors can contain SQL values
@@ -98,7 +135,10 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     )
     return JSONResponse(
         status_code=500,
-        content={"detail": "Error interno del servidor. Consulte el registro técnico."},
+        content={
+            "detail": "Error interno del servidor.",
+            "error": {"code": "INTERNAL_ERROR", "message": "Error interno del servidor."},
+        },
     )
 
 
