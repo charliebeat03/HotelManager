@@ -159,6 +159,11 @@ DECLARE
     v_pagado numeric(14,2);
     v_aplicado numeric(14,2);
 BEGIN
+    IF TG_OP = 'DELETE' THEN
+        RAISE EXCEPTION 'Los pagos son registros históricos y no se pueden eliminar'
+            USING ERRCODE = 'check_violation';
+    END IF;
+
     IF TG_OP = 'UPDATE' THEN
         IF OLD.estado = 'ANULADO' THEN
             RAISE EXCEPTION 'Un pago anulado es inmutable'
@@ -243,7 +248,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_pago_validar ON pago;
 CREATE TRIGGER trg_pago_validar
-BEFORE INSERT OR UPDATE ON pago
+BEFORE INSERT OR UPDATE OR DELETE ON pago
 FOR EACH ROW EXECUTE FUNCTION fn_pago_validar();
 
 COMMENT ON COLUMN factura.id_factura_rectificada IS
