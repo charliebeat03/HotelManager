@@ -17,12 +17,12 @@ Consulta backend/README.md. En desarrollo el backend crea e inicializa automáti
 ## División del equipo
 
 - Responsable principal: infraestructura API, módulos 1 y 2, integración y módulos 4 y 5.
-- Compañero backend: módulos 3 (Empleados y organización) y 6 (Instalaciones, equipamiento y mantenimiento).
+- Nelson (compañero backend): entregó módulos 3 (Empleados y organización) y 6 (Instalaciones, equipamiento y mantenimiento), integrados mediante PR #7.
 - Compañero frontend: interfaz y consumo del contrato publicado en docs/CONTRATO_API_FRONTEND.md.
 
 ## Estado de ejecución
 
-Etapa 1 está integrada. Etapa 2 está implementada en PR #8, a la espera de integración final; PR #7 de Nelson ya está integrado. Tras fusionar PR #8, la siguiente etapa será Etapa 3 (Fases 8–11). Las pruebas visuales locales se realizarán en la PC del responsable durante la Fase 13.
+Etapas 1 y 2 están integradas en main. CI post-merge de Etapa 2 aprobó backend (153 pruebas, 117 operaciones OpenAPI) y frontend (typecheck, 5 Vitest, build). La siguiente etapa es Etapa 3 (Fases 8–11). Las pruebas visuales locales se realizarán en la PC del responsable durante la Fase 13.
 
 ## Documentación principal
 
