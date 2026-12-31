@@ -1,6 +1,6 @@
 # Contrato inicial de integración frontend
 
-**Estado: provisional.** Este contrato describe las rutas implementadas en el código actual, pero todavía debe cotejarse con el SQL original ejecutado en PostgreSQL y con pruebas reales. No asumir que las restricciones de disponibilidad están verificadas.
+**Estado: inicial, contrastado con los routers y OpenAPI.** El inventario de las 13 operaciones HTTP actuales está en `docs/API_INVENTARIO.md`. Los contratos de cada módulo siguen siendo parciales hasta completar las operaciones restantes y pruebas de aceptación.
 
 ## Configuración
 
@@ -179,4 +179,4 @@ La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_regi
 - Precio/IDs inválidos o rango invertido: 422.
 - Conflicto de integridad o vigencias solapadas: 409.
 - La creación es transaccional; PostgreSQL aplica la restricción `ex_tah_sin_solape`.
-- Esta implementación se encuentra en una rama de integración y requiere CI PostgreSQL aprobada antes de fusionarse.
+- Esta implementación está integrada en `main` mediante PR #4 y su CI PostgreSQL terminó en success (run 50831817760).
