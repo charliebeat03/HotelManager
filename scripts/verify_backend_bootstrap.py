@@ -54,7 +54,7 @@ def main() -> None:
                 """
             ).fetchone()
         assert result["tables"] == 36, result
-        assert result["columns"] == 206, result
+        assert result["columns"] == 207, result  # 206 reference columns + id_factura_rectificada migration column
         assert result["views"] == 4, result
         assert result["hotels"] > 0, "The first-run bootstrap must load fictitious seed data"
         assert result["migrations"] == 1, result
