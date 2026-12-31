@@ -110,9 +110,9 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 - El plan maestro está disponible en `docs/PLAN_MAESTRO_FINALIZACION.md`.
 
 
-## Etapa 1 en desarrollo — actualización 2026-12-31
+## Etapa 1 completada e integrada — actualización 2026-12-31
 
-- Se creó la rama de trabajo `stage/01-foundation` desde `main`; no se escribieron cambios directamente en main.
+- Se creó la rama `stage/01-foundation` desde `main`; PR #6 fue fusionado mediante squash en `main`. Commit integrado: `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`.
 - Se añadieron tres skills locales: `hotelmanager-domain-rules`, `hotelmanager-validation-engineer` y `hotelmanager-local-runtime-engineer`. Se enlazaron a AGENTS, perfiles, prompts y validador de CI. El pack pasa de 8 a 11 skills.
 - Se creó `docs/API_INVENTARIO.md` con 13 operaciones HTTP reales y `scripts/validate_api_inventory.py` para comparar OpenAPI con el inventario.
 - Se aprobaron PD-01 a PD-08 por delegación expresa. Registro: `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`; el índice `docs/DECISIONES_PENDIENTES.md` refleja que están resueltas.
@@ -120,5 +120,5 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 - Se implementó `backend/app/core/database_bootstrap.py`: en desarrollo/test crea la BD ausente, restaura y verifica los seis SHA-256, aplica esquema y seed solo a esa BD recién creada; usa identificador SQL seguro y advisory lock; nunca toca una BD existente. En producción se exige `AUTO_CREATE_DATABASE=false`.
 - Se conectó el bootstrap al lifespan, se parametrizó el pool y se validaron settings/CORS.
 - Se añadió logging JSON de solicitudes y errores 500 genéricos sin registrar cuerpos, query strings, SQL ni valores personales.
-- Se añadieron pruebas de configuración/bootstrap y un smoke test PostgreSQL de primer arranque e idempotencia. CI confirmó el conjunto completo en PostgreSQL 16 (run 52891725142): skills, OpenAPI, restauración SHA-256, bootstrap de BD inexistente, seed, esquema, consultas, restricciones y 57 pruebas Python terminaron en success. Frontend checks (run 52891725105) también terminaron en success con typecheck, Vitest y build.
+- Se añadieron pruebas de configuración/bootstrap y un smoke test PostgreSQL de primer arranque e idempotencia. CI del último SHA antes del merge confirmó el conjunto completo en PostgreSQL 16 (run 52892136405): skills, OpenAPI, restauración SHA-256, bootstrap de BD inexistente, seed, esquema, consultas, restricciones y 57 pruebas Python terminaron en success. Frontend checks (run 52892136383) también terminaron en success con typecheck, Vitest y build.
 - No se ha ejecutado PostgreSQL local en una PC ni pruebas visuales de frontend. Eso permanece en Fase 13.
