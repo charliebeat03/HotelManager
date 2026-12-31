@@ -72,6 +72,14 @@ HTTP 201 devuelve el encabezado de la reserva; HTTP 409 se usa para conflictos d
 - Los nombres de campos siguen el esquema SQL esperado (snake_case), sujeto a cotejo con la fuente real.
 
 
+## Formato de errores
+
+Todas las respuestas de error conservan la clave superior `detail` para compatibilidad con el cliente actual e incluyen un objeto `error`:
+
+- HTTP de negocio (404/409 y otros): `error.code = HTTP_ERROR`, con mensaje seguro.
+- Validación de parámetros/payload (422): `error.code = VALIDATION_ERROR` y `error.fields[]` con `field`, `message` y `type`. Nunca se devuelve el valor enviado por el usuario.
+- Error inesperado (500): `error.code = INTERNAL_ERROR`; mensaje genérico. SQL, stack trace, credenciales y datos personales no se envían al cliente ni se escriben en logs.
+
 ## Clientes y personas (módulo 2, implementación inicial)
 
 Estos endpoints se implementaron usando las tablas verificadas `cliente`, `persona` y `empresa`. El contrato usa modelos de respuesta Pydantic tipados y la suite PostgreSQL incluye creación, búsqueda, detalle, duplicados y rollback.
