@@ -33,3 +33,24 @@ def test_config_rejects_invalid_pool_bounds():
 def test_config_rejects_non_positive_pool_timeout():
     with pytest.raises(ValidationError):
         Settings(_env_file=None, db_pool_timeout_seconds=0)
+
+
+def test_cors_preflight_allows_only_configured_frontend_origin(api_client):
+    allowed = api_client.options(
+        "/api/v1/health",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert allowed.status_code == 200
+    assert allowed.headers.get("access-control-allow-origin") == "http://localhost:5173"
+
+    denied = api_client.options(
+        "/api/v1/health",
+        headers={
+            "Origin": "https://untrusted.example",
+            "Access-Control-Request-Method": "GET",
+        },
+    )
+    assert "access-control-allow-origin" not in denied.headers
