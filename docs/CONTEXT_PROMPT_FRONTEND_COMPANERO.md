@@ -13,7 +13,7 @@ Repositorio oficial: https://github.com/charliebeat03/HotelManager
 Lee primero `AGENTS.md` y después carga/lee estas skills del repositorio:
 
 - `.agents/skills/hotelmanager-project-lead/SKILL.md` para la coordinación y las reglas de integración.
-- `.agents/skills/hotelmanager-frontend-engineer/SKILL.md` para arquitectura e implementación web.
+- `.agents/skills/hotelmanager-frontend-engineer, hotelmanager-validation-engineer/SKILL.md` para arquitectura e implementación web.
 - `.agents/skills/hotelmanager-ui-ux-designer/SKILL.md` para navegación, paneles, responsive y accesibilidad.
 - `.agents/skills/hotelmanager-qa-engineer/SKILL.md` para pruebas y criterios de aceptación.
 - `.agents/skills/hotelmanager-documentation-engineer/SKILL.md` para registrar el trabajo y el siguiente paso.
