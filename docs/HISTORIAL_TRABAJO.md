@@ -424,3 +424,16 @@ Añadir al inicio una sección nueva con:
 - Integrar PR #8 en main y verificar CI post-merge.
 - Iniciar Etapa 3: facturación/pagos, UI de mantenimiento, rediseño UX integral y seguridad multi-hotel.
 - Mantener dashboard marcado como demo hasta conectar métricas reales.
+
+
+## Cierre de Etapa 2 integrado en main — 2026-12-31
+
+- PR #8 se fusionó mediante squash en main: https://github.com/charliebeat03/HotelManager/pull/8
+- Commit principal: bc0590e2210def1f9695a866f01c36026cac64db — feat(stage-2): completar módulos operativos y frontend.
+- PR #7 de Nelson ya estaba integrado en main: merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3.
+- CI post-merge sobre el SHA principal:
+  - Backend PostgreSQL 16, run 52979915908: **153 passed**.
+  - Validador OpenAPI: **117 operaciones** coinciden con el inventario.
+  - Frontend checks, run 52979915746: typecheck, **5 pruebas Vitest** y build en success.
+- La documentación de continuidad y estado se actualizó para reflejar Etapa 2 cerrada y Etapa 3 como siguiente.
+- Límites vigentes: facturación/pagos (Fase 8), UI completa de mantenimiento (Fase 9/10), rediseño UX integral y seguridad multi-hotel (Fase 10/11). Pruebas visuales locales quedan en Fase 13.
