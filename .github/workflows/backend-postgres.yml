@@ -62,7 +62,16 @@ jobs:
       - name: Restore exact SQL source files
         run: python database/restore_reference.py --output-dir database/source/restored
 
-      - name: Apply schema
+      - name: Verify first-run database bootstrap on an absent database
+        working-directory: backend
+        env:
+          DATABASE_URL: postgresql://hotelmanager:hotelmanager_test@localhost:5432/hotelmanager_bootstrap_test
+          DATABASE_ADMIN_DB: postgres
+          AUTO_CREATE_DATABASE: "true"
+          APP_ENV: test
+        run: PYTHONPATH=. python ../scripts/verify_backend_bootstrap.py
+
+      - name: Apply schema to the main integration-test database
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/hotelmanager.sql
 
       - name: Load test data
