@@ -200,6 +200,6 @@ CI PostgreSQL run 52892136405 terminó en success con 57 pruebas Python; Fronten
 
 - PR #7 de Nelson está fusionado en main (merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3). Sus módulos de empleados y mantenimiento ya están en el router central.
 - PR #8 contiene la finalización de módulos 1, 2 y 4, las pantallas operativas, los contratos API y documentación de Etapa 2. No considerar Etapa 2 cerrada hasta fusionar PR #8.
-- Verificación final en la rama de Etapa 2: backend PostgreSQL 16, 152 pruebas aprobadas y 117 operaciones OpenAPI; frontend typecheck, 5 pruebas Vitest y build aprobados.
+- Verificación final en la rama de Etapa 2: backend PostgreSQL 16, 153 pruebas aprobadas y 117 operaciones OpenAPI; frontend typecheck, 5 pruebas Vitest y build aprobados.
 - Próxima etapa: Fases 8–11. No crear servicios cloud ni Supabase.
 - Pendiente manual: pruebas visuales/funcionales en PC durante Fase 13.
