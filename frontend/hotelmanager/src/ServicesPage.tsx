@@ -1,14 +1,14 @@
 import { useEffect,useState } from 'react';
 import { Plus,RefreshCw,Package,ClipboardList } from 'lucide-react';
-import { ApiError,hotelApi,reservationApi,serviceApi,type ApiHotel,type ApiReservation,type ApiService,type ApiServiceCategory,type ApiHotelService,type ApiServiceRequest } from './api';
+import { ApiError,hotelApi,reservationApi,serviceApi,type ApiHotel,type ApiReservation,type ApiService,type ApiServiceCategory,type ApiHotelService,type ApiServiceRequest,type ApiServiceRate,type ApiCurrency } from './api';
 
 export default function ServicesPage(){
  const [hotels,setHotels]=useState<ApiHotel[]>([]);const [hotelId,setHotelId]=useState('');
  const [categories,setCategories]=useState<ApiServiceCategory[]>([]);const [services,setServices]=useState<ApiService[]>([]);
- const [offers,setOffers]=useState<ApiHotelService[]>([]);const [requests,setRequests]=useState<ApiServiceRequest[]>([]);const [reservations,setReservations]=useState<ApiReservation[]>([]);
+ const [offers,setOffers]=useState<ApiHotelService[]>([]);const [rates,setRates]=useState<ApiServiceRate[]>([]);const [currencies,setCurrencies]=useState<ApiCurrency[]>([]);const [requests,setRequests]=useState<ApiServiceRequest[]>([]);const [reservations,setReservations]=useState<ApiReservation[]>([]);
  const [tab,setTab]=useState<'catalog'|'offers'|'requests'>('catalog');
  const [categoryName,setCategoryName]=useState('');const [serviceName,setServiceName]=useState('');const [categoryId,setCategoryId]=useState('');
- const [offerId,setOfferId]=useState('');const [rateService,setRateService]=useState('');const [currencyId,setCurrencyId]=useState('1');
+ const [offerId,setOfferId]=useState('');const [rateService,setRateService]=useState('');const [currencyId,setCurrencyId]=useState('');
  const [unit,setUnit]=useState('UNIDAD');const [price,setPrice]=useState('0.00');const [rateStart,setRateStart]=useState(new Date().toISOString().slice(0,10));
  const [reservationId,setReservationId]=useState('');const [requestService,setRequestService]=useState('');const [quantity,setQuantity]=useState('1');const [notes,setNotes]=useState('');
  const [loading,setLoading]=useState(false);const [saving,setSaving]=useState(false);const [error,setError]=useState('');
@@ -57,9 +57,9 @@ export default function ServicesPage(){
     </form>
     <h3>Oferta del hotel</h3><div className="table-wrap"><table><thead><tr><th>Servicio</th><th>Estado</th><th>Acción</th></tr></thead><tbody>{offers.map(o=><tr key={o.id_servicio}><td>{o.servicio}</td><td><span className={o.activo?'status good':'status muted'}>{o.activo?'Activo':'Inactivo'}</span></td><td><button className="text-btn" disabled={saving} onClick={()=>void mutate(()=>serviceApi.updateOffer(Number(hotelId),o.id_servicio,{activo:!o.activo}))}>{o.activo?'Desactivar':'Activar'}</button></td></tr>)}</tbody></table></div>
     <form className="inline-editor" onSubmit={e=>{e.preventDefault();void mutate(()=>serviceApi.createRate(Number(hotelId),{id_servicio:Number(rateService),id_moneda:Number(currencyId),unidad_cobro:unit,precio:price,fecha_inicio:rateStart}))}}>
-     <h3>Nueva tarifa de servicio</h3><div className="form-row"><label>Servicio<select value={rateService} onChange={e=>setRateService(e.target.value)}>{services.map(s=><option key={s.id_servicio} value={s.id_servicio}>{s.nombre}</option>)}</select></label><label>Moneda (ID)<input type="number" min="1" required value={currencyId} onChange={e=>setCurrencyId(e.target.value)}/></label></div>
+     <h3>Nueva tarifa de servicio</h3><div className="form-row"><label>Servicio<select value={rateService} onChange={e=>setRateService(e.target.value)}>{services.map(s=><option key={s.id_servicio} value={s.id_servicio}>{s.nombre}</option>)}</select></label><label>Moneda<select required value={currencyId} onChange={e=>setCurrencyId(e.target.value)}><option value="">Seleccionar</option>{currencies.map(c=><option key={c.id_moneda} value={c.id_moneda}>{c.codigo_iso} · {c.nombre}</option>)}</select></label></div>
      <div className="form-row"><label>Unidad<select value={unit} onChange={e=>setUnit(e.target.value)}>{['UNIDAD','HORA','PERSONA','KG','VIAJE','DIA'].map(x=><option key={x}>{x}</option>)}</select></label><label>Precio<input type="number" min="0" step="0.01" value={price} onChange={e=>setPrice(e.target.value)}/></label><label>Desde<input type="date" required value={rateStart} onChange={e=>setRateStart(e.target.value)}/></label></div>
-     <button className="secondary" disabled={saving||!services.length||!hotelId}><Plus size={14}/> Guardar tarifa</button>
+     <button className="secondary" disabled={saving||!services.length||!hotelId||!currencies.length}><Plus size={14}/> Guardar tarifa</button>
     </form>
    </>}
   </>}
