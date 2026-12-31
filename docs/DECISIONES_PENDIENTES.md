@@ -1,4 +1,4 @@
-# Registro de decisiones pendientes
+# Registro de decisiones de negocio (todas resueltas)
 
 **Estado: resueltas**
 
