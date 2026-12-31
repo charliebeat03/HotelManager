@@ -206,6 +206,8 @@ export const catalogApi = {
     request<void>(`/hotels/${hotelId}/currencies/${currencyId}`, { method: 'DELETE' }),
   roomRates: (hotelId: number, params: { id_tipo_habitacion?: number; id_moneda?: number; fecha?: string; limit?: number; offset?: number } = {}) =>
     request<ApiRoomRate[]>(`/hotels/${hotelId}/room-rates${query(params)}`),
+  createRoomRate: (hotelId: number, payload: { id_tipo_habitacion: number; id_moneda: number; precio_noche: string; fecha_inicio: string; fecha_fin?: string | null }) =>
+    request<ApiRoomRate>(`/hotels/${hotelId}/room-rates`, { method: 'POST', body: JSON.stringify(payload) }),
   updateRoomRate: (hotelId: number, rateId: number, payload: Partial<{ precio_noche: string; fecha_inicio: string; fecha_fin: string | null }>) =>
     request<ApiRoomRate>(`/hotels/${hotelId}/room-rates/${rateId}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   availability: (hotelId: number, params: { fecha_entrada: string; fecha_salida: string; huespedes?: number }) =>
