@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { ApiError, catalogApi, referenceApi, hotelApi, type ApiCity, type ApiHotelCategory, type ApiHotelDetail } from './api';
+import { ApiError, catalogApi, referenceApi, hotelApi, type ApiCity, type ApiHotelCategory } from './api';
 
 type FormValues = {
   nombre: string; id_ciudad: string; id_categoria_hotel: string; direccion: string;
