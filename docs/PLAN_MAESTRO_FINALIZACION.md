@@ -107,7 +107,7 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 **Responsable:** líder + perfil Database Engineer; apoyo de Nelson para sus tablas.
 
 1. Restaurar la referencia con `python database/restore_reference.py` y verificar hashes.
-2. Ejecutar el SQL, seed, consultas y pruebas negativas en PostgreSQL 16 local y en CI. No usar la base de datos de una demostración para pruebas destructivas.
+2. Ejecutar el SQL, seed, consultas y pruebas negativas en PostgreSQL 16 CI; documentar el procedimiento local para ejecutarlo en una BD desechable. La validación de la PC del responsable se reserva para la Fase 13. No usar una BD de demostración para pruebas destructivas.
 3. Mantener el SQL original de solo lectura. Crear una primera migración/versionado para cualquier cambio necesario, con identificador, descripción, precondiciones y rollback cuando sea seguro.
 4. Crear un comando o guía reproducible para crear una base vacía, aplicar referencia, aplicar migraciones y cargar seed.
 5. Separar datos de demostración de datos de producción; los seeds deben ser repetibles y no depender de IDs accidentales cuando sea posible.
@@ -120,18 +120,18 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 ## Fase 3. Endurecer infraestructura backend
 
-**Estado de ejecución:** configuración validada, CORS explícito, manejo seguro de 500, pool parametrizado y bootstrap integrado. Cierre sujeto a pruebas y CI.
+**Estado de ejecución:** configuración validada (incluye rechazo de credenciales locales predeterminadas en producción), CORS explícito, errores HTTP/422/500 normalizados, logs JSON sanitizados, pool con cierre probado, bootstrap integrado y paginación acotada en los listados iniciales. Cierre sujeto a CI.
 
 **Responsable:** líder + Backend Engineer + Security Engineer.
 
 1. Revisar `backend/app/core/config.py`, `backend/app/db.py`, `backend/app/main.py` y `backend/app/api/v1/router.py`.
 2. Separar configuración de desarrollo, pruebas y entrega local; validar variables obligatorias al arrancar y evitar valores secretos por defecto.
 3. Configurar CORS con orígenes explícitos para desarrollo local; evitar comodines junto a credenciales.
-4. Unificar el formato de errores y registrar excepciones inesperadas sin filtrar SQL, credenciales ni datos personales.
+4. Unificar el formato de errores 4xx/422/500 y registrar excepciones inesperadas sin filtrar SQL, credenciales ni datos personales.
 5. Añadir logging estructurado y niveles configurables; excluir documentos de identidad, emails, teléfonos, tokens y datos financieros sensibles.
 6. Revisar ciclo de vida del pool psycopg: apertura, cierre, fallo de conexión, límites y recuperación.
-7. Homogeneizar paginación, filtros, ordenación y límites máximos en todos los listados.
-8. Añadir pruebas unitarias de configuración, errores, CORS permitido/denegado y cierre del pool.
+7. Homogeneizar paginación, filtros, ordenación determinista y límites máximos en todos los listados existentes.
+8. Añadir pruebas unitarias de configuración, errores, CORS permitido/denegado y cierre del pool (incluido fallo al abrir).
 9. Mantener OpenAPI como contrato verificable, no como documentación manual desconectada del código.
 
 **Criterio de salida:** arranque y apagado previsibles; errores uniformes; configuración local documentada; suite backend verde en CI.
