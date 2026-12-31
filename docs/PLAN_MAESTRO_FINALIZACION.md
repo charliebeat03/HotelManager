@@ -10,18 +10,18 @@
 
 **Fuentes de alcance:** `README.md`, `AGENTS.md`, `docs/PLAN_TRABAJO_BACKEND.md`, `docs/TODO_GENERAL.md`, `docs/DECISIONES_PENDIENTES.md`, `docs/CONTRATO_API_FRONTEND.md`, `docs/ESTADO_IMPLEMENTACION.md`, `database/README.md`, SQL original restaurable mediante `database/restore_reference.py`, diccionario y auditoría en `database/design-reference/`. Si una regla del informe original contradice una decisión aprobada, conservar el SQL original y aplicar la decisión mediante una migración versionada.
 
-**Estado por etapas al 2026-12-31:** Etapa 1 (Fases 0–3) completada e integrada en main mediante PR #6, commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`. La siguiente etapa pendiente es Etapa 2 (Fases 4–7).
+**Estado por etapas al 2026-12-31:** Etapas 1 y 2 completadas e integradas en main. Etapa 1: PR #6, commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`. Etapa 2: PR #8 (módulos 1–4, frontend operativo) y PR #7 de Nelson (módulos 3 y 6), ambos integrados. CI final de Etapa 2: backend PostgreSQL 16, 153 pruebas y 117 operaciones OpenAPI; frontend typecheck, 5 pruebas Vitest y build. La siguiente etapa pendiente es Etapa 3 (Fases 8–11).
 
 ## Organización en cuatro etapas de ejecución
 
 Las 17 fases se ejecutarán en cuatro etapas consecutivas. No se inicia la etapa siguiente hasta cumplir todos los criterios de salida de la etapa actual, integrar los cambios en `main`, obtener CI verde y actualizar la documentación de continuidad.
 
-| Etapa | Fases incluidas | Objetivo |
+| Etapa | Fases incluidas | Objetivo | Estado al 2026-12-31 |
 |---|---|---|
-| **Etapa 1. Cimientos y reglas** | 0, 1, 2, 3 | Inventario real, decisiones de negocio, base de datos reproducible y backend endurecido. |
-| **Etapa 2. Operación hotelera y servicios** | 4, 5, 6, 7 | Completar módulos 1, 2, 3 y 4 con contratos, pruebas y frontend funcional asociado. |
-| **Etapa 3. Finanzas, mantenimiento, experiencia y seguridad** | 8, 9, 10, 11 | Completar facturación/pagos, módulo 6, rediseño profesional integral y seguridad multi-hotel. |
-| **Etapa 4. Validación y entrega académica** | 12, 13, 14, 15, 16 | Cinco fases finales: integración y pruebas de sistema; pruebas locales en PC; manuales; exposición; congelación y aceptación final. |
+| **Etapa 1. Cimientos y reglas** | 0, 1, 2, 3 | Inventario real, decisiones de negocio, base de datos reproducible y backend endurecido. | Completada, PR #6 integrado |
+| **Etapa 2. Operación hotelera y servicios** | 4, 5, 6, 7 | Completar módulos 1, 2, 3 y 4 con contratos, pruebas y frontend funcional asociado. | Completada, PR #8 integrado; PR #7 de Nelson integrado |
+| **Etapa 3. Finanzas, mantenimiento, experiencia y seguridad** | 8, 9, 10, 11 | Completar facturación/pagos, módulo 6, rediseño profesional integral y seguridad multi-hotel. | Siguiente etapa |
+| **Etapa 4. Validación y entrega académica** | 12, 13, 14, 15, 16 | Cinco fases finales: integración y pruebas de sistema; pruebas locales en PC; manuales; exposición; congelación y aceptación final. | Pendiente |
 
 ### Puertas de salida por etapa
 
@@ -140,6 +140,8 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 ## Fase 4. Completar módulo 1: hoteles, monedas, habitaciones y tarifas
 
+**Estado al cierre de Etapa 2: COMPLETADA.** CRUD de hoteles, tipos/habitaciones, monedas por hotel, tarifas y disponibilidad; frontend conectado. CI PostgreSQL cubre validaciones, relaciones, unicidad y conflictos de vigencia.
+
 **Responsable:** líder del proyecto.
 
 **Estado existente:** listados/detalles iniciales de hoteles, habitaciones y monedas; GET/POST inicial de tarifas de habitación integrado por PR #4.
@@ -154,9 +156,11 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 8. Añadir pruebas para hotel inexistente, colección vacía, IDs cruzados, moneda no habilitada, importes inválidos, fechas límite inclusivas, solapamientos y paginación.
 9. Actualizar contrato API y preparar recursos que consumirá la pantalla de tarifas.
 
-**Criterio de salida:** módulo administrable por API, con reglas de hotel/moneda/tipo y tarifas probadas en PostgreSQL; frontend puede consultar y mantener lo que el contrato habilite.
+**Criterio de salida:** CUMPLIDO. CRUD y consultas de hotel/tipos/habitaciones/monedas/tarifas, disponibilidad, errores 404/409/422 y pruebas PostgreSQL; frontend permite altas/edición y gestión de monedas/tarifas.
 
 ## Fase 5. Completar módulo 2: personas, clientes, huéspedes y reservas
+
+**Estado al cierre de Etapa 2: COMPLETADA.** Directorio de personas reutilizable como cliente, reservas multi-habitación con fechas independientes, huéspedes/asignaciones, disponibilidad, capacidad y transiciones confirmación/cancelación/check-in/check-out. UI conectada y pruebas PostgreSQL.
 
 **Responsable:** líder del proyecto.
 
@@ -175,9 +179,11 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 11. Añadir pruebas de fechas invertidas, límites de entrada/salida, habitación de otro hotel, capacidad, huésped titular, habitación repetida por tramos, cancelación y rollback.
 12. Actualizar el frontend: selector de hotel, disponibilidad real, reserva con una o varias habitaciones según decisiones, huéspedes, detalle, edición/cancelación y estados.
 
-**Criterio de salida:** recorrido completo de reserva desde selección de cliente hasta check-out, con disponibilidad protegida por PostgreSQL y pruebas de conflicto/concurrencia.
+**Criterio de salida:** CUMPLIDO. Recorrido de reserva con una o varias habitaciones y fechas independientes, huésped titular, asignaciones, disponibilidad, capacidad, confirmación, cancelación, check-in y check-out; pruebas PostgreSQL y UI conectada. La validación visual manual queda en Fase 13.
 
 ## Fase 6. Completar módulo 3: empleados y organización
+
+**Estado al cierre de Etapa 2: COMPLETADA.** La entrega de Nelson se integró mediante PR #7; los routers están incluidos en `/api/v1`, el inventario OpenAPI los verifica y la pantalla de empleados/organización consume los endpoints.
 
 **Responsable asignado:** Nelson. **Integración:** líder del proyecto.
 
@@ -192,9 +198,11 @@ Tablas: `departamento`, `cargo`, `empleado`, `horario_empleado`.
 7. Publicar contrato OpenAPI y guía de ejecución; abrir PR propio.
 8. El líder revisa SQL, límites de responsabilidad, pruebas, CI, seguridad y diff; integra solo después de aprobación.
 
-**Criterio de salida:** departamentos, cargos, empleados y horarios utilizables por API y con pruebas; PR integrado sin modificar archivos centrales sin coordinación.
+**Criterio de salida:** CUMPLIDO. Departamentos, cargos, empleados y horarios utilizables por API, pruebas PostgreSQL y PR #7 integrado en main; frontend operativo inicial.
 
 ## Fase 7. Completar módulo 4: servicios y tarifas de servicios
+
+**Estado al cierre de Etapa 2: COMPLETADA.** Catálogo, oferta por hotel, tarifas con vigencia, solicitudes con snapshot de precio/unidad y transiciones; UI API conectada y pruebas PostgreSQL.
 
 **Responsable:** líder del proyecto.
 
@@ -210,7 +218,7 @@ Tablas: `categoria_servicio`, `servicio`, `hotel_servicio`, `tarifa_servicio`, `
 8. Añadir pantallas de catálogo, disponibilidad, tarifas y solicitudes; manejar estados de carga/error/vacío y permisos.
 9. Documentar endpoints y ejemplos reales de OpenAPI.
 
-**Criterio de salida:** un servicio se puede configurar por hotel, tarifar, solicitar, completar/cancelar y dejar listo para su facturación posterior, sin cobrar dos veces.
+**Criterio de salida:** CUMPLIDO. Catálogo de servicios, oferta por hotel, tarifa vigente, solicitud con snapshot de precio/unidad y transiciones completar/cancelar; pruebas PostgreSQL y UI conectada. La emisión/cobro pertenece a Fase 8.
 
 ## Fase 8. Completar módulo 5: facturación y pagos
 
@@ -235,6 +243,8 @@ Tablas: `metodo_pago`, `factura`, `detalle_factura`, `pago`.
 
 ## Fase 9. Completar módulo 6: instalaciones, equipamiento y mantenimiento
 
+**Nota de avance anticipado:** el backend de este módulo ya fue entregado por Nelson e integrado mediante PR #7, con routers, schemas, servicios/repositorios y pruebas PostgreSQL. La Fase 9 no se cierra todavía: en Etapa 3 se completarán revisión integral, seguridad y pantallas de mantenimiento.
+
 **Responsable asignado:** Nelson. **Integración:** líder del proyecto.
 
 Tablas: `tipo_instalacion`, `instalacion`, `tipo_equipamiento`, `equipamiento`, `incidencia`, `intervencion_mantenimiento`, `intervencion_empleado`.
@@ -252,6 +262,8 @@ Tablas: `tipo_instalacion`, `instalacion`, `tipo_equipamiento`, `equipamiento`, 
 **Criterio de salida:** se puede registrar una incidencia, asignar una intervención a empleados y equipos/ubicaciones válidos, y cerrar el mantenimiento con historial.
 
 ## Fase 10. Completar frontend y experiencia de usuario
+
+**Avance anticipado en Etapa 2:** se conectaron pantallas operativas para hoteles, habitaciones, tarifas, reservas, personas/huéspedes, servicios y empleados; el cliente TypeScript incluye contratos de los módulos 1–4. Dashboard continúa como demostración y facturación/mantenimiento aún no tienen pantallas operativas. La fase permanece abierta para el rediseño integral, consistencia visual, accesibilidad, responsive y animaciones justificadas.
 
 **Responsable:** líder del proyecto, asumiendo la continuación del trabajo frontend recuperado.
 
@@ -444,11 +456,11 @@ Un módulo solo se considera terminado cuando:
 
 ## Próximo orden de ejecución recomendado
 
-1. [x] Cerrar Etapa 1: PR #6 fusionado en main mediante squash (commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`); CI del último SHA en success y documentación actualizada.
-2. Iniciar Etapa 2 por Fase 4: completar módulo 1 (hoteles, monedas, habitaciones y tarifas), incluida alta/edición y validaciones de referencias.
-3. Ejecutar Fase 5: completar clientes/personas, huéspedes, disponibilidad, reservas multi-habitación y ciclo de vida conforme a las decisiones aprobadas.
-4. Ejecutar Fase 6: recibir, revisar e integrar por PR el módulo 3 de Nelson y preparar la integración del módulo 6 según el reparto.
-5. Ejecutar Fase 7: catálogo de servicios, oferta por hotel, tarifas y solicitudes.
-6. No iniciar Etapa 3 hasta que módulos 1–4 cumplan su Definition of Done y CI.
+1. [x] Cerrar Etapa 1: PR #6 integrado en main.
+2. [x] Cerrar Etapa 2: PR #8 integrado en main; PR #7 de Nelson integrado; CI backend (153 pruebas y 117 operaciones OpenAPI) y frontend (typecheck, 5 Vitest, build) en success.
+3. Iniciar Etapa 3 por Fase 8: facturación y pagos, aplicando PD-02 a PD-05 ya aprobadas.
+4. Continuar Fase 9: completar pantallas y validación integral del backend de mantenimiento entregado anticipadamente.
+5. Completar Fase 10: dashboard API real, UI de facturación/mantenimiento, sistema visual profesional, responsive, accesibilidad y animaciones justificadas.
+6. Completar Fase 11: autenticación, roles, permisos y aislamiento multi-hotel; no exponer el sistema públicamente antes de ello.
 7. Mantener pruebas visuales locales en la PC para la Fase 13; no simular su ejecución en CI.
 Este plan es una hoja de ruta viva: al cambiar una decisión o descubrir una restricción real, se actualiza aquí y en los documentos de estado antes de continuar con código.

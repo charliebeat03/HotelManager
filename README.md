@@ -4,12 +4,12 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 
 ## Estado actual
 
-- Base de datos de referencia: fuente SQL original preservada en `database/source/` (36 tablas, 206 atributos, 56 FK, 8 funciones/triggers y 4 vistas, según el diseño). El SQL se ejecutó en PostgreSQL 16 en GitHub Actions junto con datos, consultas y pruebas negativas.
-- Backend: FastAPI + psycopg 3, con endpoints validados para salud, hoteles, habitaciones, monedas, reservas y alta/listado/búsqueda/detalle inicial de clientes persona y empresa; incluye transacciones y pruebas de concurrencia de reservas.
-- API versionada en /api/v1; documentación interactiva en /docs.
-- CI validó esquema, datos, consultas y pruebas negativas; 36 pruebas Python pasaron en la ejecución registrada. La API incluye alta/listado/búsqueda/detalle inicial de clientes persona y empresa. No hay autenticación/autorización. No desplegar públicamente.
-- La entrega frontend inicial de Jorge fue recuperada selectivamente y fusionada mediante PR #5; la API inicial de tarifas de habitaciones se integró mediante PR #4. La rama original de frontend se conserva como referencia y no se fusionó directamente por su historial divergente.
-
+- **Etapa 1 (Fases 0–3):** completada e integrada en main mediante PR #6.
+- **Etapa 2 (Fases 4–7):** módulos 1–4 implementados en PR #8, pendiente de integración final. PR #7 de Nelson ya está integrado en main.
+- **Base de datos:** SQL de referencia preservado; CI PostgreSQL 16 ejecuta esquema, seed, consultas y pruebas negativas.
+- **Backend de Etapa 2:** 153 pruebas PostgreSQL aprobadas; inventario OpenAPI de 117 operaciones validado.
+- **Frontend de Etapa 2:** pantallas API de hoteles, habitaciones, tarifas, reservas, personas/huéspedes, servicios y empleados. Typecheck, 5 pruebas Vitest y build aprobados.
+- **Pendiente:** facturación/pagos, UI de mantenimiento, rediseño UX integral, autenticación/roles/aislamiento y pruebas visuales locales. No desplegar públicamente hasta completar seguridad.
 ## Puesta en marcha
 
 Consulta backend/README.md. En desarrollo el backend crea e inicializa automáticamente la base PostgreSQL solo si no existe; nunca reinicializa una base existente. No requiere Supabase ni servicios cloud. La restauración manual de referencia se documenta en database/README.md.
@@ -22,7 +22,7 @@ Consulta backend/README.md. En desarrollo el backend crea e inicializa automáti
 
 ## Estado de ejecución
 
-Etapa 1 (Fases 0–3) completada e integrada en `main` mediante PR #6. La siguiente etapa aborda los módulos operativos 1–4. Las pruebas visuales locales se realizarán en la PC del responsable durante la Fase 13.
+Etapa 1 está integrada. Etapa 2 está implementada en PR #8, a la espera de integración final; PR #7 de Nelson ya está integrado. Tras fusionar PR #8, la siguiente etapa será Etapa 3 (Fases 8–11). Las pruebas visuales locales se realizarán en la PC del responsable durante la Fase 13.
 
 ## Documentación principal
 

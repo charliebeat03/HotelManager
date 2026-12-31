@@ -17,7 +17,7 @@
 - Módulo 1: hoteles, monedas, habitaciones y tarifas (lecturas iniciales de hoteles, habitaciones y monedas).
 - Módulo 2: personas, clientes y reservas (lecturas iniciales de reservas y creación preliminar transaccional).
 - Integración, contratos API, revisión de migraciones y documentación global.
-- Próximos bloques: validar SQL y endpoints existentes, pruebas, completar personas/clientes y reservas, después módulos 4 y 5.
+- Etapa 2 implementada: módulos 1, 2 y 4 completados por el responsable; módulos 3 y 6 entregados por Nelson e integrados mediante PR #7. PR #8 agrupa integración final, frontend y documentación.
 
 ### Compañero backend: dos módulos reservados
 
@@ -33,7 +33,7 @@ Tablas: tipo_instalacion, instalacion, tipo_equipamiento, equipamiento, incidenc
 
 Responsabilidades: CRUD, ubicación exclusiva de equipamiento, registro de incidencias, intervenciones y asignación de empleados. Prefijo propuesto: /api/v1/facilities, /api/v1/equipment, /api/v1/incidents, /api/v1/maintenance-interventions.
 
-El compañero debe trabajar en archivos separados bajo backend/app/modules/employees/ y backend/app/modules/maintenance/ o en una rama propia. No debe modificar app/main.py, app/db.py, core/config.py, api/v1/router.py ni el SQL central sin coordinar. Integración por PR.
+Nelson entregó los módulos en su rama y PR #7, fusionado en main el 2026-12-31 (merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3). Los routers están integrados en api/v1/router.py; las pruebas PostgreSQL forman parte de CI. El backend del módulo 6 se entregó anticipadamente, aunque su UI corresponde a Fase 9/10.
 
 ### Compañero frontend
 
@@ -53,3 +53,13 @@ El compañero debe trabajar en archivos separados bajo backend/app/modules/emplo
 6. Aplicar las decisiones PD-01…PD-08 aprobadas y registradas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`; no inventar reglas nuevas.
 7. Los compañeros deben abrir Pull Requests; revisar antes de integrar.
 8. Actualizar docs/TODO_GENERAL.md, docs/HISTORIAL_TRABAJO.md y docs/CONTEXTO_CONTINUACION.md al cerrar iteraciones.
+
+
+## Estado de la división backend al cierre de Etapa 2 (2026-12-31)
+
+- Módulo 1 (hoteles, habitaciones, monedas y tarifas): completado por el responsable.
+- Módulo 2 (personas, clientes, huéspedes y reservas): completado por el responsable.
+- Módulo 3 (departamentos, cargos, empleados y horarios): entregado por Nelson e integrado mediante PR #7.
+- Módulo 4 (servicios, tarifas y solicitudes): completado por el responsable.
+- Módulo 6 (instalaciones, equipamiento y mantenimiento): backend entregado por Nelson e integrado mediante PR #7 antes de la Etapa 3; pantallas y validación integral permanecen en Fase 9/10.
+- Evidencia de Etapa 2: 153 pruebas backend PostgreSQL, 117 operaciones OpenAPI y frontend typecheck/5 Vitest/build.

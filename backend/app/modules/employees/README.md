@@ -4,8 +4,7 @@ Implementación del módulo 3 sobre las tablas `departamento`, `cargo`, `emplead
 `horario_empleado` del esquema original. Usa el pool compartido `app.db.pool`
 (`dict_row`), SQL parametrizado con `%s`, transacciones de psycopg 3 y FastAPI.
 
-No modifica `backend/app/main.py`, `backend/app/db.py`, `backend/app/core/config.py`,
-`backend/app/api/v1/router.py` ni el SQL central.
+La integración en `backend/app/api/v1/router.py` ya está realizada en la rama de Etapa 2; la infraestructura compartida y el SQL central se mantienen intactos.
 
 ## Estructura
 
@@ -119,20 +118,15 @@ Reglas ya garantizadas por PostgreSQL que el servicio no duplica: PK, FK, UNIQUE
 CHECK y `ON DELETE`; los errores de integridad no previstos se traducen a 409 con
 mensaje genérico.
 
-## Integración en el router central (tarea del responsable de main)
+## Integración en el router central (realizada)
 
-El archivo `backend/app/api/v1/router.py` no se modificó en esta rama. Para exponer
-el módulo bajo `/api/v1`, aplicar este cambio:
+El router central ya incluye el router del módulo. Las 20 operaciones se validan desde OpenAPI en CI:
 
-```python
-from app.modules.employees.router import router as employees_router
-
-api_router.include_router(employees_router)
-```
+`api_router.include_router(employees_router)`
 
 Los routers del módulo ya declaran sus prefijos (`/departments`, `/positions`,
 `/employees`, `/employee-schedules`) y etiquetas OpenAPI, por lo que no necesitan
-`prefix` ni `tags` adicionales. Tras integrarlo hay que actualizar también:
+`prefix` ni `tags` adicionales. La integración actualizó también:
 
 1. `scripts/validate_api_inventory.py`: añadir las 20 operaciones nuevas del módulo
    (`EXPECTED`).
@@ -140,9 +134,7 @@ Los routers del módulo ya declaran sus prefijos (`/departments`, `/positions`,
    actualizar el total de operaciones.
 3. `docs/CONTRATO_API_FRONTEND.md`: documentar los contratos de este README.
 
-Las pruebas de integración montan el router del módulo directamente en `app`
-(`app.include_router(employees_router, prefix="/api/v1")`) solo dentro del test,
-para no depender de la edición del router central.
+Las pruebas de integración ejercitan tanto el router central como las operaciones del módulo en PostgreSQL 16.
 
 ## Pruebas
 

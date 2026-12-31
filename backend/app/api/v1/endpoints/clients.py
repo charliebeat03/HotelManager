@@ -6,7 +6,7 @@ from psycopg import IntegrityError
 from ....db import pool
 from ....repositories.clients import get_client, list_clients
 from ....schemas.clients import ClientCreate, ClientCreated, ClientRead
-from ....services.clients import create_client
+from ....services.clients import create_client, link_existing_person_as_client
 
 router = APIRouter()
 
@@ -42,3 +42,15 @@ def post_client(payload: ClientCreate):
             status_code=409,
             detail="No se pudo crear el cliente: documento, identificador o referencia duplicada/no válida.",
         ) from exc
+
+
+@router.post("/from-person/{person_id}", status_code=201, response_model=ClientCreated)
+def create_client_from_person(person_id: int):
+    try:
+        with pool.connection() as conn:
+            client = link_existing_person_as_client(conn, person_id)
+    except IntegrityError as exc:
+        raise HTTPException(status_code=409, detail="La persona ya está vinculada a un cliente o existe un conflicto de integridad.") from exc
+    if client is None:
+        raise HTTPException(status_code=404, detail="Persona no encontrada")
+    return client

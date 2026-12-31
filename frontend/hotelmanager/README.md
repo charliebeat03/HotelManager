@@ -73,3 +73,18 @@ En modo API, el encabezado consulta `/health` y muestra el estado de disponibili
 ## Pruebas
 
 Ejecuta `npm test` para correr las pruebas unitarias del cliente API con Vitest. El workflow de GitHub Actions ejecuta `npm install`, `npm run typecheck`, `npm test` y `npm run build`.
+
+
+## Estado al cierre de Etapa 2
+
+El cliente API y las pantallas operativas se ampliaron para módulos 1–4:
+- Hoteles: alta/edición y monedas por hotel.
+- Habitaciones: alta/edición, tipos y tarifas.
+- Reservas: múltiples habitaciones con fechas independientes, huéspedes, asignaciones y transiciones de estado.
+- Personas/huéspedes: directorio y vínculo de persona existente como cliente.
+- Servicios: catálogo, oferta por hotel, tarifas y solicitudes.
+- Empleados: departamentos, cargos, personal y horarios.
+
+El modo API utiliza los contratos publicados en OpenAPI. Dashboard sigue siendo demostración; facturación/pagos y UI de mantenimiento quedan pendientes de sus fases. No se han realizado pruebas visuales manuales contra PostgreSQL local; se reservan para la Fase 13.
+
+CI frontend de Etapa 2: typecheck, 5 pruebas Vitest y build aprobados.

@@ -380,3 +380,47 @@ Añadir al inicio una sección nueva con:
 - Rama publicada en fork `Z4P0T3/HotelManager`: `feat/nelson-employees-maintenance`.
 - Commits: `a09243b` (`feat(employees,maintenance): implementar modulos 3 y 6 con pruebas PostgreSQL`), `1f4127f` (`docs(historial): registrar entrega de modulos 3 y 6`) y el commit de documentación del enlace del PR.
 - PR #7 hacia `main`: https://github.com/charliebeat03/HotelManager/pull/7
+
+
+## 2026-12-31: Etapa 2 — módulos operativos 1–4 y entrega de Nelson
+
+### Integración de Nelson
+- Nelson publicó el PR #7 desde el fork Z4P0T3 con los módulos 3 (empleados/organización) y 6 (instalaciones/mantenimiento).
+- Se revisó la estructura y el diff: routers, schemas, servicios/repositorios, documentación y pruebas PostgreSQL.
+- PR #7 se fusionó en main el 2026-12-31. Merge commit: 5f9408945ae5ae6d199e4600bfc23bf292b956d3.
+- La integración central de routers y el inventario OpenAPI se completaron en la rama de Etapa 2. El backend del módulo 6 queda entregado anticipadamente; su UI pertenece a Fase 9/10.
+
+### Módulo 1: hoteles, habitaciones, monedas y tarifas
+- Se completó alta/edición de hoteles, catálogos de ciudad/categoría/moneda, tipos de habitación, alta/edición de habitaciones, monedas por hotel y moneda principal.
+- Se añadió corrección controlada de tarifas futuras; las tarifas vigentes/históricas son inmutables y deben crearse nuevos tramos para cambios futuros.
+- Se añadió disponibilidad por hotel, fechas semiabiertas y capacidad. Las habitaciones fuera de servicio no pueden reservarse.
+- Se conectaron pantallas de hoteles, habitaciones y tarifas.
+
+### Módulo 2: personas, clientes, huéspedes y reservas
+- Se añadió directorio de personas, edición y vínculo de una persona existente como cliente.
+- Se completó creación de reservas multi-habitación con fechas independientes, modificación, gestión de habitaciones/huéspedes, titular, asignaciones y transiciones.
+- Check-in exige que todos los huéspedes estén asignados exactamente una vez y que la capacidad máxima no se exceda.
+- Se añadieron controles de disponibilidad, habitaciones de otro hotel, fechas, duplicados, estados y capacidad.
+- El frontend permite reservar varias habitaciones, consultar disponibilidad por rango, añadir huéspedes y asignar habitación; el detalle permite gestionar asignaciones y estados.
+
+### Módulo 4: servicios y tarifas
+- Se implementaron categorías, catálogo, oferta por hotel, tarifas vigentes y solicitudes.
+- Las solicitudes capturan unidad y precio de tarifa como snapshot; se validan reserva, hotel, servicio, moneda y estado.
+- Se conectó pantalla de catálogo, oferta, tarifas y solicitudes.
+
+### Integración y documentación
+- PR #8: https://github.com/charliebeat03/HotelManager/pull/8, rama stage/02-operations-complete, agrupa integración central, módulos 1/2/4, frontend y documentación de Etapa 2.
+- El inventario OpenAPI pasó de 13 a 117 operaciones, con validador en CI.
+- Se añadieron README por módulo, actualización de contrato API, plan maestro, TODO, estado, contexto de continuidad y README de backend/frontend.
+- La fuente SQL original permanece intacta; no se creó proyecto Supabase ni se incorporaron servicios cloud.
+
+### Evidencia de CI en la rama de Etapa 2
+- Backend PostgreSQL 16: 153 pruebas aprobadas (run 52979381470).
+- Inventario OpenAPI: 117 operaciones verificadas por el validador dentro de CI backend.
+- Frontend checks: typecheck, 5 pruebas Vitest y build aprobados (run 52979381571).
+- No se realizaron pruebas visuales/manuales en navegador ni contra PostgreSQL local; se reservan para la Fase 13.
+
+### Pendiente después de Etapa 2
+- Integrar PR #8 en main y verificar CI post-merge.
+- Iniciar Etapa 3: facturación/pagos, UI de mantenimiento, rediseño UX integral y seguridad multi-hotel.
+- Mantener dashboard marcado como demo hasta conectar métricas reales.

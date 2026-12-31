@@ -3,8 +3,8 @@
 **Proyecto:** HotelManager  
 **Repositorio oficial:** https://github.com/charliebeat03/HotelManager  
 **Rama estable:** main  
-**Último merge:** Etapa 1 integrada en main por PR #6 (commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`).  
-**Etapa siguiente:** Etapa 2, Fases 4–7.  
+**Último merge:** PR #7 de Nelson integrado en main (commit `5f9408945ae5ae6d199e4600bfc23bf292b956d3`). PR #8 de Etapa 2 está en revisión final y contiene la integración funcional de módulos 1, 2 y 4.  
+**Etapa actual:** Etapa 2 (Fases 4–7), con PR #8 pendiente de integración final. Al fusionarse, la siguiente será Etapa 3 (Fases 8–11).  
 **Idioma de documentación y coordinación:** español.
 
 Este documento es el punto de entrada para cualquier nueva conversación o IA que continúe el proyecto. Debe leerse antes de modificar código. No asumir que una tarea está terminada solo porque aparezca descrita aquí: comprobar GitHub y actualizar este documento después de cada iteración.
@@ -49,7 +49,7 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - Bootstrap local: en development/test el backend consulta si existe la BD configurada; si no, la crea, restaura la fuente con SHA-256, aplica esquema y seed. Una BD existente nunca se reinicializa. En producción `AUTO_CREATE_DATABASE=false` y `DATABASE_URL` explícita.
 - La fuente SQL original permanece inmutable en `database/source/design-sql.tar.gz.b64`; las modificaciones futuras se versionan en `database/migrations/`.
 - Skills locales: 11, verificadas por CI y enlazadas a ocho perfiles.
-- Inventario API actual: 13 operaciones HTTP documentadas y verificadas contra OpenAPI.
+- Inventario API de Etapa 2: 117 operaciones HTTP documentadas y verificadas contra OpenAPI (en la rama PR #8).
 - Decisiones PD-01 a PD-08 resueltas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`.
 - No crear Supabase ni depender de servicios cloud para la entrega académica.
 
@@ -97,10 +97,10 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 ### Limitaciones funcionales reales
 
 - Módulos 1 y 2 solo tienen operaciones iniciales; falta completar disponibilidad, edición, ciclo de reservas, check-in/out y reglas de capacidad.
-- Módulos 3 y 6 siguen asignados a Nelson y pendientes de integración.
-- Módulo 4 (servicios) y módulo 5 (facturación/pagos) no están completos.
-- El dashboard del frontend continúa en modo demostración incluso cuando las vistas de hoteles/habitaciones/clientes/reservas consultan la API.
-- Huéspedes y facturación en frontend son placeholders.
+- PR #7 de Nelson ya está integrado en main: módulos 3 (empleados) y 6 (mantenimiento). La pantalla de empleados/horarios está conectada; mantenimiento aún requiere UI en Fase 9/10.
+- Módulos 1, 2 y 4 están implementados en la rama de Etapa 2 y se integrarán mediante PR #8.
+- El frontend de Etapa 2 incluye hoteles, habitaciones, tarifas, reservas multi-habitación, clientes/personas/huéspedes, servicios y empleados.
+- Facturación/pagos permanece pendiente (Fase 8). El dashboard sigue siendo demostración; facturación y mantenimiento aún no tienen pantallas operativas completas.
 - No hay autenticación/autorización ni aislamiento multi-hotel todavía; no exponer públicamente.
 - No se han ejecutado pruebas visuales en navegador contra PostgreSQL local. Se harán en la PC en la Fase 13.
 
@@ -121,13 +121,13 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 
 ## 7. Próxima secuencia recomendada
 
-1. Cerrar PR #6 con ambas CI en verde y revisión final del diff.
-2. Fusionar PR #6 en main; actualizar SHA y estado de continuidad.
-3. Comenzar Etapa 2 por Fase 4: inventario de campos y operaciones faltantes del módulo 1; completar CRUD, tarifas y validaciones.
-4. Continuar Fase 5 con clientes, huéspedes, disponibilidad y ciclo de reservas conforme a decisiones aprobadas.
-5. Coordinar con Nelson el trabajo de módulos 3 y 6 mediante PR independiente; Fase 6 incluye su revisión/integración.
-6. Implementar servicios/tarifas y solicitudes en Fase 7.
-7. No empezar la Etapa 3 hasta que módulos 1–4 cumplan sus criterios de salida.
+1. Revisar y fusionar PR #8 cuando las CI finales y el diff completo estén verdes.
+2. Confirmar que PR #7 de Nelson ya quedó integrado (merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3).
+3. Tras el merge de PR #8, cerrar Etapa 2 y actualizar SHA principal.
+4. Iniciar Etapa 3 por Fase 8: facturación y pagos según PD-02 a PD-05.
+5. Continuar Fase 9 con UI de mantenimiento y validación integral del backend ya entregado.
+6. Completar Fase 10: dashboard API real, rediseño visual, responsive, accesibilidad y animaciones justificadas.
+7. Completar Fase 11: autenticación, roles, permisos y aislamiento por hotel.
 
 ## 8. Instrucción para la IA que retome el trabajo
 
@@ -194,3 +194,12 @@ El pack cuenta con 11 skills; `scripts/validate_agent_assets.py` comprueba que s
 
 ### Estado de verificación
 CI PostgreSQL run 52892136405 terminó en success con 57 pruebas Python; Frontend checks run 52892136383 también terminó en success. PR #6 quedó fusionado en main mediante squash (commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`). Las pruebas visuales locales se realizarán en la PC del responsable en Fase 13. La siguiente etapa es Etapa 2 (Fases 4–7).
+
+
+## Actualización vigente de Etapa 2 (2026-12-31)
+
+- PR #7 de Nelson está fusionado en main (merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3). Sus módulos de empleados y mantenimiento ya están en el router central.
+- PR #8 contiene la finalización de módulos 1, 2 y 4, las pantallas operativas, los contratos API y documentación de Etapa 2. No considerar Etapa 2 cerrada hasta fusionar PR #8.
+- Verificación final en la rama de Etapa 2: backend PostgreSQL 16, 153 pruebas aprobadas y 117 operaciones OpenAPI; frontend typecheck, 5 pruebas Vitest y build aprobados.
+- Próxima etapa: Fases 8–11. No crear servicios cloud ni Supabase.
+- Pendiente manual: pruebas visuales/funcionales en PC durante Fase 13.
