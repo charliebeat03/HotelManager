@@ -108,7 +108,7 @@ def test_emitted_invoice_and_lines_are_immutable_and_draft_can_be_issued(api_cli
                     "SELECT numero_factura FROM factura WHERE id_factura = %s",
                     (invoice_id,),
                 ).fetchone()["numero_factura"]
-                assert re.fullmatch(r"HM-\\d{4}-\\d{6}", number)
+                assert re.fullmatch(r"HM-\d{4}-\d{6}", number)
 
                 with pytest.raises(psycopg.errors.CheckViolation):
                     with conn.transaction():
