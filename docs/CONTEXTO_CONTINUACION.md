@@ -3,7 +3,8 @@
 **Proyecto:** HotelManager  
 **Repositorio oficial:** https://github.com/charliebeat03/HotelManager  
 **Rama estable:** main  
-**Rama de trabajo actual:** stage/01-foundation (PR #6; Etapa 1)  
+**Último merge:** Etapa 1 integrada en main por PR #6 (commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`).  
+**Etapa siguiente:** Etapa 2, Fases 4–7.  
 **Idioma de documentación y coordinación:** español.
 
 Este documento es el punto de entrada para cualquier nueva conversación o IA que continúe el proyecto. Debe leerse antes de modificar código. No asumir que una tarea está terminada solo porque aparezca descrita aquí: comprobar GitHub y actualizar este documento después de cada iteración.
@@ -84,14 +85,14 @@ Si se trabaja en los módulos del compañero backend, leer también docs/CONTEXT
 - PR #5: recuperación selectiva del frontend de Jorge; CI de instalación, typecheck, cinco pruebas Vitest y build aprobada (run 52886154588).
 - PR #1 y PR #3 cerrados como reemplazados/duplicados; ramas conservadas.
 
-### Etapa 1 en cierre
+### Etapa 1 completada e integrada
 
-- Rama `stage/01-foundation`, PR #6.
+- PR #6 fusionado en main mediante squash; commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`.
 - Fases 0–3 ejecutadas: inventario de rutas, decisiones, bootstrap PostgreSQL, migraciones documentadas, hardening backend.
 - Skills nuevas: domain rules, validation engineer y local runtime engineer.
 - El CI del código Stage 1 aprobó: 57 pruebas Python, inventario OpenAPI, validación de 11 skills, restauración SQL, esquema, seed, consultas, restricciones y smoke test de primer arranque/idempotencia.
 - Frontend checks aprobaron typecheck, cinco pruebas Vitest y build.
-- Antes de iniciar Etapa 2, PR #6 debe quedar integrado en main y documentación/SHA actualizados.
+- La documentación y SHA quedaron actualizados tras el merge. Puede comenzar Etapa 2.
 
 ### Limitaciones funcionales reales
 
