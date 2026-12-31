@@ -311,7 +311,8 @@ def update_request(conn, request_id, payload):
             if current is None:
                 raise ServiceError(404, "Solicitud de servicio no encontrada")
             if current["estado"] != "SOLICITADO":
-                raise ServiceError(409, "Solo se puede editar una solicitud mientras está SOLICITADO")
+                if not (current["estado"] == "EN_PROCESO" and set(changes) == {"estado"}):
+                    raise ServiceError(409, "Solo se puede editar una solicitud mientras está SOLICITADO")
             if "estado" in changes:
                 target = changes["estado"]
                 if target not in _ALLOWED_REQUEST_STATES[current["estado"]]:
