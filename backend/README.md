@@ -26,6 +26,10 @@ copy .env.example .env
 
 Edita .env y configura DATABASE_URL para tu PostgreSQL local. En desarrollo, el backend comprueba si esa base existe; si no existe, la crea y carga el esquema de referencia y los datos ficticios. El usuario PostgreSQL necesita permiso CREATEDB y acceso a la base administrativa postgres. Una base existente nunca se reinicializa ni se borra.
 
+### Importación manual alternativa
+
+Este procedimiento solo se utiliza si se desea preparar la base manualmente. No lo ejecutes después de que el backend haya inicializado automáticamente una base nueva.
+
 ### Importar el esquema entregado
 
 Restaura los scripts originales preservados en el repositorio y ejecútalos contra una base de datos vacía (no ejecutes el esquema en una BD con datos):
@@ -37,7 +41,7 @@ psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restor
 psql -U postgres -d hotelmanager -v ON_ERROR_STOP=1 -f ../database/source/restored/datos_prueba.sql
 ~~~
 
-Los archivos restaurados son la copia de referencia original. No los edites para cambios de esquema: las migraciones aprobadas deben ir en database/migrations/. La ejecución automatizada del 2026-12-05 en PostgreSQL 16 completó esquema, seed, consultas y pruebas negativas.
+Los archivos restaurados son la copia de referencia original. No los edites para cambios de esquema: las migraciones aprobadas deben ir en database/migrations/. La ejecución automatizada de CI sobre PostgreSQL 16 valida esquema, seed, consultas y pruebas negativas. El smoke test de bootstrap se añadió en la Etapa 1.
 
 ## Inicio automático de base de datos local
 
