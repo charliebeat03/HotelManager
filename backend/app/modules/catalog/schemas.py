@@ -1,4 +1,5 @@
 from datetime import date
+from decimal import Decimal
 from typing import ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -162,6 +163,6 @@ class RoomRateRead(BaseModel):
     id_hotel: int
     id_tipo_habitacion: int
     id_moneda: int
-    precio_noche: str
+    precio_noche: Decimal
     fecha_inicio: date
     fecha_fin: date | None = None
