@@ -1,0 +1,39 @@
+name: Stage 2 schema inspection (temporary)
+
+on:
+  push:
+    branches: [stage/02-operations-complete]
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: hotelmanager
+          POSTGRES_PASSWORD: hotelmanager_test
+          POSTGRES_DB: hotelmanager_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hotelmanager -d hotelmanager_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://hotelmanager:hotelmanager_test@localhost:5432/hotelmanager_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python database/restore_reference.py --output-dir database/source/restored
+      - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/hotelmanager.sql
+      - name: Publish schema inventory
+        run: |
+          psql "$DATABASE_URL" -At -F '|' -c "SELECT table_name, ordinal_position, column_name, data_type, is_nullable, column_default, character_maximum_length, numeric_precision, numeric_scale FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('hotel','habitacion','tipo_habitacion','hotel_moneda','moneda','tarifa_habitacion','persona','cliente','reserva','reserva_habitacion','reserva_huesped','asignacion_huesped_habitacion','categoria_servicio','servicio','hotel_servicio','tarifa_servicio','solicitud_servicio') ORDER BY table_name, ordinal_position" > schema.txt
+          {
+            echo '### PostgreSQL source schema'
+            echo ''
+            echo 'Table|Pos|Column|Type|Nullable|Default|MaxLen|Precision|Scale'
+            echo '---|---:|---|---|---|---|---:|---:|---:'
+            sed 's/|/|/g' schema.txt
+          } >> "$GITHUB_STEP_SUMMARY"
