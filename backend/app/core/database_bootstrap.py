@@ -106,6 +106,10 @@ def ensure_database_exists() -> bool:
                 raise
             logger.info("Local PostgreSQL database created and reference schema initialized")
             return True
+        except errors.DuplicateDatabase:
+            # A database created by an external process is not ours to initialize.
+            logger.info("PostgreSQL database was created concurrently; leaving it untouched")
+            return False
         except errors.InsufficientPrivilege as exc:
             raise RuntimeError(
                 "El usuario PostgreSQL necesita permiso CREATEDB y acceso a la base "
