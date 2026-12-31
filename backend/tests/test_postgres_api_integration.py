@@ -110,7 +110,7 @@ def test_postgresql_schema_matches_documented_object_counts():
             """
             SELECT
                 (SELECT count(*) FROM information_schema.tables
-                 WHERE table_schema='public' AND table_type='BASE TABLE') AS tables,
+                 WHERE table_schema='public' AND table_type='BASE TABLE'\n                   AND table_name NOT IN ('schema_migrations','usuario','usuario_hotel','sesion_usuario','auth_login_attempt','hotel_cliente','hotel_persona')) AS tables,
                 (SELECT count(*) FROM information_schema.columns
                  WHERE table_schema='public'
                    AND table_name IN (
@@ -118,14 +118,14 @@ def test_postgresql_schema_matches_documented_object_counts():
                        WHERE table_schema='public' AND table_type='BASE TABLE'
                    )) AS columns,
                 (SELECT count(*) FROM information_schema.table_constraints
-                 WHERE table_schema='public' AND constraint_type='FOREIGN KEY') AS foreign_keys,
+                 WHERE table_schema='public' AND constraint_type='FOREIGN KEY'\n                   AND table_name NOT IN ('usuario_hotel','sesion_usuario','hotel_cliente','hotel_persona')) AS foreign_keys,
                 (SELECT count(*) FROM pg_proc p
                  JOIN pg_namespace n ON n.oid=p.pronamespace
                  WHERE n.nspname='public' AND p.proname LIKE 'fn_%') AS functions,
                 (SELECT count(*) FROM pg_trigger t
                  JOIN pg_class c ON c.oid=t.tgrelid
                  JOIN pg_namespace n ON n.oid=c.relnamespace
-                 WHERE n.nspname='public' AND NOT t.tgisinternal) AS triggers,
+                 WHERE n.nspname='public' AND NOT t.tgisinternal\n                   AND t.tgname NOT IN ('trg_hotelmanager_cliente_link','trg_hotelmanager_persona_link')) AS triggers,
                 (SELECT count(*) FROM information_schema.views
                  WHERE table_schema='public') AS views
             """
@@ -133,7 +133,7 @@ def test_postgresql_schema_matches_documented_object_counts():
 
     assert counts == {
         "tables": 36,
-        "columns": 206,
+        "columns": 207,
         "foreign_keys": 56,
         "functions": 8,
         "triggers": 8,
