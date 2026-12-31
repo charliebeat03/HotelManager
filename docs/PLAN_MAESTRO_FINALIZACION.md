@@ -8,7 +8,27 @@
 
 **Stack:** PostgreSQL 16 como referencia de CI; Python 3.11+; FastAPI; Pydantic; psycopg 3; pytest; React 18; TypeScript; Vite; npm; Vitest; GitHub Actions.
 
-**Fuentes de alcance:** `README.md`, `AGENTS.md`, `docs/PLAN_TRABAJO_BACKEND.md`, `docs/TODO_GENERAL.md`, `docs/DECISIONES_PENDIENTES.md`, `docs/CONTRATO_API_FRONTEND.md`, `docs/ESTADO_IMPLEMENTACION.md`, `database/README.md`, SQL original restaurable mediante `database/restore_reference.py`, diccionario y auditoría en `database/design-reference/`. Si una regla del informe original contradice una decisión pendiente, no inventar una resolución: registrar la pregunta y obtener confirmación.
+**Fuentes de alcance:** `README.md`, `AGENTS.md`, `docs/PLAN_TRABAJO_BACKEND.md`, `docs/TODO_GENERAL.md`, `docs/DECISIONES_PENDIENTES.md`, `docs/CONTRATO_API_FRONTEND.md`, `docs/ESTADO_IMPLEMENTACION.md`, `database/README.md`, SQL original restaurable mediante `database/restore_reference.py`, diccionario y auditoría en `database/design-reference/`. Si una regla del informe original contradice una decisión aprobada, conservar el SQL original y aplicar la decisión mediante una migración versionada.
+
+## Organización en cuatro etapas de ejecución
+
+Las 17 fases se ejecutarán en cuatro etapas consecutivas. No se inicia la etapa siguiente hasta cumplir todos los criterios de salida de la etapa actual, integrar los cambios en `main`, obtener CI verde y actualizar la documentación de continuidad.
+
+| Etapa | Fases incluidas | Objetivo |
+|---|---|---|
+| **Etapa 1. Cimientos y reglas** | 0, 1, 2, 3 | Inventario real, decisiones de negocio, base de datos reproducible y backend endurecido. |
+| **Etapa 2. Operación hotelera y servicios** | 4, 5, 6, 7 | Completar módulos 1, 2, 3 y 4 con contratos, pruebas y frontend funcional asociado. |
+| **Etapa 3. Finanzas, mantenimiento, experiencia y seguridad** | 8, 9, 10, 11 | Completar facturación/pagos, módulo 6, rediseño profesional integral y seguridad multi-hotel. |
+| **Etapa 4. Validación y entrega académica** | 12, 13, 14, 15, 16 | Cinco fases finales: integración y pruebas de sistema; pruebas locales en PC; manuales; exposición; congelación y aceptación final. |
+
+### Puertas de salida por etapa
+
+- **Etapa 1:** las decisiones PD-01 a PD-08 y reglas complementarias están registradas; inventario OpenAPI coincide con routers; PostgreSQL se inicializa de forma segura al primer arranque; configuración, CORS, errores y pool tienen controles y CI; fuente SQL permanece intacta.
+- **Etapa 2:** módulos 1 a 4 cumplen su Definition of Done; contribución de Nelson se integra por PR; disponibilidad/reservas y servicios tienen pruebas PostgreSQL; la interfaz cubre los flujos reales sin simulaciones.
+- **Etapa 3:** módulos 5 y 6 completos; identidad visual, iconografía y sistema UI aplicados; animaciones justificadas por UX y con reduced-motion; autenticación, autorización y aislamiento por hotel probados.
+- **Etapa 4:** CI completa verde; ejecución local real en PC documentada; manual técnico y de usuario listos; exposición y evidencias preparadas; versión etiquetada y checklist de aceptación completo.
+
+La etapa actual solo puede cerrarse después de cumplir el criterio de salida de todas sus fases. Si una validación local requiere la PC del usuario, no se declarará ejecutada en CI: se documentará para la Fase 13 y no se confundirá con una prueba automatizada.
 
 ## Restricciones globales
 
@@ -45,18 +65,22 @@ El trabajo se divide en fases que producen incrementos comprobables. Las fases 1
 
 ## Fase 0. Cerrar la recuperación e inventariar el estado real
 
+**Estado de ejecución:** recuperación frontend y tarifas integradas; inventario de las 13 operaciones OpenAPI creado y añadido a CI. Cierre de fase sujeto al CI de la Etapa 1.
+
 **Responsable:** líder del proyecto + IA coordinadora.
 
-1. Revisar PR #5: comprobar los 28 archivos, el diff, el estado de mergeabilidad y el workflow Frontend checks. Corregir errores reales de typecheck, Vitest o build antes de integrar.
-2. Integrar PR #5 a `main` solo con CI aprobado y revisión final del diff. Después cerrar PR #1 como duplicado/reemplazado, dejando comentario que indique que su contenido se recuperó mediante PR #5. No borrar la rama original.
-3. Confirmar que PR #4 aparece fusionado y que los endpoints de tarifas están registrados en el router de `main`.
-4. Actualizar documentación para que describa el estado presente, eliminando frases obsoletas que digan que la entrega frontend sigue pendiente de incorporar o que tarifas continúan sin fusionarse.
-5. Crear inventario de rutas reales leyendo OpenAPI y comparar cada operación con `docs/CONTRATO_API_FRONTEND.md`.
-6. Registrar cada recurso con estado: no iniciado, en curso, implementado, probado en CI, integrado, pendiente de prueba local.
+1. [x] Revisar PR #5: 28 archivos funcionales recuperados; diff y mergeabilidad revisados; Frontend checks aprobadas.
+2. [x] Integrar PR #5 a `main`; cerrar PR #1 como reemplazado con comentario. La rama original se conserva.
+3. [x] Confirmar PR #4 fusionado y endpoints de tarifas registrados.
+4. [x] Actualizar documentación de estado, historial, continuidad y README.
+5. [x] Crear `docs/API_INVENTARIO.md` con las 13 operaciones actuales y añadir un validador OpenAPI a CI.
+6. [x] Registrar el estado de recursos y limitaciones en el inventario API y documentación.
 
-**Criterio de salida:** frontend recuperado en main; PR duplicado documentado/cerrado; CI frontend y backend visibles; documentación de estado coherente; ninguna afirmación de prueba visual no ejecutada.
+**Criterio de salida:** cumplido en cuanto a recuperación, PRs, CI e inventario. Las pruebas visuales siguen correctamente pendientes para la Fase 13.
 
 ## Fase 1. Resolver requisitos y decisiones de negocio
+
+**Estado de ejecución:** decisiones PD-01 a PD-08 y reglas complementarias aprobadas por delegación expresa del responsable y registradas en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`.
 
 **Responsable:** líder del proyecto con confirmación del equipo.
 
@@ -74,9 +98,11 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 **Entregable:** tabla de decisiones con responsable, fecha, alternativa elegida, impacto en SQL/API/UI y pruebas que deben añadirse.
 
-**Criterio de salida:** no queda ninguna decisión pendiente que afecte al módulo que se vaya a implementar. Si una decisión no se puede confirmar, el módulo dependiente queda limitado explícitamente y no se simula una regla definitiva.
+**Criterio de salida:** cumplido para el alcance académico actual; no quedan decisiones PD-01 a PD-08 pendientes. Las decisiones están registradas con impacto y pruebas. Cualquier cambio futuro requiere una nueva decisión versionada.
 
 ## Fase 2. Consolidar base de datos y estrategia de cambios
+
+**Estado de ejecución:** restauración SHA-256 y ejecución PostgreSQL 16 ya forman parte de CI; se añadió política de migraciones y bootstrap local seguro. La prueba CI de primer arranque aún debe aprobarse en esta etapa.
 
 **Responsable:** líder + perfil Database Engineer; apoyo de Nelson para sus tablas.
 
@@ -90,9 +116,11 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 **Archivos previstos:** `database/migrations/`, `database/README.md`, `scripts/` para inicialización/validación si procede, workflow PostgreSQL y pruebas.
 
-**Criterio de salida:** una PC limpia puede crear la base local desde cero siguiendo instrucciones verificadas; la fuente original sigue preservada; migraciones y seeds tienen orden reproducible.
+**Criterio de salida:** bootstrap de primer arranque aprobado en PostgreSQL 16 CI, restaurador verifica SHA-256, esquema y seed se cargan solo en BD recién creada, instrucciones Windows/Linux documentadas, fuente original preservada y migraciones con política reproducible. La prueba visual local de PC se realiza en Fase 13.
 
 ## Fase 3. Endurecer infraestructura backend
+
+**Estado de ejecución:** configuración validada, CORS explícito, manejo seguro de 500, pool parametrizado y bootstrap integrado. Cierre sujeto a pruebas y CI.
 
 **Responsable:** líder + Backend Engineer + Security Engineer.
 
