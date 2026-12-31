@@ -91,10 +91,20 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 - PR #4 fue fusionado en `main`: endpoints GET/POST de tarifas de habitaciones. GitHub Actions run 50831817760 terminó con conclusión `success`.
 - Se revisó PR #1 de Jorge. La rama `frontend/mock-first-delivery` está divergente (146 commits reportados) y GitHub indica que no es fusionable directamente. Se conservará como fuente histórica, sin fusionar su historial.
 - Se recuperaron selectivamente 28 archivos en la rama limpia `integration/frontend-recovery`, basada en main. PR #5: https://github.com/charliebeat03/HotelManager/pull/5.
-- PR #5 incluye modo mock, cliente REST tipado, vistas API iniciales para hoteles, habitaciones, clientes y reservas, indicador de salud, 5 pruebas Vitest y workflow frontend. Su CI Frontend checks fue encolada (run 52886154588) al momento de esta actualización; no se declara aprobada hasta consultar la conclusión.
-- Los documentos antiguos de la rama de Jorge se excluyeron para preservar el estado posterior de main. La integración frontend sigue pendiente de CI y merge.
+- PR #5 incluye modo mock, cliente REST tipado, vistas API iniciales para hoteles, habitaciones, clientes y reservas, indicador de salud, 5 pruebas Vitest y workflow frontend. Su CI Frontend checks (run 52886154588) terminó con conclusión success: npm install, typecheck, Vitest y build correctos.
+- Los documentos antiguos de la rama de Jorge se excluyeron para preservar el estado posterior de main. PR #5 se fusionó en main mediante squash; commit fbe28ef71d55a3e032dca942b3d2e1db72718695.
 - No se han realizado pruebas visuales ni de navegador contra PostgreSQL local. Se reservan para una PC local según `docs/PLAN_MAESTRO_FINALIZACION.md`.
 - Limitaciones conocidas: dashboard demo también en modo API; módulos huéspedes, servicios, facturación/pagos, empleados/horarios e instalaciones/mantenimiento sin cobertura operativa completa; no existe autenticación/autorización.
 - No crear Supabase ni infraestructura cloud para esta etapa. El objetivo de prueba y exposición será una instalación local con PostgreSQL.
 
 **Plan maestro:** `docs/PLAN_MAESTRO_FINALIZACION.md`. Este documento define fases, responsables, criterios de salida, pruebas y entregables hasta la exposición académica.
+
+
+## Confirmación posterior al merge frontend — 2026-12-31
+
+- PR #5 quedó fusionado en main mediante squash. Commit: `fbe28ef71d55a3e032dca942b3d2e1db72718695`.
+- GitHub Actions Frontend checks run 52886154588 terminó en success: instalación npm, typecheck, 5 pruebas Vitest y build.
+- Tras el merge, GitHub inició otra ejecución por push en main (run 52886642071); revisar su conclusión cuando finalice. La CI del PR ya valida el contenido del frontend que se integró.
+- PR #1 quedó cerrado como reemplazado por PR #5. PR #3 quedó cerrado como duplicado de la implementación integrada mediante PR #4. Las ramas fuente se conservan.
+- El frontend está recuperado e integrado, no terminado: dashboard demo en modo API; faltan módulos y flujos completos, autenticación/autorización y pruebas visuales locales en PC.
+- El plan maestro está disponible en `docs/PLAN_MAESTRO_FINALIZACION.md`.
