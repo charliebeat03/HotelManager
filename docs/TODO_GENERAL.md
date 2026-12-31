@@ -245,3 +245,20 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 5. Avanzar servicios y facturación.
 6. Integrar por PR los módulos 3 y 6 y el frontend.
 7. Implementar seguridad antes de cualquier despliegue público.
+
+
+## Actualización de recuperación frontend y plan de cierre (2026-12-31)
+
+- [x] Inspeccionar PR #1 y confirmar que la rama original tenía 146 commits divergentes, pero 32 archivos de cambio.
+- [x] Recuperar selectivamente los 28 archivos funcionales/configuración/documentación propia del frontend en `integration/frontend-recovery`, sin sobrescribir los documentos actuales de main.
+- [x] Fusionar PR #4: API inicial de tarifas de habitaciones; CI PostgreSQL run 50831817760 terminó en success.
+- [ ] Aprobar CI Frontend checks y revisión final del PR #5 antes de integrar el frontend recuperado.
+- [ ] Corregir el dashboard para que no muestre ni permita mutar datos mock en modo API.
+- [ ] Completar los módulos 1 y 2 y conectar sus flujos completos.
+- [ ] Completar módulos 3 y 6 con Nelson mediante PR.
+- [ ] Completar módulos 4 y 5 tras resolver las decisiones de negocio aplicables.
+- [ ] Implementar autenticación, autorización y aislamiento por hotel.
+- [ ] Completar integración automatizada, manuales y paquete académico.
+- [ ] Ejecutar las pruebas visuales y funcionales locales en PC; no se consideran realizadas por CI.
+
+La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO_FINALIZACION.md`. La integración frontend permanece pendiente hasta CI y merge del PR #5.

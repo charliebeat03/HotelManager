@@ -274,3 +274,14 @@ Añadir al inicio una sección nueva con:
 - Tras integrar la auditoría documental PR #2, se comprobó que la rama original había quedado divergente: 10 commits por delante y 1 por detrás de `main`; GitHub indicó `mergeable=false`.
 - Para evitar sobrescribir la auditoría ya integrada, se creó `feat/room-rates-api-sync` desde el `main` actualizado y se re-aplicaron los dos archivos funcionales, el router y el contrato/documentación.
 - Se conserva intacta la rama original y su PR #3 como referencia; la nueva rama debe pasar CI y revisión antes de abrir/aceptar un PR.
+
+
+## 2026-12-31: tarifas integradas, recuperación frontend y plan de finalización
+
+- Se comprobó PR #4 (`feat/room-rates-api-sync`): mergeable true y Backend PostgreSQL run 50831817760 en success. Se fusionó mediante squash a main, commit `a5640182de0bc2d228ee77b4ae12fabbce0e8e70`.
+- Se revisó PR #1 de Jorge: 32 archivos de cambio, 146 commits reportados como ahead y estado divergente/no fusionable directamente. El diff contenía frontend, workflow y cuatro documentos de estado antiguos.
+- Para preservar el main, se creó `integration/frontend-recovery` desde el main actualizado y se trasladaron solo 28 archivos de frontend, configuración, README y CI. No se copiaron documentos obsoletos de la rama de Jorge.
+- Se abrió PR #5: https://github.com/charliebeat03/HotelManager/pull/5. Incluye la entrega recuperada; el workflow Frontend checks run 52886154588 quedó queued en la primera consulta. Pendiente revisar conclusión y mergeabilidad antes de integrar.
+- Se creó `docs/PLAN_MAESTRO_FINALIZACION.md` con fases, tareas, responsables, criterios de salida, cobertura de pruebas, preparación de pruebas locales en PC y entregables académicos.
+- Restricción confirmada para la continuación: no crear Supabase ni exigir infraestructura cloud; las pruebas visuales y funcionales de navegador se realizarán localmente en PC.
+- Límites que deben permanecer visibles: dashboard todavía demo en modo API; módulos 3/4/5/6 incompletos; no hay autenticación/autorización; no se han ejecutado pruebas visuales locales.
