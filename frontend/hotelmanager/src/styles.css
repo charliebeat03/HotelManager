@@ -103,3 +103,37 @@ tbody tr:hover{background:rgba(22,139,140,.045)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Etapa 3: espacios operativos de mantenimiento y finanzas */
+.maintenance-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px;border-bottom:1px solid var(--hm-line);padding-bottom:12px}
+.maintenance-tab{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--hm-muted);font:inherit;cursor:pointer}
+.maintenance-tab:hover{background:var(--hm-accent-soft);color:var(--hm-ink)}
+.maintenance-tab.active{background:var(--hm-accent-soft);border-color:rgba(22,139,140,.2);color:var(--hm-accent);font-weight:650}
+.maintenance-toolbar{margin-top:18px}
+.maintenance-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px;margin:14px 0 20px;border:1px solid var(--hm-line);border-radius:12px;background:rgba(248,251,253,.76)}
+.maintenance-form label{display:flex;flex-direction:column;gap:6px;color:var(--hm-muted);font-size:13px;font-weight:600}
+.maintenance-form input,.maintenance-form select,.maintenance-form textarea{width:100%;min-height:40px;border:1px solid #dbe3eb;border-radius:8px;padding:9px 11px;background:rgba(255,255,255,.9);color:var(--hm-ink);font:inherit}
+.maintenance-form .wide{grid-column:1/-1}
+.maintenance-form-actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+.maintenance-actions{white-space:nowrap;display:flex;gap:10px;align-items:center}
+.maintenance-note{display:flex;align-items:center;gap:8px;color:var(--hm-muted);font-size:13px;padding:12px 2px}
+.form-success{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:9px;background:rgba(16,150,100,.08);color:#14734f}
+.danger-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(190,65,65,.22);border-radius:8px;background:rgba(190,65,65,.06);color:#a53a3a;cursor:pointer}
+.danger-btn:hover{background:rgba(190,65,65,.12)}
+.text-btn.danger{color:#a53a3a}
+.billing-page,.maintenance-page{display:grid;gap:18px}
+.invoice-detail h3{margin:22px 0 10px;font-size:15px}
+.invoice-metrics{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}
+.selected-row{background:rgba(22,139,140,.075);cursor:pointer}
+.billing-page tbody tr{cursor:pointer}
+.billing-page tbody tr:hover{background:rgba(22,139,140,.07)}
+.billing-page .panel-title{align-items:center}
+@media(max-width:700px){
+ .maintenance-form{grid-template-columns:1fr;padding:13px}
+ .maintenance-form .wide,.maintenance-form-actions{grid-column:auto}
+ .invoice-metrics{grid-template-columns:1fr}
+ .maintenance-toolbar{align-items:flex-start;gap:12px}
+ .maintenance-actions{white-space:normal}
+ .billing-page .panel-title{align-items:flex-start;flex-direction:column}
+}
