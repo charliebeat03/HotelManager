@@ -12,6 +12,9 @@ SKILLS = {
     "hotelmanager-qa-engineer": "qa-engineer.md",
     "hotelmanager-security-engineer": "security-engineer.md",
     "hotelmanager-documentation-engineer": "documentation-engineer.md",
+    "hotelmanager-domain-rules": "project-lead.md",
+    "hotelmanager-validation-engineer": "backend-engineer.md",
+    "hotelmanager-local-runtime-engineer": "database-engineer.md",
 }
 
 
@@ -76,7 +79,7 @@ def main() -> None:
         if skill not in frontend_prompt:
             fail(f"Prompt frontend no exige skill {skill}")
 
-    print(f"OK: {len(SKILLS)} skills, {len(SKILLS)} perfiles y ambos prompts enlazados.")
+    print(f"OK: {len(SKILLS)} skills enlazadas a sus perfiles; ambos prompts verificados.")
 
 
 if __name__ == "__main__":
