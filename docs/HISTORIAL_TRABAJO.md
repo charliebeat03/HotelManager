@@ -294,5 +294,5 @@ Añadir al inicio una sección nueva con:
 - Se fusionó PR #5 mediante squash. Commit en main: `fbe28ef71d55a3e032dca942b3d2e1db72718695`.
 - Se cerró PR #1 como reemplazado por PR #5 y PR #3 como duplicado de PR #4, dejando comentarios explicativos. Las ramas originales permanecen disponibles.
 - Se añadió `docs/PLAN_MAESTRO_FINALIZACION.md` y se actualizó README, TODO, estado, contexto y README del frontend.
-- GitHub inició workflow Frontend checks por push a main, run 52886642071; en el momento del registro sigue en ejecución y debe revisarse por separado.
+- GitHub ejecutó workflow Frontend checks por push a main, run 52886642071; terminó en success con instalación, typecheck, 5 pruebas Vitest y build.
 - La validación CI no equivale a prueba visual ni funcional en navegador. Esas pruebas se realizarán localmente en PC con PostgreSQL local; no se crea Supabase ni servicio cloud.
