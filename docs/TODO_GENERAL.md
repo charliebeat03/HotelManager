@@ -252,7 +252,7 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 - [x] Inspeccionar PR #1 y confirmar que la rama original tenía 146 commits divergentes, pero 32 archivos de cambio.
 - [x] Recuperar selectivamente los 28 archivos funcionales/configuración/documentación propia del frontend en `integration/frontend-recovery`, sin sobrescribir los documentos actuales de main.
 - [x] Fusionar PR #4: API inicial de tarifas de habitaciones; CI PostgreSQL run 50831817760 terminó en success.
-- [ ] Aprobar CI Frontend checks y revisión final del PR #5 antes de integrar el frontend recuperado.
+- [x] Revisar PR #5, aprobar CI Frontend checks (run 52886154588: success) e integrar el frontend recuperado en main (merge commit fbe28ef71d55a3e032dca942b3d2e1db72718695).
 - [ ] Corregir el dashboard para que no muestre ni permita mutar datos mock en modo API.
 - [ ] Completar los módulos 1 y 2 y conectar sus flujos completos.
 - [ ] Completar módulos 3 y 6 con Nelson mediante PR.
@@ -261,4 +261,4 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 - [ ] Completar integración automatizada, manuales y paquete académico.
 - [ ] Ejecutar las pruebas visuales y funcionales locales en PC; no se consideran realizadas por CI.
 
-La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO_FINALIZACION.md`. La integración frontend permanece pendiente hasta CI y merge del PR #5.
+La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO_FINALIZACION.md`. El frontend recuperado ya está integrado en main. Las pruebas visuales locales y la ampliación funcional siguen pendientes.
