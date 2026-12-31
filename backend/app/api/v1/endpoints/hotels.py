@@ -1,9 +1,18 @@
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query
+
 from ....db import pool
 
 router = APIRouter()
+
+RoomState = Literal[
+    "DISPONIBLE",
+    "OCUPADA",
+    "LIMPIEZA",
+    "MANTENIMIENTO",
+    "FUERA_DE_SERVICIO",
+]
 
 
 def _ensure_hotel_exists(conn, hotel_id: int) -> None:
@@ -16,7 +25,11 @@ def _ensure_hotel_exists(conn, hotel_id: int) -> None:
 
 
 @router.get("")
-def list_hotels(active: bool | None = Query(default=None), limit: int = Query(default=50, ge=1, le=200), offset: int = Query(default=0, ge=0)):
+def list_hotels(
+    active: bool | None = Query(default=None),
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+):
     filters = []
     params = []
     if active is not None:
@@ -55,7 +68,7 @@ def get_hotel(hotel_id: int):
 @router.get("/{hotel_id}/rooms")
 def list_hotel_rooms(
     hotel_id: int,
-    state: Literal["DISPONIBLE", "OCUPADA", "LIMPIEZA", "MANTENIMIENTO", "FUERA_DE_SERVICIO"] | None = None,
+    state: RoomState | None = Query(default=None),
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ):
@@ -70,6 +83,7 @@ def list_hotel_rooms(
               FROM habitacion hab JOIN tipo_habitacion th ON th.id_tipo_habitacion=hab.id_tipo_habitacion
               WHERE {where_sql}
               ORDER BY hab.numero, hab.id_habitacion LIMIT %s OFFSET %s"""
+    params.extend((limit, offset))
     with pool.connection() as conn:
         _ensure_hotel_exists(conn, hotel_id)
         rows = conn.execute(sql, params).fetchall()
@@ -77,11 +91,17 @@ def list_hotel_rooms(
 
 
 @router.get("/{hotel_id}/currencies")
-def list_hotel_currencies(hotel_id: int):
+def list_hotel_currencies(
+    hotel_id: int,
+    limit: int = Query(default=50, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+):
     sql = """SELECT m.id_moneda, m.codigo_iso, m.nombre, m.simbolo, m.decimales,
                      hm.es_principal, hm.fecha_habilitacion
               FROM hotel_moneda hm JOIN moneda m ON m.id_moneda=hm.id_moneda
-              WHERE hm.id_hotel=%s ORDER BY hm.es_principal DESC, m.codigo_iso, m.id_moneda\n              LIMIT %s OFFSET %s"""
+              WHERE hm.id_hotel=%s
+              ORDER BY hm.es_principal DESC, m.codigo_iso, m.id_moneda
+              LIMIT %s OFFSET %s"""
     with pool.connection() as conn:
         _ensure_hotel_exists(conn, hotel_id)
         rows = conn.execute(sql, (hotel_id, limit, offset)).fetchall()
