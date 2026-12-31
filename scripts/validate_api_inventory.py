@@ -9,6 +9,19 @@ sys.path.insert(0, str(ROOT / "backend"))
 from app.main import app  # noqa: E402
 
 EXPECTED = {
+    ("POST", "/api/v1/hotels"),
+    ("PATCH", "/api/v1/hotels/{hotel_id}"),
+    ("GET", "/api/v1/room-types"),
+    ("POST", "/api/v1/room-types"),
+    ("GET", "/api/v1/room-types/{type_id}"),
+    ("PATCH", "/api/v1/room-types/{type_id}"),
+    ("DELETE", "/api/v1/room-types/{type_id}"),
+    ("POST", "/api/v1/hotels/{hotel_id}/rooms"),
+    ("PATCH", "/api/v1/hotels/{hotel_id}/rooms/{room_id}"),
+    ("POST", "/api/v1/hotels/{hotel_id}/currencies"),
+    ("PATCH", "/api/v1/hotels/{hotel_id}/currencies/{currency_id}"),
+    ("DELETE", "/api/v1/hotels/{hotel_id}/currencies/{currency_id}"),
+    ("PATCH", "/api/v1/hotels/{hotel_id}/room-rates/{rate_id}"),
     ("GET", "/api/v1/service-categories"),
     ("POST", "/api/v1/service-categories"),
     ("GET", "/api/v1/service-categories/{category_id}"),
