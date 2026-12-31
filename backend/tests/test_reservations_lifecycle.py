@@ -157,6 +157,9 @@ def test_checkin_requires_complete_assignment_and_capacity(api_client):
     with pool.connection() as conn:
         room_state=conn.execute("SELECT estado FROM habitacion WHERE id_habitacion=%s",(available["id_habitacion"],)).fetchone()["estado"]
     assert room_state=="LIMPIEZA"
+    # La prueba devuelve la habitación a su estado inicial para no contaminar otros casos.
+    with pool.connection() as conn:
+        conn.execute("UPDATE habitacion SET estado='DISPONIBLE' WHERE id_habitacion=%s",(available["id_habitacion"],))
 
 def test_reservation_supports_independent_room_dates(api_client):
     source=_source()
