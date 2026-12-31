@@ -1,61 +1,134 @@
-# Inventario real de la API HotelManager
+# Inventario de API v1
 
-**Base:** rama `main` al inicio de la Etapa 1 y routers actuales.  
-**Prefijo:** `/api/v1`.  
-**OpenAPI:** `GET /openapi.json`; interfaz de desarrollo `/docs`.  
-**Estado:** inventario estático contrastado con los routers versionados. La ejecución OpenAPI en CI se añade como control de consistencia; las pruebas locales de navegador quedan para la Fase 13.
+**Última actualización:** Etapa 2, Fases 4–7.  
+**Fuente de verdad:** OpenAPI generado por FastAPI y verificado por scripts/validate_api_inventory.py.  
+**Operaciones HTTP:** 117.
 
-## Operaciones registradas
+El inventario se mantiene explícito para detectar cambios de contrato. CI falla si falta una operación documentada o aparece una ruta nueva sin registrar. Los módulos 3 y 6 se integraron desde la entrega de Nelson; los módulos 1, 2 y 4 se completaron en la Etapa 2.
 
-| Método | Ruta | Área | Estado real |
+| Método | Ruta | Módulo | Estado |
 |---|---|---|---|
-| GET | `/api/v1/health` | Sistema | Implementado; comprueba conexión PostgreSQL |
-| GET | `/api/v1/hotels` | Hoteles | Implementado; filtro activo, límite y offset |
-| GET | `/api/v1/hotels/{hotel_id}` | Hoteles | Implementado; detalle |
-| GET | `/api/v1/hotels/{hotel_id}/rooms` | Habitaciones | Implementado; estado permitido, límite 1–200 y offset |
-| GET | `/api/v1/hotels/{hotel_id}/currencies` | Monedas | Implementado; límite 1–200 y offset |
-| GET | `/api/v1/hotels/{hotel_id}/room-rates` | Tarifas habitación | Implementado; tipo, moneda, fecha y paginación |
-| POST | `/api/v1/hotels/{hotel_id}/room-rates` | Tarifas habitación | Implementado; validación y conflicto de vigencia |
-| GET | `/api/v1/reservations` | Reservas | Implementado; filtros hotel/estado y paginación |
-| GET | `/api/v1/reservations/{reservation_id}` | Reservas | Implementado; detalle con habitaciones, huéspedes y asignaciones |
-| POST | `/api/v1/reservations` | Reservas | Implementado; alta transaccional inicial |
-| GET | `/api/v1/clients` | Clientes | Implementado; búsqueda, tipo y paginación |
-| GET | `/api/v1/clients/{client_id}` | Clientes | Implementado; detalle persona/empresa |
-| POST | `/api/v1/clients` | Clientes | Implementado; alta persona o empresa transaccional |
+| GET | `/api/v1/cities` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotel-categories` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/currencies` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}/availability` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/clients/from-person/{person_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/people` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/people` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/people/{person_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/people/{person_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/reservations/{reservation_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/reservations/{reservation_id}/rooms` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/reservations/{reservation_id}/rooms/{room_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/reservations/{reservation_id}/guests` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/reservations/{reservation_id}/guests/{person_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/reservations/{reservation_id}/guests/{person_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PUT | `/api/v1/reservations/{reservation_id}/assignments` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/reservations/{reservation_id}/status` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/hotels` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/hotels/{hotel_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/room-types` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/room-types` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/room-types/{type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/room-types/{type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/room-types/{type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/hotels/{hotel_id}/rooms` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/hotels/{hotel_id}/rooms/{room_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/hotels/{hotel_id}/currencies` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/hotels/{hotel_id}/currencies/{currency_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/hotels/{hotel_id}/currencies/{currency_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/hotels/{hotel_id}/room-rates/{rate_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/service-categories` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/service-categories` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/service-categories/{category_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/service-categories/{category_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/service-categories/{category_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/services` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/services` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/services/{service_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/services/{service_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/services/{service_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}/services` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/hotels/{hotel_id}/services` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}/services/{service_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/hotels/{hotel_id}/services/{service_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/hotels/{hotel_id}/services/{service_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}/service-rates` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/hotels/{hotel_id}/service-rates` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/service-requests` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/service-requests` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/service-requests/{request_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/service-requests/{request_id}` | Módulo 4 · Servicios | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/health` | Sistema | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}/rooms` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}/currencies` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/hotels/{hotel_id}/room-rates` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/hotels/{hotel_id}/room-rates` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/reservations` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/reservations/{reservation_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/reservations` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/clients` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/clients/{client_id}` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/clients` | Módulo 2 · Personas y reservas | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/departments` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/departments` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/departments/{department_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/departments/{department_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/departments/{department_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/positions` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/positions` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/positions/{position_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/positions/{position_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/positions/{position_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/employees` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/employees` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/employees/{employee_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/employees/{employee_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/employees/{employee_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/employee-schedules` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/employee-schedules` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/employee-schedules/{schedule_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/employee-schedules/{schedule_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/employee-schedules/{schedule_id}` | Módulo 3 · Empleados | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/facilities/types` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/facilities/types` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/facilities/types/{facility_type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/facilities/types/{facility_type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/facilities/types/{facility_type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/facilities` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/facilities` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/facilities/{facility_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/facilities/{facility_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/facilities/{facility_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/equipment/types` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/equipment/types` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/equipment/types/{equipment_type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/equipment/types/{equipment_type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/equipment/types/{equipment_type_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/equipment` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/equipment` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/equipment/{equipment_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/equipment/{equipment_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/equipment/{equipment_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/incidents` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/incidents` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/incidents/{incident_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/incidents/{incident_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/incidents/{incident_id}` | Módulo 1 · Hoteles y habitaciones | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/maintenance-interventions` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/maintenance-interventions` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| GET | `/api/v1/maintenance-interventions/{intervention_id}` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/maintenance-interventions/{intervention_id}` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/maintenance-interventions/{intervention_id}` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| POST | `/api/v1/maintenance-interventions/{intervention_id}/employees` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| PATCH | `/api/v1/maintenance-interventions/{intervention_id}/employees/{employee_id}` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+| DELETE | `/api/v1/maintenance-interventions/{intervention_id}/employees/{employee_id}` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
 
-**Total actual: 13 operaciones HTTP.** No se contabilizan `GET /` ni `GET /openapi.json` como operaciones de negocio; ambos son endpoints técnicos de FastAPI.
+## Reglas de versionado
 
-## Áreas sin endpoints de negocio completos
-
-- Módulo 1: alta/edición de hoteles y habitaciones, gestión de monedas y ciclo completo de tarifas.
-- Módulo 2: actualización de personas/clientes, huéspedes, disponibilidad completa, modificación, confirmación, cancelación, check-in/check-out y consulta avanzada de reservas.
-- Módulo 3: departamentos, cargos, empleados y horarios.
-- Módulo 4: categorías, catálogo, oferta por hotel, tarifas y solicitudes de servicios.
-- Módulo 5: métodos de pago, facturas, detalles, emisión/anulación, pagos y saldo.
-- Módulo 6: instalaciones, tipos/equipamiento, incidencias, intervenciones y asignación de empleados.
-- Seguridad: autenticación, autorización, permisos y aislamiento de hotel todavía no implementados.
-
-## Listados, límites y ordenación
-
-- Todos los listados iniciales usan `limit` (predeterminado 50, máximo 200) y `offset` no negativo.
-- Hoteles, habitaciones, monedas, tarifas, reservas y clientes tienen ordenación determinista con un identificador como desempate cuando corresponde.
-- El filtro `state` de habitaciones solo admite los cinco estados definidos por PostgreSQL.
-
-## Contrato y errores
-
-- 404: hotel/cliente/reserva no encontrado.
-- 409: conflicto de integridad, unicidad, solapamiento o concurrencia.
-- 422: payload, formato, rango o relación inválida. Incluye `detail` y `error.fields` con ubicación/mensaje/tipo, sin devolver el valor enviado.
-- 500: error inesperado, con mensaje genérico al cliente y código `INTERNAL_ERROR`; no expone SQL, stack trace ni datos personales.
-- Las listas tienen límites máximos en los endpoints que ya implementan paginación. La homogeneización de todos los listados es parte de la Fase 3.
-- Las operaciones administrativas no deben exponerse públicamente hasta terminar autenticación, autorización y aislamiento por hotel.
-
-## Verificación reproducible
-
-Desde `backend/` con dependencias instaladas:
-
-```bash
-python -c "from app.main import app; print(app.openapi()['paths'])"
-```
-
-La CI ejecuta las pruebas PostgreSQL y el smoke test de primer arranque. Este inventario se debe actualizar junto al contrato cuando se agregue o modifique cualquier endpoint.
+- Todas las rutas administrativas se publican bajo /api/v1.
+- Los filtros y límites se documentan por recurso; el tamaño de página se limita a 200.
+- Los errores de validación usan 422; recursos inexistentes 404; conflictos de integridad y de estado 409.
+- No se considera seguro exponer estos endpoints en producción pública hasta completar autenticación, permisos y aislamiento por hotel en la Fase 11.
