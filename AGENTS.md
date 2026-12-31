@@ -24,7 +24,10 @@ When the runtime supports subagents, use the matching task profiles in `docs/age
 
 | Work | Required project skill |
 |---|---|
-| Project coordination, task assignment, integration, PR review | `hotelmanager-project-lead` |
+| Project coordination, task assignment, integration, PR review | `hotelmanager-project-lead` + `hotelmanager-domain-rules` |
+| Business rules, lifecycle transitions, decision records | `hotelmanager-domain-rules` |
+| Cross-layer field validation, masks, normalization and data quality | `hotelmanager-validation-engineer` |
+| Local PostgreSQL creation, first-run initialization, pool lifecycle | `hotelmanager-local-runtime-engineer` |
 | PostgreSQL schema, SQL, migrations, constraints, triggers, views | `hotelmanager-database-engineer` |
 | FastAPI, Python, API, services, repositories, transactions | `hotelmanager-backend-engineer` |
 | React/web UI, API client, frontend implementation | `hotelmanager-frontend-engineer` |
