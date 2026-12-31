@@ -1,12 +1,12 @@
 # Frontend HotelManager
 
-Entrega inicial recuperada desde la rama de Jorge `frontend/mock-first-delivery` mediante una integración selectiva en `integration/frontend-recovery` (PR #5). La rama original tenía historial divergente y no se fusionó directamente.
+Entrega inicial recuperada selectivamente desde la rama de Jorge `frontend/mock-first-delivery` e integrada en `main` mediante PR #5 (merge commit `fbe28ef71d55a3e032dca942b3d2e1db72718695`). La rama original tenía historial divergente y no se fusionó directamente.
 
 ## Estado de integración
 
 - Código fuente React + TypeScript + Vite recuperado en `frontend/hotelmanager/`.
 - Incluye modo mock, cliente REST tipado, vistas iniciales conectadas a la API para hoteles, habitaciones, clientes y reservas, y pruebas unitarias Vitest.
-- La integración a `main` depende de que PR #5 pase el workflow Frontend checks y sea fusionado.
+- PR #5 está fusionado. Frontend checks run 52886154588 terminó en success: instalación, typecheck, 5 pruebas Vitest y build.
 - Las pruebas visuales y de navegador contra PostgreSQL local quedan pendientes para ejecutarse en una PC. No se han realizado en esta iteración.
 
 ## Ejecución
