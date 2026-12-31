@@ -59,6 +59,10 @@ jobs:
       - name: Validate agent skills and teammate prompts
         run: python scripts/validate_agent_assets.py
 
+      - name: Verify OpenAPI route inventory
+        working-directory: backend
+        run: PYTHONPATH=. python ../scripts/validate_api_inventory.py
+
       - name: Restore exact SQL source files
         run: python database/restore_reference.py --output-dir database/source/restored
 
