@@ -192,7 +192,8 @@ def authenticate(conn, token: str) -> dict | None:
         (all_ids,),
     ).fetchall()
     names_by_id = {item["id_hotel"]: item["nombre"] for item in names}
-    _set_hotel_context(conn, [row["id_hotel"]])
+    allowed_ids = all_ids if row["rol"] == "ADMIN_CADENA" else [row["id_hotel"]]
+    _set_hotel_context(conn, allowed_ids)
     conn.execute(
         "UPDATE sesion_usuario SET ultimo_uso = now() WHERE id_sesion = %s",
         (row["id_sesion"],),
