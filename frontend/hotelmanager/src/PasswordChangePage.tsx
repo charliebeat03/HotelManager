@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { KeyRound, ShieldCheck } from 'lucide-react';
 import { authApi, type ApiAuthSession } from './api';
 
-export default function PasswordChangePage({ session, onComplete }: { session: ApiAuthSession; onComplete: (next: ApiAuthSession) => void }) {
+export default function PasswordChangePage({ onComplete }: { onComplete: (next: ApiAuthSession) => void }) {
   const [current, setCurrent] = useState('');
   const [next, setNext] = useState('');
   const [confirm, setConfirm] = useState('');
