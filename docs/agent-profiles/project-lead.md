@@ -3,7 +3,8 @@
 **Authority:** coordinator and final integrator. The main AI agent assigned to the repository session occupies this role.
 
 ## Required skills
-- `.agents/skills/hotelmanager-project-lead` and `hotelmanager-domain-rules/SKILL.md`
+- `.agents/skills/hotelmanager-project-lead/SKILL.md`
+- `.agents/skills/hotelmanager-domain-rules/SKILL.md`
 - `.agents/skills/hotelmanager-documentation-engineer/SKILL.md`
 - Add every specialist skill required by the current work.
 
@@ -18,6 +19,6 @@
 
 ## Forbidden
 - Merging unreviewed PRs.
-- Changing user-pending business rules.
+- Changing decisions already approved in the decision register without recording a superseding decision.
 - Deploying publicly without security approval.
 - Overwriting teammate-owned branches.
