@@ -62,6 +62,13 @@ def update_hotel(conn, hotel_id, payload):
     _validate_hotel_refs(conn, changes.get("id_ciudad"), changes.get("id_categoria_hotel"))
     try:
         with conn.transaction():
+            if changes.get("activo") is False:
+                active = conn.execute(
+                    "SELECT 1 FROM reserva WHERE id_hotel=%s AND estado IN ('PENDIENTE','CONFIRMADA','EN_CURSO') LIMIT 1",
+                    (hotel_id,),
+                ).fetchone()
+                if active is not None:
+                    raise ServiceError(409, "No se puede desactivar un hotel con reservas abiertas")
             row = repo.update_hotel(conn, hotel_id, changes)
             if row is None:
                 raise ServiceError(404, "Hotel no encontrado")
@@ -94,9 +101,26 @@ def create_room_type(conn, payload):
 
 
 def update_room_type(conn, type_id, payload):
+    changes = payload.model_dump(exclude_unset=True)
     try:
         with conn.transaction():
-            row = repo.update_room_type(conn, type_id, payload.model_dump(exclude_unset=True))
+            current = repo.get_room_type(conn, type_id)
+            if current is None:
+                raise ServiceError(404, "Tipo de habitación no encontrado")
+            if "capacidad_maxima" in changes and changes["capacidad_maxima"] < current["capacidad_maxima"]:
+                overflow = conn.execute(
+                    """SELECT 1 FROM habitacion hab
+                       JOIN reserva_habitacion rh ON rh.id_habitacion=hab.id_habitacion AND rh.estado_asignacion='ACTIVA'
+                       JOIN asignacion_huesped_habitacion ahh
+                         ON ahh.id_reserva=rh.id_reserva AND ahh.id_habitacion=rh.id_habitacion
+                       WHERE hab.id_tipo_habitacion=%s
+                       GROUP BY hab.id_habitacion
+                       HAVING count(ahh.id_persona)>%s LIMIT 1""",
+                    (type_id, changes["capacidad_maxima"]),
+                ).fetchone()
+                if overflow is not None:
+                    raise ServiceError(409, "No se puede reducir la capacidad por debajo de huéspedes ya asignados")
+            row = repo.update_room_type(conn, type_id, changes)
             if row is None:
                 raise ServiceError(404, "Tipo de habitación no encontrado")
             return row
@@ -137,6 +161,16 @@ def update_room(conn, hotel_id, room_id, payload):
         raise ServiceError(422, "El tipo de habitación indicado no existe")
     try:
         with conn.transaction():
+            if "id_tipo_habitacion" in changes:
+                target = repo.get_room_type(conn, changes["id_tipo_habitacion"])
+                assigned = conn.execute(
+                    """SELECT count(*) AS total FROM asignacion_huesped_habitacion ahh
+                       JOIN reserva_habitacion rh ON rh.id_reserva=ahh.id_reserva AND rh.id_habitacion=ahh.id_habitacion
+                       WHERE ahh.id_habitacion=%s AND rh.estado_asignacion='ACTIVA'""",
+                    (room_id,),
+                ).fetchone()["total"]
+                if assigned > target["capacidad_maxima"]:
+                    raise ServiceError(409, "El nuevo tipo no admite la cantidad de huéspedes ya asignados")
             row = repo.update_room(conn, hotel_id, room_id, changes)
             if row is None:
                 raise ServiceError(404, "Habitación no encontrada en el hotel indicado")
@@ -223,6 +257,9 @@ def update_room_rate(conn, hotel_id, rate_id, payload):
             ).fetchone()
             if current is None:
                 raise ServiceError(404, "Tarifa de habitación no encontrada")
+            today = conn.execute("SELECT CURRENT_DATE AS today").fetchone()["today"]
+            if current["fecha_inicio"] <= today:
+                raise ServiceError(409, "Una tarifa vigente o histórica es inmutable; crea un nuevo tramo para modificar el precio")
             effective_start = changes.get("fecha_inicio", current["fecha_inicio"])
             effective_end = changes.get("fecha_fin", current["fecha_fin"])
             if effective_end is not None and effective_end < effective_start:
