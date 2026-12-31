@@ -37,3 +37,8 @@ jobs:
             echo '---|---:|---|---|---|---|---:|---:|---:'
             sed 's/|/|/g' schema.txt
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stage2-schema
+          path: schema.txt
