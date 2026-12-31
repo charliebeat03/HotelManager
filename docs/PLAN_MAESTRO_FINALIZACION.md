@@ -102,7 +102,7 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 ## Fase 2. Consolidar base de datos y estrategia de cambios
 
-**Estado de ejecución:** restauración SHA-256 y ejecución PostgreSQL 16 ya forman parte de CI; se añadió política de migraciones y bootstrap local seguro. La prueba CI de primer arranque aún debe aprobarse en esta etapa.
+**Estado de ejecución:** completada. Restauración SHA-256, esquema, seed, consultas, pruebas negativas y bootstrap de primer arranque/idempotencia aprobados en PostgreSQL 16 CI (run 52891725142). Política de migraciones y guía local documentadas.
 
 **Responsable:** líder + perfil Database Engineer; apoyo de Nelson para sus tablas.
 
@@ -116,11 +116,11 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 
 **Archivos previstos:** `database/migrations/`, `database/README.md`, `scripts/` para inicialización/validación si procede, workflow PostgreSQL y pruebas.
 
-**Criterio de salida:** bootstrap de primer arranque aprobado en PostgreSQL 16 CI, restaurador verifica SHA-256, esquema y seed se cargan solo en BD recién creada, instrucciones Windows/Linux documentadas, fuente original preservada y migraciones con política reproducible. La prueba visual local de PC se realiza en Fase 13.
+**Criterio de salida:** cumplido. Bootstrap de primer arranque aprobado en PostgreSQL 16 CI, restaurador verifica SHA-256, esquema y seed se cargan solo en BD recién creada, instrucciones Windows/Linux documentadas, fuente original preservada y migraciones con política reproducible. La prueba visual local de PC se realiza en Fase 13.
 
 ## Fase 3. Endurecer infraestructura backend
 
-**Estado de ejecución:** configuración validada (incluye rechazo de credenciales locales predeterminadas en producción), CORS explícito, errores HTTP/422/500 normalizados, logs JSON sanitizados, pool con cierre probado, bootstrap integrado y paginación acotada en los listados iniciales. Cierre sujeto a CI.
+**Estado de ejecución:** completada. Configuración validada, CORS explícito, errores HTTP/422/500 normalizados, logs JSON sanitizados, pool con cierre probado, bootstrap integrado y paginación acotada en los listados iniciales. CI PostgreSQL run 52891725142 aprobada con 57 pruebas Python.
 
 **Responsable:** líder + Backend Engineer + Security Engineer.
 
@@ -134,7 +134,7 @@ Antes de implementar reglas sensibles, resolver y registrar en `docs/DECISIONES_
 8. Añadir pruebas unitarias de configuración, errores, CORS permitido/denegado y cierre del pool (incluido fallo al abrir).
 9. Mantener OpenAPI como contrato verificable, no como documentación manual desconectada del código.
 
-**Criterio de salida:** arranque y apagado previsibles; errores uniformes; configuración local documentada; suite backend verde en CI.
+**Criterio de salida:** cumplido. Arranque y apagado previsibles; errores uniformes; configuración local documentada; suite backend verde en CI (57 pruebas).
 
 ## Fase 4. Completar módulo 1: hoteles, monedas, habitaciones y tarifas
 
