@@ -34,7 +34,7 @@ La lista/detalle de hotel devuelve id_hotel, nombre, direccion, telefono, email,
 
 - GET /reservations?hotel_id={id}&status=PENDIENTE&limit=50&offset=0
 - GET /reservations/{reservationId}
-- POST /reservations crea una reserva y sus habitaciones, huéspedes y asignaciones en una sola transacción (implementación preliminar no validada contra PostgreSQL real).
+- POST /reservations crea una reserva y sus habitaciones, huéspedes y asignaciones en una sola transacción. El flujo se valida en CI contra PostgreSQL 16, pero no cubre todavía el ciclo de vida completo.
 
 Payload preliminar de creación:
 
@@ -58,7 +58,7 @@ Payload preliminar de creación:
 }
 ~~~
 
-rooms y guests requieren al menos un elemento. Las fechas de salida deben ser posteriores a las de entrada. El código comprueba que la habitación pertenezca al hotel y que la moneda esté habilitada. El resto de claves foráneas, unicidad, disponibilidad y solapamientos depende de restricciones de base de datos que todavía deben verificarse ejecutando el SQL original.
+rooms y guests requieren al menos un elemento. Las fechas de salida deben ser posteriores a las de entrada. El código comprueba que la habitación pertenezca al hotel y que la moneda esté habilitada. Las claves foráneas, unicidad y exclusión GiST se ejecutan en PostgreSQL 16 CI. Las reglas de capacidad y asignación completa de huéspedes se incorporarán al completar el ciclo de reservas conforme a PD-06.
 
 HTTP 201 devuelve el encabezado de la reserva; HTTP 409 se usa para conflictos de integridad; HTTP 422 para datos o relaciones inválidas. El detalle incluye rooms[], guests[] y assignments[].
 
