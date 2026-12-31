@@ -20,7 +20,7 @@ EXPECTED = {
     ("GET", "/api/v1/reservations/{reservation_id}"),
     ("POST", "/api/v1/reservations"),
     ("GET", "/api/v1/clients"),
-    ("GET", "/api/v1/clients/{id_cliente}"),
+    ("GET", "/api/v1/clients/{client_id}"),
     ("POST", "/api/v1/clients"),
 }
 
