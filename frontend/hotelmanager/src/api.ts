@@ -272,3 +272,13 @@ export const maintenanceApi = {
   incidents: (params: { estado?: string; prioridad?: string } = {}) => request<Record<string, unknown>[]>(`/incidents${query(params)}`),
   interventions: (params: { id_incidencia?: number } = {}) => request<Record<string, unknown>[]>(`/maintenance-interventions${query(params)}`),
 };
+
+
+export type ApiCity = { id_ciudad: number; nombre: string; pais: string };
+export type ApiHotelCategory = { id_categoria_hotel: number; nombre: string; estrellas: number };
+export type ApiGlobalCurrency = { id_moneda: number; codigo_iso: string; nombre: string; simbolo: string; decimales: number };
+export const referenceApi = {
+  cities: (q?: string) => request<ApiCity[]>(`/cities${query({ q, limit: 200, offset: 0 })}`),
+  hotelCategories: () => request<ApiHotelCategory[]>('/hotel-categories'),
+  currencies: (q?: string) => request<ApiGlobalCurrency[]>(`/currencies${query({ q, limit: 200, offset: 0 })}`),
+};
