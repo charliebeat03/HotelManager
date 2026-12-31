@@ -24,6 +24,11 @@ def test_create_update_hotel_and_reject_duplicate_name(api_client):
     hotel_id = created.json()["id_hotel"]
     duplicate = api_client.post("/api/v1/hotels", json=payload)
     assert duplicate.status_code == 409
+    with pool.connection() as conn:
+        currency_id=conn.execute("SELECT id_moneda FROM moneda ORDER BY id_moneda LIMIT 1").fetchone()["id_moneda"]
+    currency=api_client.post(f"/api/v1/hotels/{hotel_id}/currencies",json={"id_moneda":currency_id,"es_principal":False})
+    assert currency.status_code==201,currency.text
+    assert currency.json()["es_principal"] is True
     updated = api_client.patch(f"/api/v1/hotels/{hotel_id}", json={"telefono": "+5350000000", "activo": False})
     assert updated.status_code == 200, updated.text
     assert updated.json()["activo"] is False
@@ -64,6 +69,8 @@ def test_hotel_currency_primary_is_unique_and_primary_cannot_be_removed(api_clie
     })
     assert enabled.status_code == 201, enabled.text
     assert enabled.json()["es_principal"] is True
+    unset_primary=api_client.patch(f"/api/v1/hotels/{hotel_id}/currencies/{currency_id}",json={"es_principal":False})
+    assert unset_primary.status_code==409
     rows = api_client.get(f"/api/v1/hotels/{hotel_id}/currencies").json()
     assert sum(1 for row in rows if row["es_principal"]) == 1
     blocked = api_client.delete(f"/api/v1/hotels/{hotel_id}/currencies/{currency_id}")
