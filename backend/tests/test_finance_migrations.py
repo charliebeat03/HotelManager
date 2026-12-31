@@ -71,6 +71,9 @@ def test_financial_migration_is_registered_and_payment_trigger_persists_conversi
                             "UPDATE pago SET monto = 0.02 WHERE id_pago = %s",
                             (payment["id_pago"],),
                         )
+                with pytest.raises(psycopg.errors.CheckViolation):
+                    with conn.transaction():
+                        conn.execute("DELETE FROM pago WHERE id_pago = %s", (payment["id_pago"],))
                 conn.execute(
                     "UPDATE pago SET estado = 'ANULADO' WHERE id_pago = %s",
                     (payment["id_pago"],),
