@@ -121,40 +121,69 @@ def _role_can_access(method: str, path: str, role: str) -> bool:
     return False
 
 
-@app.middleware("http")
-async def authentication_and_authorization(request: Request, call_next):
-    path = request.url.path
-    public_paths = {
-        f"{settings.api_v1_prefix}/health",
-        f"{settings.api_v1_prefix}/auth/login",
-    }
-    if request.method == "OPTIONS" or path in public_paths or not path.startswith(settings.api_v1_prefix):
-        return await call_next(request)
+class AuthenticationASGIMiddleware:
+    def __init__(self, app):
+        self.app = app
 
-    authorization = request.headers.get("authorization", "")
-    scheme, _, token = authorization.partition(" ")
-    if scheme.lower() != "bearer" or not token.strip():
-        return _auth_error_response(request, 401, "Autenticación requerida.", "AUTH_REQUIRED", challenge=True)
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
 
-    try:
-        with pool.connection() as connection:
-            auth = auth_service.authenticate(connection, token.strip())
-    except Exception:
-        logger.exception("auth_session_validation_failed", extra={"request_path": path})
-        return _auth_error_response(request, 503, "No se pudo validar la sesión.", "AUTH_UNAVAILABLE")
+        request = Request(scope, receive)
+        path = request.url.path
+        public_paths = {
+            f"{settings.api_v1_prefix}/health",
+            f"{settings.api_v1_prefix}/auth/login",
+        }
+        if request.method == "OPTIONS" or path in public_paths or not path.startswith(settings.api_v1_prefix):
+            await self.app(scope, receive, send)
+            return
 
-    if auth is None:
-        return _auth_error_response(request, 401, "La sesión no existe, expiró o fue revocada.", "SESSION_INVALID", challenge=True)
+        authorization = request.headers.get("authorization", "")
+        scheme, _, token = authorization.partition(" ")
+        if scheme.lower() != "bearer" or not token.strip():
+            response = _auth_error_response(
+                request, 401, "Autenticación requerida.", "AUTH_REQUIRED", challenge=True
+            )
+            await response(scope, receive, send)
+            return
 
-    if not _role_can_access(request.method, path, auth["rol"]):
-        return _auth_error_response(request, 403, "Su rol no tiene permiso para esta operación.", "ROLE_FORBIDDEN")
+        try:
+            with pool.connection() as connection:
+                auth = auth_service.authenticate(connection, token.strip())
+        except Exception as exc:
+            logger.error(
+                "auth_session_validation_failed",
+                extra={"request_path": path, "exception_type": type(exc).__name__},
+            )
+            response = _auth_error_response(
+                request, 503, "No se pudo validar la sesión.", "AUTH_UNAVAILABLE"
+            )
+            await response(scope, receive, send)
+            return
 
-    request.state.auth = auth
-    context_token = current_auth_context.set(auth)
-    try:
-        return await call_next(request)
-    finally:
-        current_auth_context.reset(context_token)
+        if auth is None:
+            response = _auth_error_response(
+                request, 401, "La sesión no existe, expiró o fue revocada.",
+                "SESSION_INVALID", challenge=True
+            )
+            await response(scope, receive, send)
+            return
+
+        if not _role_can_access(request.method, path, auth["rol"]):
+            response = _auth_error_response(
+                request, 403, "Su rol no tiene permiso para esta operación.", "ROLE_FORBIDDEN"
+            )
+            await response(scope, receive, send)
+            return
+
+        request.state.auth = auth
+        context_token = current_auth_context.set(auth)
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            current_auth_context.reset(context_token)
 
 
 @app.middleware("http")
@@ -238,5 +267,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 def root():
     return {"name": settings.app_name, "version": app.version, "docs": "/docs"}
 
+
+app.add_middleware(AuthenticationASGIMiddleware)
 
 app.include_router(api_router, prefix=settings.api_v1_prefix)
