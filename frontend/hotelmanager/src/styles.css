@@ -137,3 +137,12 @@ tbody tr:hover{background:rgba(22,139,140,.045)}
  .maintenance-actions{white-space:normal}
  .billing-page .panel-title{align-items:flex-start;flex-direction:column}
 }
+
+.live-dashboard{display:grid;gap:18px}
+.dashboard-live-heading{align-items:center}
+.live-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.revenue-line,.reservation-stat{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--hm-line)}
+.revenue-line strong{font-size:18px;color:var(--hm-ink)}
+.reservation-stat b{font-size:18px}
+@media(max-width:900px){.live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.live-metrics{grid-template-columns:1fr}.dashboard-live-heading{align-items:flex-start;flex-direction:column}}
