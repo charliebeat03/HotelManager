@@ -114,7 +114,7 @@ def update_room_type(conn, type_id, payload):
                        JOIN asignacion_huesped_habitacion ahh
                          ON ahh.id_reserva=rh.id_reserva AND ahh.id_habitacion=rh.id_habitacion
                        WHERE hab.id_tipo_habitacion=%s
-                       GROUP BY hab.id_habitacion
+                       GROUP BY hab.id_habitacion,rh.id_reserva
                        HAVING count(ahh.id_persona)>%s LIMIT 1""",
                     (type_id, changes["capacidad_maxima"]),
                 ).fetchone()
@@ -164,12 +164,13 @@ def update_room(conn, hotel_id, room_id, payload):
             if "id_tipo_habitacion" in changes:
                 target = repo.get_room_type(conn, changes["id_tipo_habitacion"])
                 assigned = conn.execute(
-                    """SELECT count(*) AS total FROM asignacion_huesped_habitacion ahh
+                    """SELECT 1 FROM asignacion_huesped_habitacion ahh
                        JOIN reserva_habitacion rh ON rh.id_reserva=ahh.id_reserva AND rh.id_habitacion=ahh.id_habitacion
-                       WHERE ahh.id_habitacion=%s AND rh.estado_asignacion='ACTIVA'""",
-                    (room_id,),
-                ).fetchone()["total"]
-                if assigned > target["capacidad_maxima"]:
+                       WHERE ahh.id_habitacion=%s AND rh.estado_asignacion='ACTIVA'
+                       GROUP BY rh.id_reserva HAVING count(*)>%s LIMIT 1""",
+                    (room_id,target["capacidad_maxima"]),
+                ).fetchone()
+                if assigned is not None:
                     raise ServiceError(409, "El nuevo tipo no admite la cantidad de huéspedes ya asignados")
             row = repo.update_room(conn, hotel_id, room_id, changes)
             if row is None:
