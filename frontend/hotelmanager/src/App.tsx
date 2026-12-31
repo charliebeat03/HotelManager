@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Activity, BedDouble, Bell, Building2, CalendarDays, ChevronDown, CircleDollarSign, LayoutDashboard, Menu, Plus, Search, Users, X, Package } from 'lucide-react';
+import { Activity, BedDouble, Bell, Building2, CalendarDays, ChevronDown, CircleDollarSign, LayoutDashboard, Menu, Plus, Search, Users, X, Package, Wrench } from 'lucide-react';
 import ClientsPage from './ClientsPage';
 import RoomsPage from './RoomsPage';
 import HotelsPage from './HotelsPage';
@@ -8,14 +8,16 @@ import TariffsPage from './TariffsPage';
 import PeoplePage from './PeoplePage';
 import ServicesPage from './ServicesPage';
 import EmployeesPage from './EmployeesPage';
+import MaintenancePage from './MaintenancePage';
+import BillingPage from './BillingPage';
 import ApiHealthIndicator from './ApiHealthIndicator';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { getHotels, getReservations, saveHotels, saveReservations, type Reservation } from './data';
 
-type Section='Dashboard'|'Hoteles'|'Habitaciones'|'Tarifas'|'Reservas'|'Clientes'|'Huéspedes'|'Servicios'|'Empleados'|'Facturación';
+type Section='Dashboard'|'Hoteles'|'Habitaciones'|'Tarifas'|'Reservas'|'Clientes'|'Huéspedes'|'Servicios'|'Empleados'|'Facturación'|'Mantenimiento';
 const nav:{label:Section;icon:typeof LayoutDashboard}[]=[
  {label:'Dashboard',icon:LayoutDashboard},{label:'Hoteles',icon:Building2},{label:'Habitaciones',icon:BedDouble},{label:'Tarifas',icon:CircleDollarSign},
- {label:'Reservas',icon:CalendarDays},{label:'Clientes',icon:Users},{label:'Huéspedes',icon:Users},{label:'Servicios',icon:Package},{label:'Empleados',icon:Users},{label:'Facturación',icon:CircleDollarSign}
+ {label:'Reservas',icon:CalendarDays},{label:'Clientes',icon:Users},{label:'Huéspedes',icon:Users},{label:'Servicios',icon:Package},{label:'Empleados',icon:Users},{label:'Mantenimiento',icon:Wrench},{label:'Facturación',icon:CircleDollarSign}
 ];
 const money=(n:number)=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'USD',maximumFractionDigits:0}).format(n);
 export default function App(){
@@ -46,7 +48,8 @@ export default function App(){
    {section==='Tarifas'&&(apiMode?<TariffsPage/>:<section className="panel empty"><CircleDollarSign size={34}/><h2>Tarifas</h2><p>Activa el modo API para administrar tarifas reales.</p></section>)}
    {section==='Servicios'&&(apiMode?<ServicesPage/>:<section className="panel empty"><Package size={34}/><h2>Servicios</h2><p>Vista de demostración sin persistencia.</p></section>)}
    {section==='Empleados'&&(apiMode?<EmployeesPage/>:<section className="panel empty"><Users size={34}/><h2>Empleados</h2><p>Vista de demostración sin persistencia.</p></section>)}
-   {section==='Facturación'&&<section className="panel empty"><CircleDollarSign size={34}/><h2>Facturación y pagos</h2><p>La vista de facturación se habilitará al integrar las entidades y operaciones del backend.</p></section>}
+   {section==='Facturación'&&(apiMode?<BillingPage/>:<section className="panel empty"><CircleDollarSign size={34}/><h2>Facturación y pagos</h2><p>Activa el modo API para registrar facturas y pagos reales.</p></section>)}
+   {section==='Mantenimiento'&&(apiMode?<MaintenancePage/>:<section className="panel empty"><Wrench size={34}/><h2>Mantenimiento</h2><p>Activa el modo API para gestionar instalaciones, equipos e incidencias.</p></section>)}
    <footer>HotelManager <span>•</span> {apiMode?'Modo API en módulos disponibles · Dashboard demo':'Entorno de demostración · Los cambios se guardan en este navegador.'}</footer></div>
   </main>
   {modal&&<div className="modal-backdrop" role="presentation"><form className="modal" onSubmit={addHotel}><div className="modal-head"><h2>Registrar hotel</h2><button type="button" className="icon-btn" onClick={()=>setModal(false)} aria-label="Cerrar"><X/></button></div><label>Nombre del establecimiento<input required value={hotelName} onChange={e=>setHotelName(e.target.value)} placeholder="Ej. Hotel Mirador"/></label><label>Ciudad<input required value={city} onChange={e=>setCity(e.target.value)} placeholder="Ciudad"/></label><div className="modal-actions"><button type="button" className="secondary" onClick={()=>setModal(false)}>Cancelar</button><button className="primary">Guardar hotel</button></div></form></div>}
