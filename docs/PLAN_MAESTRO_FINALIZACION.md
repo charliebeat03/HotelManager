@@ -442,17 +442,11 @@ Un módulo solo se considera terminado cuando:
 
 ## Próximo orden de ejecución recomendado
 
-1. Terminar revisión, CI e integración del PR #5 y sincronizar documentación.
-2. Resolver las decisiones PD que bloquean los siguientes módulos.
-3. Consolidar migraciones y guía de base local.
-4. Corregir dashboard API y completar módulo 1.
-5. Completar el ciclo de vida del módulo 2.
-6. Integrar módulos 3 y 6 de Nelson por PR.
-7. Implementar módulos 4 y 5 con reglas financieras aprobadas.
-8. Completar frontend por módulo y seguridad.
-9. Ejecutar integración automatizada.
-10. Realizar pruebas visuales y funcionales en la PC local.
-11. Completar manuales, evidencias y materiales de exposición.
-12. Congelar versión académica y preparar la entrega.
-
+1. Cerrar Etapa 1: revisar y fusionar PR #6 en main; confirmar ambos workflows sobre el último commit y actualizar el SHA de continuidad.
+2. Iniciar Etapa 2 por Fase 4: completar módulo 1 (hoteles, monedas, habitaciones y tarifas), incluida alta/edición y validaciones de referencias.
+3. Ejecutar Fase 5: completar clientes/personas, huéspedes, disponibilidad, reservas multi-habitación y ciclo de vida conforme a las decisiones aprobadas.
+4. Ejecutar Fase 6: recibir, revisar e integrar por PR el módulo 3 de Nelson y preparar la integración del módulo 6 según el reparto.
+5. Ejecutar Fase 7: catálogo de servicios, oferta por hotel, tarifas y solicitudes.
+6. No iniciar Etapa 3 hasta que módulos 1–4 cumplan su Definition of Done y CI.
+7. Mantener pruebas visuales locales en la PC para la Fase 13; no simular su ejecución en CI.
 Este plan es una hoja de ruta viva: al cambiar una decisión o descubrir una restricción real, se actualiza aquí y en los documentos de estado antes de continuar con código.
