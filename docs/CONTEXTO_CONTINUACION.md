@@ -167,3 +167,45 @@ No te limites a proponer. Continúa ejecutando el siguiente trabajo que esté de
 - El plan detallado de cierre, con módulos, responsabilidades, decisiones pendientes, seguridad, pruebas locales, documentación y exposición, está en `docs/PLAN_MAESTRO_FINALIZACION.md`.
 - El usuario indicó que las pruebas visuales y de funcionamiento en navegador se realizarán localmente en una PC. Preparar checklist y datos, pero no crear proyecto Supabase ni servicios cloud.
 - PR #1 quedó cerrado como reemplazado por PR #5; PR #3 quedó cerrado como duplicado de PR #4. La ejecución push de main 52886642071 también terminó en success (instalación, typecheck, 5 Vitest y build). Después iniciar la Fase 1 del plan: resolver decisiones de negocio que bloqueen el siguiente módulo.
+
+
+## Etapa 1 — continuidad actualizada (2026-12-31)
+
+**Rama activa:** `stage/01-foundation`, creada desde main.  
+**PR de la Etapa 1:** pendiente de abrir/revisar cuando el conjunto esté listo.  
+**Main base:** `ee6cf1a8376ac6279478b97c0c8273fd5b52e77d` al iniciar esta etapa.
+
+### Distribución de fases
+- Etapa 1: fases 0–3 (cimientos y reglas).
+- Etapa 2: fases 4–7 (módulos 1–4).
+- Etapa 3: fases 8–11 (módulos 5–6, frontend y seguridad).
+- Etapa 4: fases 12–16 (integración, pruebas locales, manuales, exposición y aceptación).
+
+### Decisiones ya aprobadas
+PD-01 a PD-08 y reglas complementarias se encuentran en `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`. No volver a preguntarlas salvo que aparezca una contradicción real o cambie el alcance.
+
+### Skills nuevas
+- `.agents/skills/hotelmanager-domain-rules/SKILL.md`
+- `.agents/skills/hotelmanager-validation-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-local-runtime-engineer/SKILL.md`
+
+El pack cuenta con 11 skills; `scripts/validate_agent_assets.py` comprueba que se encuentren enlazadas a AGENTS, perfiles y prompts.
+
+### Implementación de la Etapa 1
+- Inventario API: `docs/API_INVENTARIO.md` (13 operaciones) y `scripts/validate_api_inventory.py`.
+- Registro de migraciones: `database/migrations/README.md`.
+- Guía bootstrap local: `docs/database/INICIALIZACION_LOCAL_Y_MIGRACIONES.md`.
+- Bootstrap runtime: `backend/app/core/database_bootstrap.py`, integrado al lifespan.
+- Configuración: `backend/app/core/config.py`; pool: `backend/app/db.py`; app/CORS/logging/500: `backend/app/main.py`.
+- Smoke test real PostgreSQL: `scripts/verify_backend_bootstrap.py`, invocado desde `.github/workflows/backend-postgres.yml`.
+- Tests añadidos: `backend/tests/test_runtime_config.py` y `backend/tests/test_database_bootstrap_unit.py`.
+
+### Reglas importantes del bootstrap
+- En desarrollo/test, el backend comprueba si la BD existe. Si no existe, la crea, verifica hashes de la referencia, aplica esquema y seed.
+- Solo inicializa una base creada por esa misma operación; una existente no se borra, trunca ni reinicializa.
+- Requiere usuario con CREATEDB y acceso a base administrativa `postgres`.
+- Producción exige `AUTO_CREATE_DATABASE=false`.
+- No crear Supabase ni servicios cloud.
+
+### Estado de verificación
+La rama está en construcción. No afirmar CI verde hasta revisar el run de PR. Las pruebas visuales locales se realizarán en la PC del responsable en Fase 13. Al cerrar la Etapa 1, integrar todo en main, actualizar el SHA y solo entonces iniciar Etapa 2.
