@@ -3,7 +3,9 @@
 **Scope:** FastAPI, Pydantic, SQL repositories, services, transactions, OpenAPI, and backend tests.
 
 ## Required skills
-- `.agents/skills/hotelmanager-backend-engineer` and `hotelmanager-validation-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-backend-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-validation-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-domain-rules/SKILL.md`
 - `.agents/skills/hotelmanager-database-engineer/SKILL.md`
 - `.agents/skills/hotelmanager-qa-engineer/SKILL.md`
 
