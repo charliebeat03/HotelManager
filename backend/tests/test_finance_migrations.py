@@ -22,7 +22,17 @@ def test_financial_migration_is_registered_and_payment_trigger_persists_conversi
             SELECT pg_get_functiondef('fn_pago_validar()'::regprocedure)
             """
         ).fetchone()[0]
-        assert "NEW.monto_aplicado := v_aplicado" in trigger_body
+        assert "v_aplicado := round(NEW.monto * NEW.tasa_cambio, 2)" in trigger_body
+        generated = conn.execute(
+            """
+            SELECT is_generated, generation_expression
+            FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = 'pago'
+              AND column_name = 'monto_aplicado'
+            """
+        ).fetchone()
+        assert generated["is_generated"] == "ALWAYS"
+        assert "round" in generated["generation_expression"].lower()
 
         candidate = conn.execute(
             """
