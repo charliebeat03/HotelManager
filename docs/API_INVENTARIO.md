@@ -1,8 +1,8 @@
 # Inventario de API v1
 
-**Última actualización:** Etapa 2, Fases 4–7.  
+**Última actualización:** Etapa 3, Fase 8 en implementación.  
 **Fuente de verdad:** OpenAPI generado por FastAPI y verificado por scripts/validate_api_inventory.py.  
-**Operaciones HTTP:** 117.
+**Operaciones HTTP:** 126.
 
 El inventario se mantiene explícito para detectar cambios de contrato. CI falla si falta una operación documentada o aparece una ruta nueva sin registrar. Los módulos 3 y 6 se integraron desde la entrega de Nelson; los módulos 1, 2 y 4 se completaron en la Etapa 2.
 
@@ -125,6 +125,16 @@ El inventario se mantiene explícito para detectar cambios de contrato. CI falla
 | POST | `/api/v1/maintenance-interventions/{intervention_id}/employees` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
 | PATCH | `/api/v1/maintenance-interventions/{intervention_id}/employees/{employee_id}` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
 | DELETE | `/api/v1/maintenance-interventions/{intervention_id}/employees/{employee_id}` | Módulo 6 · Mantenimiento | Implementado; cubierto por pruebas PostgreSQL y validador OpenAPI |
+
+| GET | `/api/v1/payment-methods` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| GET | `/api/v1/invoices` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| GET | `/api/v1/invoices/{invoice_id}` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| POST | `/api/v1/invoices` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| PATCH | `/api/v1/invoices/{invoice_id}` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| POST | `/api/v1/invoices/{invoice_id}/issue` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| POST | `/api/v1/invoices/{invoice_id}/void` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| POST | `/api/v1/invoices/{invoice_id}/payments` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+| POST | `/api/v1/payments/{payment_id}/void` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
 
 ## Reglas de versionado
 
