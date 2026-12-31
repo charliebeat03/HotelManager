@@ -129,6 +129,10 @@ export const clientApi = {
     request<{ id_cliente: number; tipo_cliente: 'PERSONA' | 'EMPRESA'; fecha_registro: string; id_persona: number | null; id_empresa: number | null }>(
       '/clients', { method: 'POST', body: JSON.stringify(payload) },
     ),
+  fromPerson: (personId: number) =>
+    request<{ id_cliente: number; tipo_cliente: 'PERSONA'; fecha_registro: string; id_persona: number; id_empresa: null }>(
+      `/clients/from-person/${personId}`, { method: 'POST' },
+    ),
 };
 
 
