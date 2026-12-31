@@ -1,6 +1,6 @@
 # Estado de implementación
 
-Última revisión documental y de GitHub: **2026-12-21**.
+Última revisión documental y de GitHub: **2026-12-31**.
 
 ## Integrado en main
 
@@ -104,7 +104,7 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 
 - PR #5 quedó fusionado en main mediante squash. Commit: `fbe28ef71d55a3e032dca942b3d2e1db72718695`.
 - GitHub Actions Frontend checks run 52886154588 terminó en success: instalación npm, typecheck, 5 pruebas Vitest y build.
-- Tras el merge, GitHub inició otra ejecución por push en main (run 52886642071); revisar su conclusión cuando finalice. La CI del PR ya valida el contenido del frontend que se integró.
+- Tras el merge, GitHub ejecutó Frontend checks por push en main (run 52886642071), también con conclusión success: instalación, typecheck, 5 pruebas Vitest y build.
 - PR #1 quedó cerrado como reemplazado por PR #5. PR #3 quedó cerrado como duplicado de la implementación integrada mediante PR #4. Las ramas fuente se conservan.
 - El frontend está recuperado e integrado, no terminado: dashboard demo en modo API; faltan módulos y flujos completos, autenticación/autorización y pruebas visuales locales en PC.
 - El plan maestro está disponible en `docs/PLAN_MAESTRO_FINALIZACION.md`.
