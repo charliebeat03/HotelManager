@@ -12,8 +12,8 @@
 | GET | `/api/v1/health` | Sistema | Implementado; comprueba conexión PostgreSQL |
 | GET | `/api/v1/hotels` | Hoteles | Implementado; filtro activo, límite y offset |
 | GET | `/api/v1/hotels/{hotel_id}` | Hoteles | Implementado; detalle |
-| GET | `/api/v1/hotels/{hotel_id}/rooms` | Habitaciones | Implementado; filtro de estado |
-| GET | `/api/v1/hotels/{hotel_id}/currencies` | Monedas | Implementado |
+| GET | `/api/v1/hotels/{hotel_id}/rooms` | Habitaciones | Implementado; estado permitido, límite 1–200 y offset |
+| GET | `/api/v1/hotels/{hotel_id}/currencies` | Monedas | Implementado; límite 1–200 y offset |
 | GET | `/api/v1/hotels/{hotel_id}/room-rates` | Tarifas habitación | Implementado; tipo, moneda, fecha y paginación |
 | POST | `/api/v1/hotels/{hotel_id}/room-rates` | Tarifas habitación | Implementado; validación y conflicto de vigencia |
 | GET | `/api/v1/reservations` | Reservas | Implementado; filtros hotel/estado y paginación |
