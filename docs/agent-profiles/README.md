@@ -4,9 +4,9 @@ Estos perfiles son instrucciones compactas para crear subagentes en plataformas 
 
 | Perfil | Archivo | Skill principal |
 |---|---|---|
-| Project Lead | `project-lead.md` | `hotelmanager-project-lead` |
-| Database Engineer | `database-engineer.md` | `hotelmanager-database-engineer` |
-| Backend Engineer | `backend-engineer.md` | `hotelmanager-backend-engineer` |
+| Project Lead | `project-lead.md` | `hotelmanager-project-lead`, `hotelmanager-domain-rules` |
+| Database Engineer | `database-engineer.md` | `hotelmanager-database-engineer`, `hotelmanager-local-runtime-engineer` |
+| Backend Engineer | `backend-engineer.md` | `hotelmanager-backend-engineer`, `hotelmanager-validation-engineer` |
 | Frontend Engineer | `frontend-engineer.md` | `hotelmanager-frontend-engineer` |
 | UI/UX Designer | `uiux-designer.md` | `hotelmanager-ui-ux-designer` |
 | QA Engineer | `qa-engineer.md` | `hotelmanager-qa-engineer` |
