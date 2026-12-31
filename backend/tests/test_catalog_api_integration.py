@@ -73,13 +73,15 @@ def test_hotel_currency_primary_is_unique_and_primary_cannot_be_removed(api_clie
 def test_room_rate_can_be_corrected_without_bypassing_overlap_constraint(api_client):
     with pool.connection() as conn:
         source = conn.execute(
-            """SELECT hm.id_hotel,hm.id_moneda,t.id_tipo_habitacion
-               FROM hotel_moneda hm CROSS JOIN tipo_habitacion t
-               ORDER BY hm.id_hotel,t.id_tipo_habitacion LIMIT 1"""
+            "SELECT hm.id_hotel,hm.id_moneda FROM hotel_moneda hm ORDER BY hm.id_hotel,hm.id_moneda LIMIT 1"
         ).fetchone()
     assert source is not None
+    room_type = api_client.post("/api/v1/room-types", json={
+        "nombre": f"Tarifa tipo {_suffix()}", "capacidad_maxima": 2,
+    })
+    assert room_type.status_code == 201, room_type.text
     payload = {
-        "id_tipo_habitacion": source["id_tipo_habitacion"], "id_moneda": source["id_moneda"],
+        "id_tipo_habitacion": room_type.json()["id_tipo_habitacion"], "id_moneda": source["id_moneda"],
         "precio_noche": "33.00", "fecha_inicio": "2097-01-01", "fecha_fin": "2097-01-10",
     }
     created = api_client.post(f"/api/v1/hotels/{source['id_hotel']}/room-rates", json=payload)
