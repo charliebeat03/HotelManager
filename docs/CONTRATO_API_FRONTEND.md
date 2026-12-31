@@ -197,8 +197,8 @@ La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_regi
 - Hoteles: POST /api/v1/hotels y PATCH /api/v1/hotels/{hotel_id}. Los catálogos GET /api/v1/cities, /hotel-categories y /currencies alimentan formularios.
 - Tipos de habitación: CRUD bajo /api/v1/room-types.
 - Habitaciones: POST /api/v1/hotels/{hotel_id}/rooms y PATCH /api/v1/hotels/{hotel_id}/rooms/{room_id}; GET ya existente.
-- Monedas: POST/PATCH/DELETE bajo /api/v1/hotels/{hotel_id}/currencies. La principal es exclusiva por hotel.
-- Tarifas: POST/PATCH bajo /api/v1/hotels/{hotel_id}/room-rates; GET ya existente. Las vigencias no pueden solaparse.
+- Monedas: POST/PATCH/DELETE bajo /api/v1/hotels/{hotel_id}/currencies. El hotel conserva exactamente una moneda principal desde que habilita su primera moneda.
+- Tarifas: POST/PATCH bajo /api/v1/hotels/{hotel_id}/room-rates; GET ya existente. Las vigencias no pueden solaparse; solo se corrigen tramos futuros, mientras los vigentes/históricos permanecen inmutables.
 - Disponibilidad: GET /api/v1/hotels/{hotel_id}/availability requiere fecha_entrada y fecha_salida, acepta huespedes y respeta el rango semiabierto [entrada,salida).
 
 ### Módulo 2: clientes, personas, huéspedes y reservas
@@ -209,7 +209,7 @@ La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_regi
 - Huéspedes: POST/PATCH/DELETE bajo /api/v1/reservations/{reservation_id}/guests.
 - Asignaciones: PUT /api/v1/reservations/{reservation_id}/assignments reemplaza las asignaciones de forma transaccional; un huésped no puede asignarse a dos habitaciones y la capacidad máxima se comprueba.
 - Estados: PATCH /api/v1/reservations/{reservation_id}/status. Transiciones permitidas: PENDIENTE→CONFIRMADA/CANCELADA; CONFIRMADA→EN_CURSO/CANCELADA/NO_SHOW; EN_CURSO→FINALIZADA.
-- Check-in requiere que todos los huéspedes estén asignados una sola vez, que la capacidad sea respetada y que ninguna habitación tenga una fecha de entrada futura. Check-out no puede registrarse después de la fecha de salida acordada.
+- Para confirmar se exige al menos una habitación activa, un huésped y exactamente un titular. Check-in requiere que todos los huéspedes estén asignados una sola vez, que la capacidad sea respetada y que todas las habitaciones estén DISPONIBLE y no tengan una fecha de entrada futura; las habitaciones pasan a OCUPADA. Check-out no puede registrarse después de la fecha de salida acordada y deja las habitaciones en LIMPIEZA.
 
 ### Módulo 3: empleados y organización
 
