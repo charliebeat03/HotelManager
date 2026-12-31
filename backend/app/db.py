@@ -19,8 +19,8 @@ pool = ConnectionPool(
 @asynccontextmanager
 async def lifespan_pool():
     ensure_database_exists()
-    pool.open(wait=True, timeout=settings.db_pool_timeout_seconds)
     try:
+        pool.open(wait=True, timeout=settings.db_pool_timeout_seconds)
         yield
     finally:
         pool.close()
