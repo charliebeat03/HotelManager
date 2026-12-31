@@ -133,7 +133,7 @@ export default function MaintenancePage() {
         {tabs.map(item => <button key={item.id} role="tab" aria-selected={tab === item.id} className={tab === item.id ? 'maintenance-tab active' : 'maintenance-tab'} onClick={() => { setTab(item.id); setShowForm(false); setNotice(''); }}>{<item.icon size={16}/>} {item.label}</button>)}
       </div>
       {error && <p className="form-error" role="alert">{error}</p>}{notice && <p className="form-success" role="status">{notice}</p>}
-      <div className="panel-title maintenance-toolbar"><div><h3>{tabs.find(item => item.id === tab)?.label}</h3><p>{rows.length} registros en esta consulta</p></div><button className="primary" onClick={() => setShowForm(value => !value)}><Plus size={16}/>{showForm ? 'Cerrar' : 'Nuevo registro'}</button></div>
+      <div className="panel-title maintenance-toolbar"><div><h3>{tabs.find(item => item.id === tab)?.label}</h3><p>{rows.length} registros · {facilities.length} instalaciones · {equipment.length} equipos disponibles</p></div><button className="primary" onClick={() => setShowForm(value => !value)}><Plus size={16}/>{showForm ? 'Cerrar' : 'Nuevo registro'}</button></div>
       {showForm && <form className="maintenance-form" onSubmit={submit}>
         {tab === 'facilities' && <>
           <label>Hotel<select name="id_hotel" required>{hotels.map(h => <option key={String(h.id_hotel)} value={String(h.id_hotel)}>{String(h.nombre)}</option>)}</select></label>
