@@ -354,7 +354,7 @@ Añadir al inicio una sección nueva con:
 - Suite completa sobre base recreada: **127 passed** (57 pruebas previas + 70 nuevas).
 - Las 70 pruebas nuevas se repitieron sobre la misma base ya usada y volvieron a pasar (70 passed), gracias al uso de sufijos únicos y limpieza de datos temporales.
 - Observación: las pruebas previas de reservas/tarifas usan fechas fijas y fallan al repetirse sobre una base con residuos; la suite completa requiere una base limpia. No se modificaron esas pruebas por estar fuera del alcance de esta rama.
-- No se ejecutó CI remoto ni la validación de inventario OpenAPI con los routers integrados (pendiente de integración y de autenticación GitHub).
+- No se ejecutó CI remoto ni la validación de inventario OpenAPI con los routers integrados (pendiente de integración en `main`).
 
 ### Decisiones tomadas
 
@@ -366,16 +366,17 @@ Añadir al inicio una sección nueva con:
 
 ### Limitaciones y pendientes
 
-- Autenticación GitHub no disponible en el entorno (`gh auth status` sin sesión): el commit existe en la rama local, pero el push y la apertura del PR hacia `main` quedan bloqueados hasta que el responsable proporcione credenciales o ejecute `gh auth login`.
+- El push y la apertura del PR se realizaron desde un fork (`Z4P0T3/HotelManager`) porque la cuenta autenticada (`Z4P0T3`) tiene permiso de lectura sobre `charliebeat03/HotelManager`; el PR #7 queda a la espera de revisión y aprobación del responsable de `main`.
 - Al integrar los routers en `backend/app/api/v1/router.py` (tarea del responsable de `main`, fuera del alcance de esta rama) hay que actualizar `scripts/validate_api_inventory.py`, `docs/API_INVENTARIO.md` y `docs/CONTRATO_API_FRONTEND.md`; el validador actual espera exactamente las 13 operaciones previas y fallará al añadir las 53 nuevas (20 del módulo 3 y 33 del módulo 6).
 - Sin autenticación/autorización ni aislamiento por hotel; los endpoints son administrativos.
 - `fecha_reporte` no es histórica; una incidencia creada ya resuelta solo admite resolución igual o posterior al alta.
 
 ### Próximo paso
 
-- Autenticar GitHub, hacer push de `feat/nelson-employees-maintenance` y abrir el PR hacia `main` con `.github/pull_request_template.md`; tras revisión, integrar routers y actualizar inventario/contrato.
+- Revisar y aprobar el PR #7; tras integrarlo en `main`, añadir los routers al router central y actualizar inventario/contrato.
 
 ### Commit/PR
 
-- Commit de implementación en la rama: `a09243b` (`feat(employees,maintenance): implementar modulos 3 y 6 con pruebas PostgreSQL`).
-- PR: pendiente de apertura por falta de autenticación GitHub.
+- Rama publicada en fork `Z4P0T3/HotelManager`: `feat/nelson-employees-maintenance`.
+- Commits: `a09243b` (`feat(employees,maintenance): implementar modulos 3 y 6 con pruebas PostgreSQL`), `1f4127f` (`docs(historial): registrar entrega de modulos 3 y 6`) y el commit de documentación del enlace del PR.
+- PR #7 hacia `main`: https://github.com/charliebeat03/HotelManager/pull/7

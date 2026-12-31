@@ -130,7 +130,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Añadir filtros, paginación y validaciones.
 - [x] Añadir schemas, servicios/repositorios y pruebas.
 - [x] Documentar endpoints y payloads en `backend/app/modules/employees/README.md`.
-- [ ] Abrir PR hacia main (rama `feat/nelson-employees-maintenance` lista; pendiente autenticación GitHub).
+- [x] Abrir PR hacia main: https://github.com/charliebeat03/HotelManager/pull/7 (rama `feat/nelson-employees-maintenance` en fork `Z4P0T3/HotelManager`).
 - [ ] Revisar PR y resolver conflictos antes de integrar.
 
 ## 6. Backend módulo 4: servicios y tarifas (responsable principal)
@@ -168,7 +168,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Validar exclusividad de ubicación y elemento afectado.
 - [x] Añadir schemas, servicios/repositorios y pruebas.
 - [x] Documentar endpoints y payloads en `backend/app/modules/maintenance/README.md`.
-- [ ] Abrir PR hacia main (rama `feat/nelson-employees-maintenance` lista; pendiente autenticación GitHub).
+- [x] Abrir PR hacia main: https://github.com/charliebeat03/HotelManager/pull/7 (rama `feat/nelson-employees-maintenance` en fork `Z4P0T3/HotelManager`).
 - [ ] Revisar PR y resolver conflictos antes de integrar.
 
 ## 9. Frontend (compañero frontend)
