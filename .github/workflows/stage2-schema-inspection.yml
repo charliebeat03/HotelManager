@@ -29,14 +29,17 @@ jobs:
       - run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f database/source/restored/hotelmanager.sql
       - name: Publish schema inventory
         run: |
-          psql "$DATABASE_URL" -At -F '|' -c "SELECT table_name, ordinal_position, column_name, data_type, is_nullable, column_default, character_maximum_length, numeric_precision, numeric_scale FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('hotel','habitacion','tipo_habitacion','hotel_moneda','moneda','tarifa_habitacion','persona','cliente','reserva','reserva_habitacion','reserva_huesped','asignacion_huesped_habitacion','categoria_servicio','servicio','hotel_servicio','tarifa_servicio','solicitud_servicio') ORDER BY table_name, ordinal_position" > schema.txt
           {
-            echo '### PostgreSQL source schema'
-            echo ''
-            echo 'Table|Pos|Column|Type|Nullable|Default|MaxLen|Precision|Scale'
-            echo '---|---:|---|---|---|---|---:|---:|---:'
-            sed 's/|/|/g' schema.txt
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo '### Columns'
+            psql "$DATABASE_URL" -At -F '|' -c "SELECT table_name, ordinal_position, column_name, data_type, is_nullable, column_default, character_maximum_length, numeric_precision, numeric_scale FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('hotel','habitacion','tipo_habitacion','hotel_moneda','moneda','tarifa_habitacion','persona','cliente','reserva','reserva_habitacion','reserva_huesped','asignacion_huesped_habitacion','categoria_servicio','servicio','hotel_servicio','tarifa_servicio','solicitud_servicio') ORDER BY table_name, ordinal_position"
+            echo '### Constraints'
+            psql "$DATABASE_URL" -At -F '|' -c "SELECT c.relname, con.conname, con.contype, pg_get_constraintdef(con.oid) FROM pg_constraint con JOIN pg_class c ON c.oid=con.conrelid JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public' AND c.relname IN ('hotel','habitacion','tipo_habitacion','hotel_moneda','moneda','tarifa_habitacion','persona','cliente','reserva','reserva_habitacion','reserva_huesped','asignacion_huesped_habitacion','categoria_servicio','servicio','hotel_servicio','tarifa_servicio','solicitud_servicio') ORDER BY c.relname, con.conname"
+            echo '### Views'
+            psql "$DATABASE_URL" -At -F '|' -c "SELECT viewname, definition FROM pg_views WHERE schemaname='public' AND (viewname ILIKE '%serv%' OR viewname ILIKE '%reserva%')"
+            echo '### Triggers'
+            psql "$DATABASE_URL" -At -F '|' -c "SELECT event_object_table, trigger_name, action_timing, event_manipulation, action_statement FROM information_schema.triggers WHERE trigger_schema='public' AND event_object_table IN ('reserva','reserva_habitacion','solicitud_servicio','tarifa_servicio') ORDER BY event_object_table, trigger_name"
+          } > schema.txt
+          cat schema.txt >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
