@@ -6,7 +6,8 @@ import RoomRateFormModal from './RoomRateFormModal';
 export default function TariffsPage(){
  const [hotels,setHotels]=useState<ApiHotel[]>([]);const [hotelId,setHotelId]=useState('');
  const [rates,setRates]=useState<ApiRoomRate[]>([]);const [types,setTypes]=useState<ApiRoomType[]>([]);const [currencies,setCurrencies]=useState<ApiCurrency[]>([]);
- const today=new Date().toISOString().slice(0,10);\n const [drafts,setDrafts]=useState<Record<number,string>>({});const [loading,setLoading]=useState(false);const [saving,setSaving]=useState<number|null>(null);
+ const today=new Date().toISOString().slice(0,10);
+ const [drafts,setDrafts]=useState<Record<number,string>>({});const [loading,setLoading]=useState(false);const [saving,setSaving]=useState<number|null>(null);
  const [error,setError]=useState('');const [creating,setCreating]=useState(false);
  async function load(selected=hotelId){
   setLoading(true);setError('');
