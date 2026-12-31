@@ -10,7 +10,7 @@ El SQL original empaquetado en `database/source/` es la línea base inmutable. N
 - Añadir índices/constraints solo después de inspeccionar `pg_catalog` y `pg_indexes`.
 - Preferir DDL transaccional. Documentar las excepciones.
 - No reescribir una migración aplicada; corregir con otra migración.
-- Las migraciones futuras deben registrar checksum, fecha y versión en `schema_migrations`, usar advisory lock y fallar ante checksum diferente.
+- El ejecutor `database/apply_migrations.py` registra checksum, fecha y versión en `schema_migrations`, usa advisory lock y falla ante checksum diferente.
 - Probar cada migración sobre una base vacía restaurada desde la referencia y sobre una copia de una versión previa.
 
 ## Línea base actual
@@ -19,6 +19,6 @@ El SQL original empaquetado en `database/source/` es la línea base inmutable. N
 - Fuente: `database/source/design-sql.tar.gz.b64`.
 - Restauración y SHA-256: `python database/restore_reference.py`.
 - Ejecución CI: PostgreSQL 16, esquema, seed, consultas y pruebas negativas.
-- No existen todavía migraciones incrementales aprobadas. Los cambios derivados de PD-05, PD-06 y numeración de facturas se crearán en la fase de los módulos correspondientes.
+- `0001_financial_integrity.sql`: protege el ciclo de factura, genera numeración HM-AAAA-NNNNNN al emitir, impide editar/eliminar facturas emitidas y sus líneas, permite anular pagos sin alterar su historial y refuerza las validaciones del trigger original. `pago.monto_aplicado` es una columna generada por PostgreSQL, no debe asignarse desde el trigger ni desde la API.
 
-No se aplica ninguna migración automáticamente sobre bases existentes en esta etapa.
+En un primer arranque, el bootstrap restaura el SQL y aplica las migraciones. Para una base local ya existente, aplicar manualmente con `DATABASE_URL=... python database/apply_migrations.py` desde la raíz del repositorio. No se modifica una migración cuyo checksum ya quedó registrado.
