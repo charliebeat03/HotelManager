@@ -205,6 +205,7 @@ def authenticate(conn, token: str) -> dict | None:
         "email": row["email"],
         "debe_cambiar_password": row["debe_cambiar_password"],
         "id_hotel": row["id_hotel"],
+        "hotel_ids": allowed_ids,
         "hotel": hotel["nombre"] if hotel else "Hotel",
         "rol": row["rol"],
         "memberships": [
