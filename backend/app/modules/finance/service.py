@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 from uuid import uuid4
 
@@ -52,7 +53,13 @@ def _invoice_header(conn, invoice_id: int) -> dict[str, Any] | None:
         """,
         (invoice_id,),
     ).fetchone()
-    return dict(row) if row else None
+    if row is None:
+        return None
+    result = dict(row)
+    for field in ("total", "pagado", "saldo_pendiente"):
+        if result.get(field) is not None:
+            result[field] = Decimal(result[field]).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    return result
 
 
 def _invoice_detail(conn, invoice_id: int) -> dict[str, Any] | None:
