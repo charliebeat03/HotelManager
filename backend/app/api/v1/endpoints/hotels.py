@@ -52,7 +52,7 @@ def list_hotels(
 
 @router.get("/{hotel_id}")
 def get_hotel(hotel_id: int):
-    sql = """SELECT h.id_hotel, h.nombre, h.direccion, h.codigo_postal, h.telefono, h.email,
+    sql = """SELECT h.id_hotel, h.nombre, h.id_ciudad, h.id_categoria_hotel, h.direccion, h.codigo_postal, h.telefono, h.email,
                      h.fecha_apertura, h.activo, c.nombre AS ciudad, p.nombre AS pais,
                      ch.nombre AS categoria, ch.estrellas
               FROM hotel h JOIN ciudad c ON c.id_ciudad=h.id_ciudad
