@@ -188,3 +188,49 @@ La respuesta de POST es más compacta: `id_cliente`, `tipo_cliente`, `fecha_regi
 - Conflicto de integridad o vigencias solapadas: 409.
 - La creación es transaccional; PostgreSQL aplica la restricción `ex_tah_sin_solape`.
 - Esta implementación está integrada en `main` mediante PR #4 y su CI PostgreSQL terminó en success (run 50831817760).
+
+
+## Contratos operativos incorporados en Etapa 2
+
+### Módulo 1: hoteles, habitaciones y tarifas
+
+- Hoteles: POST /api/v1/hotels y PATCH /api/v1/hotels/{hotel_id}. Los catálogos GET /api/v1/cities, /hotel-categories y /currencies alimentan formularios.
+- Tipos de habitación: CRUD bajo /api/v1/room-types.
+- Habitaciones: POST /api/v1/hotels/{hotel_id}/rooms y PATCH /api/v1/hotels/{hotel_id}/rooms/{room_id}; GET ya existente.
+- Monedas: POST/PATCH/DELETE bajo /api/v1/hotels/{hotel_id}/currencies. La principal es exclusiva por hotel.
+- Tarifas: POST/PATCH bajo /api/v1/hotels/{hotel_id}/room-rates; GET ya existente. Las vigencias no pueden solaparse.
+- Disponibilidad: GET /api/v1/hotels/{hotel_id}/availability requiere fecha_entrada y fecha_salida, acepta huespedes y respeta el rango semiabierto [entrada,salida).
+
+### Módulo 2: clientes, personas, huéspedes y reservas
+
+- Personas: GET/POST/PATCH bajo /api/v1/people. POST /api/v1/clients/from-person/{person_id} reutiliza una persona existente como cliente.
+- Reservas: PATCH /api/v1/reservations/{reservation_id} edita cliente, moneda u observaciones mientras está PENDIENTE.
+- Habitaciones de reserva: POST y DELETE bajo /api/v1/reservations/{reservation_id}/rooms. Cada habitación conserva sus fechas y precio acordado independientes.
+- Huéspedes: POST/PATCH/DELETE bajo /api/v1/reservations/{reservation_id}/guests.
+- Asignaciones: PUT /api/v1/reservations/{reservation_id}/assignments reemplaza las asignaciones de forma transaccional; un huésped no puede asignarse a dos habitaciones y la capacidad máxima se comprueba.
+- Estados: PATCH /api/v1/reservations/{reservation_id}/status. Transiciones permitidas: PENDIENTE→CONFIRMADA/CANCELADA; CONFIRMADA→EN_CURSO/CANCELADA/NO_SHOW; EN_CURSO→FINALIZADA.
+- Check-in requiere que todos los huéspedes estén asignados una sola vez, que la capacidad sea respetada y que ninguna habitación tenga una fecha de entrada futura. Check-out no puede registrarse después de la fecha de salida acordada.
+
+### Módulo 3: empleados y organización
+
+- Departamentos, cargos, empleados y horarios están integrados en el router central.
+- Rutas y payloads completos en backend/app/modules/employees/README.md.
+- Las operaciones forman parte del inventario OpenAPI y de las pruebas PostgreSQL.
+
+### Módulo 4: servicios y tarifas
+
+- Catálogo global: GET/POST/PATCH/DELETE para service-categories y services.
+- Oferta por hotel: GET/POST/PATCH/DELETE en /api/v1/hotels/{hotel_id}/services.
+- Tarifas: GET/POST en /api/v1/hotels/{hotel_id}/service-rates, con vigencia inclusiva y protección de solapamiento.
+- Solicitudes: GET/POST/PATCH en /api/v1/service-requests. La creación toma precio y unidad de la tarifa vigente y guarda una instantánea; los estados completados/cancelados no se reabren.
+
+### Errores y paginación
+
+- 404: hotel, persona, cliente, reserva, tipo, servicio o recurso inexistente.
+- 422: payload inválido, referencia inexistente o formato incorrecto.
+- 409: duplicados, conflictos de exclusión, relaciones históricas, capacidad, disponibilidad o transición de estado.
+- Listados paginados aceptan limit y offset; límite máximo 200 cuando corresponde.
+
+### Estado del frontend
+
+El cliente TypeScript incorpora los contratos de los módulos 1–4. Las pantallas API permiten gestionar hoteles, habitaciones, tarifas, personas/huéspedes, reservas, servicios y empleados. Dashboard y facturación continúan identificados como demostración/placeholder hasta sus fases correspondientes. Las pruebas visuales en navegador y dispositivos quedan para la Fase 13.
