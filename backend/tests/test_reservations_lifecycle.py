@@ -152,3 +152,57 @@ def test_checkin_requires_complete_assignment_and_capacity(api_client):
     assert checkin.status_code==200,checkin.text
     checkout=api_client.patch(f"/api/v1/reservations/{reservation_id}/status",json={"estado":"FINALIZADA"})
     assert checkout.status_code==200,checkout.text
+
+def test_reservation_supports_independent_room_dates(api_client):
+    source=_source()
+    assert source is not None
+    with pool.connection() as conn:
+        second=conn.execute(
+            """SELECT id_habitacion FROM habitacion
+               WHERE id_hotel=%s AND id_habitacion<>%s AND estado='DISPONIBLE'
+               ORDER BY id_habitacion LIMIT 1""",
+            (source["id_hotel"],source["id_habitacion"]),
+        ).fetchone()
+    if second is None:
+        pytest.skip("El hotel no tiene una segunda habitación disponible")
+    first_start,first_end=_dates()
+    second_start,second_end=_dates()
+    response=api_client.post("/api/v1/reservations",json={
+        "id_hotel":source["id_hotel"],"id_cliente":source["id_cliente"],"id_moneda":source["id_moneda"],
+        "codigo_reserva":f"MULTI{uuid4().hex[:12]}",
+        "rooms":[
+            {"id_habitacion":source["id_habitacion"],"fecha_entrada":first_start,"fecha_salida":first_end,"precio_noche_acordado":"10.00"},
+            {"id_habitacion":second["id_habitacion"],"fecha_entrada":second_start,"fecha_salida":second_end,"precio_noche_acordado":"20.00"},
+        ],
+        "guests":[{"id_persona":source["id_persona"],"es_titular":True}],
+        "assignments":[{"id_habitacion":source["id_habitacion"],"id_persona":source["id_persona"]}],
+    })
+    assert response.status_code==201,response.text
+    detail=api_client.get(f"/api/v1/reservations/{response.json()['id_reserva']}")
+    assert detail.status_code==200
+    assert len(detail.json()["rooms"])==2
+    assert detail.json()["rooms"][0]["fecha_entrada"]!=detail.json()["rooms"][1]["fecha_entrada"]
+
+
+def test_reservation_creation_rejects_guest_capacity_overflow(api_client):
+    source=_source()
+    assert source is not None
+    with pool.connection() as conn:
+        capacity=conn.execute(
+            """SELECT tih.capacidad_maxima FROM habitacion hab
+               JOIN tipo_habitacion tih USING (id_tipo_habitacion)
+               WHERE hab.id_habitacion=%s""",
+            (source["id_habitacion"],),
+        ).fetchone()["capacidad_maxima"]
+    if capacity>20:
+        pytest.skip("Capacidad del tipo de habitación demasiado alta para una prueba pequeña")
+    people=[_create_person(api_client) for _ in range(capacity+1)]
+    start,end=_dates()
+    response=api_client.post("/api/v1/reservations",json={
+        "id_hotel":source["id_hotel"],"id_cliente":source["id_cliente"],"id_moneda":source["id_moneda"],
+        "codigo_reserva":f"CAP{uuid4().hex[:14]}",
+        "rooms":[{"id_habitacion":source["id_habitacion"],"fecha_entrada":start,"fecha_salida":end,"precio_noche_acordado":"10.00"}],
+        "guests":[{"id_persona":person,"es_titular":index==0} for index,person in enumerate(people)],
+        "assignments":[{"id_habitacion":source["id_habitacion"],"id_persona":person} for person in people],
+    })
+    assert response.status_code==422,response.text
