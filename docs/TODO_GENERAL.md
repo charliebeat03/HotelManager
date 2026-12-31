@@ -285,8 +285,8 @@ La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO
 - [x] Crear inicializador local seguro que restaura y verifica SHA-256.
 - [x] Limitar esquema y seed automáticos a una base recién creada.
 - [x] Añadir smoke test CI para primer arranque e idempotencia.
-- [ ] Obtener CI PostgreSQL verde para el nuevo bootstrap.
-- [ ] Confirmar que el workflow existente sigue ejecutando consultas y pruebas negativas.
+- [x] Obtener CI PostgreSQL verde para el nuevo bootstrap (run 52891725142).
+- [x] Confirmar consultas y pruebas negativas en PostgreSQL 16 CI.
 
 ### Fase 3 — Infraestructura backend
 - [x] Validar configuración, CORS explícito, límites del pool y timeout.
@@ -294,6 +294,6 @@ La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO
 - [x] Añadir logging JSON sin payloads, query strings ni datos personales.
 - [x] Responder 500 con mensaje genérico sin exponer excepción/SQL.
 - [x] Añadir pruebas de configuración y CORS.
-- [ ] Obtener CI verde para todas las pruebas y validar apagado limpio del pool.
+- [x] Obtener CI verde para todas las pruebas y validar apagado del pool incluso si la apertura falla (57 pruebas Python).
 
-**Puerta de salida de Etapa 1:** no cerrar hasta que todas las casillas anteriores estén completas y la ejecución CI del PR termine en success. La prueba visual local queda reservada para Fase 13.
+**Puerta de salida de Etapa 1:** todas las tareas técnicas están completas; CI PostgreSQL y Frontend checks del PR #6 terminaron en success. Resta integrar el PR en main y actualizar SHA/continuidad. La prueba visual local queda reservada para Fase 13.
