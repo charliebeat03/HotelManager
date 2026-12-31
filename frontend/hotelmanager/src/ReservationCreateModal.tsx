@@ -18,7 +18,7 @@ export default function ReservationCreateModal({onClose,onCreated}:{onClose:()=>
  useEffect(()=>{
   let active=true;
   Promise.all([hotelApi.list({active:true,limit:200,offset:0}),clientApi.list({tipo_cliente:'PERSONA',limit:200,offset:0}),peopleApi.list({limit:200,offset:0})])
-   .then(([hs,cs,ps])=>{if(!active)return;setHotels(hs);setClients(cs.filter(c=>c.persona!==null));setPeople(ps);if(hs[0])setHotelId(String(hs[0].id_hotel));})
+   .then(([hs,cs,ps])=>{if(!active)return;setHotels(hs);setClients(cs);setPeople(ps);if(hs[0])setHotelId(String(hs[0].id_hotel));})
    .catch(cause=>{if(active)setError(cause instanceof ApiError?cause.message:'No se pudieron cargar los datos necesarios.')})
    .finally(()=>{if(active)setLoading(false)});
   return()=>{active=false};
@@ -43,7 +43,11 @@ export default function ReservationCreateModal({onClose,onCreated}:{onClose:()=>
   return()=>{active=false};
  },[hotelId,rooms]);
 
- function updateRoom(index:number,changes:Partial<RoomEntry>){setRooms(current=>current.map((room,i)=>i===index?{...room,...changes,id_habitacion:changes.fecha_entrada||changes.fecha_salida?'':(changes.id_habitacion??room.id_habitacion)}:room))}
+ function updateRoom(index:number,changes:Partial<RoomEntry>){
+  const current=rooms[index];const reset=Boolean(changes.fecha_entrada||changes.fecha_salida);
+  if(reset&&current?.id_habitacion)setGuests(rows=>rows.map(g=>g.id_habitacion===current.id_habitacion?{...g,id_habitacion:''}:g));
+  setRooms(rows=>rows.map((room,i)=>i===index?{...room,...changes,id_habitacion:reset?'':(changes.id_habitacion??room.id_habitacion)}:room));
+ }
  function updateGuest(index:number,changes:Partial<GuestEntry>){setGuests(current=>current.map((guest,i)=>i===index?{...guest,...changes}:guest))}
  function chooseTitular(index:number){setGuests(current=>current.map((guest,i)=>({...guest,es_titular:i===index})))}
 
@@ -72,12 +76,12 @@ export default function ReservationCreateModal({onClose,onCreated}:{onClose:()=>
   <div className="modal-head"><h2 id="reservation-create-title">Nueva reserva</h2><button type="button" className="icon-btn" onClick={onClose} aria-label="Cerrar"><X/></button></div>
   {loading?<p role="status">Cargando hoteles, clientes y personas…</p>:<>
    <div className="form-row"><label>Hotel<select required value={hotelId} onChange={e=>{setHotelId(e.target.value);setRooms([newRoom()])}}><option value="">Seleccionar hotel</option>{hotels.map(h=><option key={h.id_hotel} value={h.id_hotel}>{h.nombre}</option>)}</select></label>
-    <label>Cliente responsable<select required value={clientId} onChange={e=>setClientId(e.target.value)}><option value="">Seleccionar cliente</option>{clients.map(c=><option key={c.id_cliente} value={c.id_cliente}>{c.persona?.nombres} {c.persona?.apellidos}</option>)}</select></label></div>
+    <label>Cliente responsable<select required value={clientId} onChange={e=>setClientId(e.target.value)}><option value="">Seleccionar cliente</option>{clients.map(c=><option key={c.id_cliente} value={c.id_cliente}>{c.persona?`${c.persona.nombres} ${c.persona.apellidos}`:(c.empresa?.razon_social??`Empresa #${c.id_cliente}`)}</option>)}</select></label></div>
    <div className="form-row"><label>Moneda<select required value={currencyId} onChange={e=>setCurrencyId(e.target.value)}><option value="">Seleccionar moneda</option>{currencies.map(c=><option key={c.id_moneda} value={c.id_moneda}>{c.codigo_iso} · {c.nombre}</option>)}</select></label>
     <label>Código de reserva<input required minLength={3} maxLength={20} value={code} onChange={e=>setCode(e.target.value)} placeholder="HM-2026-0001"/></label></div>
    <div className="section-heading"><h3>Habitaciones y fechas independientes</h3><button type="button" className="text-btn" onClick={()=>setRooms(current=>[...current,newRoom()])}><Plus size={14}/> Añadir habitación</button></div>
    {rooms.map((room,index)=><div className="inline-editor" key={index}>
-    <div className="section-heading"><b>Habitación {index+1}</b>{rooms.length>1&&<button type="button" className="text-btn danger" onClick={()=>setRooms(current=>current.filter((_,i)=>i!==index))}><Trash2 size={14}/> Quitar</button>}</div>
+    <div className="section-heading"><b>Habitación {index+1}</b>{rooms.length>1&&<button type="button" className="text-btn danger" onClick={()=>{const removed=room.id_habitacion;setRooms(current=>current.filter((_,i)=>i!==index));if(removed)setGuests(current=>current.map(g=>g.id_habitacion===removed?{...g,id_habitacion:''}:g));}}><Trash2 size={14}/> Quitar</button>}</div>
     <label>Habitación disponible<select required value={room.id_habitacion} onChange={e=>updateRoom(index,{id_habitacion:e.target.value})} disabled={!room.fecha_entrada||!room.fecha_salida||room.fecha_salida<=room.fecha_entrada}><option value="">Selecciona fechas primero</option>{(available[index]??[]).map(r=><option key={r.id_habitacion} value={r.id_habitacion}>{r.numero} · {r.tipo} · capacidad {r.capacidad_maxima}</option>)}</select></label>
     <div className="form-row"><label>Entrada<input required type="date" value={room.fecha_entrada} onChange={e=>updateRoom(index,{fecha_entrada:e.target.value})}/></label><label>Salida<input required type="date" min={room.fecha_entrada||undefined} value={room.fecha_salida} onChange={e=>updateRoom(index,{fecha_salida:e.target.value})}/></label><label>Precio/noche<input required type="number" min="0" step="0.01" value={room.precio_noche_acordado} onChange={e=>updateRoom(index,{precio_noche_acordado:e.target.value})}/></label></div>
    </div>)}
