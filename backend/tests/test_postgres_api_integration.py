@@ -129,7 +129,7 @@ def test_postgresql_schema_matches_documented_object_counts():
                  JOIN pg_class c ON c.oid=t.tgrelid
                  JOIN pg_namespace n ON n.oid=c.relnamespace
                  WHERE n.nspname='public' AND NOT t.tgisinternal
-                   AND t.tgname NOT IN ('trg_hotelmanager_cliente_link','trg_hotelmanager_persona_link')) AS triggers,
+                   AND t.tgname NOT IN ('trg_hotelmanager_hotel_link','trg_hotelmanager_cliente_link','trg_hotelmanager_persona_link')) AS triggers,
                 (SELECT count(*) FROM information_schema.views
                  WHERE table_schema='public') AS views
             """
