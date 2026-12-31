@@ -53,7 +53,7 @@ def _initialize_new_database() -> None:
 
         # Trusted, hash-verified project artifacts. They run only against a database
         # created moments ago by this bootstrap operation.
-        with psycopg.connect(settings.database_url) as connection:
+        with psycopg.connect(settings.database_url, autocommit=True) as connection:
             connection.execute(schema_sql, prepare=False)
             connection.execute(seed_sql, prepare=False)
 
