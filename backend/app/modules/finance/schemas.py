@@ -1,3 +1,4 @@
+from datetime import datetime
 from decimal import Decimal
 from typing import Literal
 
@@ -70,7 +71,7 @@ class PaymentRead(BaseModel):
     monto: Decimal
     tasa_cambio: Decimal
     monto_aplicado: Decimal | None
-    fecha_pago: str
+    fecha_pago: datetime
     referencia: str | None
     estado: Literal["APLICADO", "ANULADO"]
     id_empleado: int | None
@@ -82,7 +83,7 @@ class InvoiceRead(BaseModel):
     id_hotel: int
     hotel: str
     numero_factura: str
-    fecha_emision: str
+    fecha_emision: datetime
     estado: Literal["BORRADOR", "EMITIDA", "ANULADA"]
     observaciones: str | None
     moneda: str
@@ -90,8 +91,8 @@ class InvoiceRead(BaseModel):
     pagado: Decimal
     saldo_pendiente: Decimal
     id_factura_rectificada: int | None = None
-    lineas: list[InvoiceLineRead] = []
-    pagos: list[PaymentRead] = []
+    lineas: list[InvoiceLineRead] = Field(default_factory=list)
+    pagos: list[PaymentRead] = Field(default_factory=list)
 
 
 class PaymentMethodRead(BaseModel):
