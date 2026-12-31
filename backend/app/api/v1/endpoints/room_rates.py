@@ -60,7 +60,7 @@ def list_room_rates(
               JOIN tipo_habitacion th ON th.id_tipo_habitacion=tr.id_tipo_habitacion
               JOIN moneda m ON m.id_moneda=tr.id_moneda
               WHERE {' AND '.join(filters)}
-              ORDER BY th.nombre, m.codigo_iso, tr.fecha_inicio DESC
+              ORDER BY th.nombre, m.codigo_iso, tr.fecha_inicio DESC, tr.id_tarifa_habitacion DESC
               LIMIT %s OFFSET %s"""
     params.extend((limit, offset))
 
