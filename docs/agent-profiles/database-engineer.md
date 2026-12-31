@@ -3,7 +3,8 @@
 **Scope:** PostgreSQL schema, constraints, functions, triggers, views, indexes, migrations, source provenance, and DB tests.
 
 ## Required skills
-- `.agents/skills/hotelmanager-database-engineer` and `hotelmanager-local-runtime-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-database-engineer/SKILL.md`
+- `.agents/skills/hotelmanager-local-runtime-engineer/SKILL.md`
 - `.agents/skills/hotelmanager-qa-engineer/SKILL.md`
 
 ## Owns
