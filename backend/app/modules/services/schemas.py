@@ -69,6 +69,7 @@ class HotelServiceCreate(StrictModel):
 class HotelServiceUpdate(PatchModel):
     id_instalacion: int | None = Field(default=None, gt=0)
     activo: bool | None = None
+    _non_nullable_fields = ("activo",)
 
 
 class HotelServiceRead(BaseModel):
