@@ -74,6 +74,7 @@ app.add_middleware(
 
 def _auth_error_response(request: Request, status_code: int, detail: str, code: str, challenge: bool = False):
     headers = {"WWW-Authenticate": "Bearer"} if challenge else {}
+    headers.update({"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "strict-origin-when-cross-origin"})
     origin = request.headers.get("origin")
     allowed_origins = {item.strip() for item in settings.cors_origins.split(",") if item.strip()}
     if origin and origin in allowed_origins:
@@ -116,8 +117,6 @@ def _role_can_access(method: str, path: str, role: str) -> bool:
         return read and role in {"RECEPCION", "FINANZAS", "MANTENIMIENTO"}
     if relative.startswith(("/cities", "/hotel-categories", "/currencies", "/room-types")):
         return read and role in {"RECEPCION", "FINANZAS", "MANTENIMIENTO"}
-    if relative.startswith(("/service-categories",)):
-        return role == "RECEPCION" and read
     return False
 
 
