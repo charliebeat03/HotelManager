@@ -84,3 +84,17 @@ La API actual no es apta para producción: no tiene autenticación/autorización
 - La creación valida hotel, tipo, moneda habilitada, precio y rango de fechas; usa transacción y traduce conflictos de integridad/solapamiento a HTTP 409.
 - Se añadieron cinco pruebas de integración PostgreSQL. El CI del PR #3 original aprobó; esta rama sincronizada debe ejecutar su propio CI.
 - No marcar como integrado hasta que la nueva ejecución CI pase y el PR sea fusionado.
+
+
+## Actualización 2026-12-31: recuperación de frontend y hoja de ruta
+
+- PR #4 fue fusionado en `main`: endpoints GET/POST de tarifas de habitaciones. GitHub Actions run 50831817760 terminó con conclusión `success`.
+- Se revisó PR #1 de Jorge. La rama `frontend/mock-first-delivery` está divergente (146 commits reportados) y GitHub indica que no es fusionable directamente. Se conservará como fuente histórica, sin fusionar su historial.
+- Se recuperaron selectivamente 28 archivos en la rama limpia `integration/frontend-recovery`, basada en main. PR #5: https://github.com/charliebeat03/HotelManager/pull/5.
+- PR #5 incluye modo mock, cliente REST tipado, vistas API iniciales para hoteles, habitaciones, clientes y reservas, indicador de salud, 5 pruebas Vitest y workflow frontend. Su CI Frontend checks fue encolada (run 52886154588) al momento de esta actualización; no se declara aprobada hasta consultar la conclusión.
+- Los documentos antiguos de la rama de Jorge se excluyeron para preservar el estado posterior de main. La integración frontend sigue pendiente de CI y merge.
+- No se han realizado pruebas visuales ni de navegador contra PostgreSQL local. Se reservan para una PC local según `docs/PLAN_MAESTRO_FINALIZACION.md`.
+- Limitaciones conocidas: dashboard demo también en modo API; módulos huéspedes, servicios, facturación/pagos, empleados/horarios e instalaciones/mantenimiento sin cobertura operativa completa; no existe autenticación/autorización.
+- No crear Supabase ni infraestructura cloud para esta etapa. El objetivo de prueba y exposición será una instalación local con PostgreSQL.
+
+**Plan maestro:** `docs/PLAN_MAESTRO_FINALIZACION.md`. Este documento define fases, responsables, criterios de salida, pruebas y entregables hasta la exposición académica.
