@@ -226,13 +226,16 @@ def create_reservation(payload: ReservationCreate):
                     raise HTTPException(status_code=422, detail="La moneda no está habilitada para este hotel")
                 room_ids = [room.id_habitacion for room in payload.rooms]
                 rows = conn.execute(
-                    """SELECT hab.id_habitacion,tih.capacidad_maxima
+                    """SELECT hab.id_habitacion,tih.capacidad_maxima,hab.estado
                        FROM habitacion hab JOIN tipo_habitacion tih USING (id_tipo_habitacion)
                        WHERE hab.id_hotel=%s AND hab.id_habitacion = ANY(%s)""",
                     (payload.id_hotel, room_ids),
                 ).fetchall()
                 if len(rows) != len(room_ids):
                     raise HTTPException(status_code=422, detail="Una o más habitaciones no pertenecen al hotel indicado")
+                unavailable = [row["id_habitacion"] for row in rows if row["estado"] != "DISPONIBLE"]
+                if unavailable:
+                    raise HTTPException(status_code=409, detail=f"Las habitaciones no están disponibles para nuevas reservas: {unavailable}")
                 capacities = {row["id_habitacion"]: row["capacidad_maxima"] for row in rows}
                 for room_id, capacity in capacities.items():
                     assigned = sum(1 for item in payload.assignments if item.id_habitacion == room_id)
@@ -308,13 +311,15 @@ def add_reservation_room(payload: ReservationRoomAdd, reservation_id: int = Path
                 reservation = _reservation_for_update(conn, reservation_id)
                 _ensure_pending(reservation)
                 room = conn.execute(
-                    """SELECT hab.id_habitacion,tih.capacidad_maxima FROM habitacion hab
+                    """SELECT hab.id_habitacion,tih.capacidad_maxima,hab.estado FROM habitacion hab
                        JOIN tipo_habitacion tih USING (id_tipo_habitacion)
                        WHERE hab.id_habitacion=%s AND hab.id_hotel=%s FOR UPDATE OF hab""",
                     (payload.id_habitacion, reservation["id_hotel"]),
                 ).fetchone()
                 if room is None:
                     raise HTTPException(status_code=422, detail="La habitación no pertenece al hotel de la reserva")
+                if room["estado"] != "DISPONIBLE":
+                    raise HTTPException(status_code=409, detail="La habitación no está disponible para nuevas reservas")
                 conn.execute(
                     """INSERT INTO reserva_habitacion
                        (id_reserva,id_habitacion,fecha_entrada,fecha_salida,precio_noche_acordado)
