@@ -45,17 +45,19 @@ def main() -> None:
                      WHERE table_schema='public'
                        AND table_name IN (
                            SELECT table_name FROM information_schema.tables
-                           WHERE table_schema='public' AND table_type='BASE TABLE'
+                           WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name <> 'schema_migrations'
                        )) AS columns,
                     (SELECT count(*) FROM information_schema.views
                      WHERE table_schema='public') AS views,
-                    (SELECT count(*) FROM hotel) AS hotels
+                    (SELECT count(*) FROM hotel) AS hotels,
+                    (SELECT count(*) FROM schema_migrations WHERE version = '0001_financial_integrity.sql') AS migrations
                 """
             ).fetchone()
         assert result["tables"] == 36, result
         assert result["columns"] == 206, result
         assert result["views"] == 4, result
-        assert result["hotels"] > 0, "The first-run bootstrap must load fictitious seed data"\n        assert result["migrations"] == 1, result
+        assert result["hotels"] > 0, "The first-run bootstrap must load fictitious seed data"
+        assert result["migrations"] == 1, result
 
     # Idempotence: the existing DB is detected and its data remains unchanged.
     assert ensure_database_exists() is False
