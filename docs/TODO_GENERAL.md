@@ -1,6 +1,6 @@
 # TODO general del proyecto HotelManager
 
-> **Estado vigente 2026-12-31:** Etapas 1 y 2 completadas e integradas en main. PR #7 de Nelson y PR #8 de Etapa 2 están fusionados. CI final de Etapa 2: 152 pruebas PostgreSQL, 117 operaciones OpenAPI, frontend typecheck, 5 Vitest y build. Próxima etapa: Etapa 3 (Fases 8–11).
+> **Estado vigente 2026-12-31:** Etapas 1 y 2 completadas e integradas en main. PR #7 de Nelson y PR #8 de Etapa 2 están fusionados. CI final de Etapa 2: 153 pruebas PostgreSQL, 117 operaciones OpenAPI, frontend typecheck, 5 Vitest y build. Próxima etapa: Etapa 3 (Fases 8–11).
 
 Este documento es la lista maestra de trabajo. No sustituye los documentos técnicos de cada módulo. Actualizar las casillas al cerrar tareas y registrar decisiones o cambios relevantes en docs/HISTORIAL_TRABAJO.md.
 
@@ -216,7 +216,7 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 - [x] Integrar módulo 3 y backend del módulo 6 mediante PR #7.
 - [x] Integrar frontend API de módulos 1–4 con backend validado.
-- [x] Ejecutar suite de Etapa 2 con PostgreSQL 16: 152 pruebas aprobadas y 117 operaciones OpenAPI.
+- [x] Ejecutar suite de Etapa 2 con PostgreSQL 16: 153 pruebas aprobadas y 117 operaciones OpenAPI.
 - [ ] Probar flujos completos: alta cliente, reserva, estancia, servicios, factura y pago.
 - [ ] Probar casos negativos y concurrencia.
 - [ ] Revisar rendimiento de consultas e índices.
@@ -309,7 +309,7 @@ La hoja de ruta detallada está en `docs/PLAN_MAESTRO_FINALIZACION.md`. Las fase
 - [x] PR #7 de Nelson integrado: módulos 3 y 6. Merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3.
 - [x] PR #8 integrado: módulos 1, 2 y 4, integración central, frontend operativo y documentación.
 - [x] Inventario OpenAPI actualizado a 117 operaciones y validador CI en verde.
-- [x] Backend PostgreSQL 16: 152 pruebas aprobadas en la ejecución final de Etapa 2.
+- [x] Backend PostgreSQL 16: 153 pruebas aprobadas en la ejecución final de Etapa 2.
 - [x] Frontend: typecheck, 5 pruebas Vitest y build aprobados.
 - [x] Documentación de módulos, contrato API, plan maestro, estado, historial y continuidad actualizados.
 - [ ] Pruebas visuales y funcionales en PC: reservadas para Fase 13.
