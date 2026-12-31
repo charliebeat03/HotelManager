@@ -199,8 +199,15 @@ def enable_hotel_currency(conn, hotel_id, payload):
         with conn.transaction():
             conn.execute("SELECT id_hotel FROM hotel WHERE id_hotel=%s FOR UPDATE", (hotel_id,))
             data = payload.model_dump()
+            existing = repo.get_hotel_currency(conn, hotel_id, data["id_moneda"])
+            primary = conn.execute(
+                "SELECT bool_or(es_principal) AS has_primary FROM hotel_moneda WHERE id_hotel=%s",
+                (hotel_id,),
+            ).fetchone()["has_primary"]
             if data["es_principal"]:
                 conn.execute("UPDATE hotel_moneda SET es_principal=false WHERE id_hotel=%s", (hotel_id,))
+            elif (existing is not None and existing["es_principal"]) or not primary:
+                data["es_principal"] = True
             return repo.enable_hotel_currency(conn, hotel_id, data)
     except IntegrityError as exc:
         raise translate(exc, CURRENCY_ERRORS) from exc
@@ -217,6 +224,13 @@ def update_hotel_currency(conn, hotel_id, currency_id, payload):
                 raise ServiceError(404, "Moneda no habilitada para el hotel")
             if payload.es_principal:
                 conn.execute("UPDATE hotel_moneda SET es_principal=false WHERE id_hotel=%s", (hotel_id,))
+            elif row["es_principal"]:
+                other_primary = conn.execute(
+                    "SELECT 1 FROM hotel_moneda WHERE id_hotel=%s AND id_moneda<>%s AND es_principal=true LIMIT 1",
+                    (hotel_id,currency_id),
+                ).fetchone()
+                if other_primary is None:
+                    raise ServiceError(409, "El hotel debe conservar una moneda principal habilitada")
             updated = repo.set_primary_currency(conn, hotel_id, currency_id, payload.es_principal)
             return updated
     except IntegrityError as exc:
