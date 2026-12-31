@@ -38,6 +38,10 @@ jobs:
             psql "$DATABASE_URL" -At -F '|' -c "SELECT viewname, definition FROM pg_views WHERE schemaname='public' AND (viewname ILIKE '%serv%' OR viewname ILIKE '%reserva%')"
             echo '### Triggers'
             psql "$DATABASE_URL" -At -F '|' -c "SELECT event_object_table, trigger_name, action_timing, event_manipulation, action_statement FROM information_schema.triggers WHERE trigger_schema='public' AND event_object_table IN ('reserva','reserva_habitacion','solicitud_servicio','tarifa_servicio') ORDER BY event_object_table, trigger_name"
+            echo '### Relevant functions'
+            psql "$DATABASE_URL" -At -F '\\n' -c "SELECT pg_get_functiondef(p.oid) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname IN ('fn_solicitud_validar','fn_rha_validar','fn_reserva_cancelar_asignaciones') ORDER BY p.proname"
+            echo '### Seed services'
+            psql "$DATABASE_URL" -At -F '|' -c "SELECT 'categoria_servicio', id_categoria_servicio, nombre FROM categoria_servicio UNION ALL SELECT 'servicio', id_servicio, nombre FROM servicio ORDER BY 1,2"
           } > schema.txt
           cat schema.txt >> "$GITHUB_STEP_SUMMARY"
 
