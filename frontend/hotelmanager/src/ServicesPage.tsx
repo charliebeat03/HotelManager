@@ -27,7 +27,7 @@ export default function ServicesPage(){
    if(id){
     const [o,rq,rs,cs]=await Promise.all([serviceApi.hotelServices(Number(id)),serviceApi.requests({id_hotel:Number(id)}),serviceApi.rates(Number(id)),hotelApi.currencies(Number(id))]);
     setOffers(o);setRequests(rq);setRates(rs);setCurrencies(cs);
-    const main=cs.find(c=>c.es_principal)??cs[0];if(main&&!currencyId)setCurrencyId(String(main.id_moneda));
+    const main=cs.find(c=>c.es_principal)??cs[0];setCurrencyId(main?String(main.id_moneda):'');
    }
   }catch(cause){setError(cause instanceof ApiError?cause.message:'No se pudieron cargar los servicios.')}
   finally{setLoading(false)}
