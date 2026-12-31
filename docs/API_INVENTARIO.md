@@ -2,7 +2,7 @@
 
 **Última actualización:** Etapa 3, Fase 8 en implementación.  
 **Fuente de verdad:** OpenAPI generado por FastAPI y verificado por scripts/validate_api_inventory.py.  
-**Operaciones HTTP:** 126.
+**Operaciones HTTP:** 127.
 
 El inventario se mantiene explícito para detectar cambios de contrato. CI falla si falta una operación documentada o aparece una ruta nueva sin registrar. Los módulos 3 y 6 se integraron desde la entrega de Nelson; los módulos 1, 2 y 4 se completaron en la Etapa 2.
 
@@ -135,6 +135,8 @@ El inventario se mantiene explícito para detectar cambios de contrato. CI falla
 | POST | `/api/v1/invoices/{invoice_id}/void` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
 | POST | `/api/v1/invoices/{invoice_id}/payments` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
 | POST | `/api/v1/payments/{payment_id}/void` | Módulo 5 · Facturación y pagos | Implementado; pendiente de pruebas de integración finales |
+
+| GET | `/api/v1/dashboard/summary` | Dashboard | Implementado; resumen operativo real desde PostgreSQL |
 
 ## Reglas de versionado
 
