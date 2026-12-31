@@ -296,4 +296,4 @@ La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO
 - [x] Añadir pruebas de configuración y CORS.
 - [x] Obtener CI verde para todas las pruebas y validar apagado del pool incluso si la apertura falla (57 pruebas Python).
 
-**Puerta de salida de Etapa 1:** todas las tareas técnicas están completas; CI PostgreSQL y Frontend checks del PR #6 terminaron en success. Resta integrar el PR en main y actualizar SHA/continuidad. La prueba visual local queda reservada para Fase 13.
+**Etapa 1 completada e integrada:** PR #6 fusionado en main mediante squash, commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`. CI PostgreSQL y Frontend checks del último SHA terminaron en success. Las pruebas visuales locales quedan reservadas para Fase 13. La siguiente etapa es Etapa 2 (Fases 4–7).
