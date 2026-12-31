@@ -271,9 +271,9 @@ export const employeeApi = {
 };
 
 export const maintenanceApi = {
-  facilityTypes: () => request<Record<string, unknown>[]>('/facility-types'),
+  facilityTypes: () => request<Record<string, unknown>[]>('/facilities/types'),
   facilities: (params: { id_hotel?: number } = {}) => request<Record<string, unknown>[]>(`/facilities${query(params)}`),
-  equipmentTypes: () => request<Record<string, unknown>[]>('/equipment-types'),
+  equipmentTypes: () => request<Record<string, unknown>[]>('/equipment/types'),
   equipment: (params: { id_instalacion?: number; id_habitacion?: number } = {}) => request<Record<string, unknown>[]>(`/equipment${query(params)}`),
   incidents: (params: { estado?: string; prioridad?: string } = {}) => request<Record<string, unknown>[]>(`/incidents${query(params)}`),
   interventions: (params: { id_incidencia?: number } = {}) => request<Record<string, unknown>[]>(`/maintenance-interventions${query(params)}`),
