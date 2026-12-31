@@ -6,6 +6,7 @@ from ...modules.maintenance.router import router as maintenance_router
 from ...modules.services.router import router as services_router
 from ...modules.catalog.router import router as catalog_router
 from ...modules.people.router import router as people_router
+from ...modules.finance.router import router as finance_router
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["Sistema"])
@@ -19,3 +20,4 @@ api_router.include_router(maintenance_router)
 api_router.include_router(services_router)
 api_router.include_router(catalog_router)
 api_router.include_router(people_router)
+api_router.include_router(finance_router)
