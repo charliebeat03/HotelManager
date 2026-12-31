@@ -156,7 +156,7 @@ export type ApiPerson = {
   numero_documento: string; fecha_nacimiento: string | null; id_pais_nacionalidad: number | null;
   email: string | null; telefono: string | null;
 };
-export type PersonCreate = Omit<ApiPerson, 'id_persona'>;
+export type PersonCreate = Pick<ApiPerson, 'nombres' | 'apellidos' | 'tipo_documento' | 'numero_documento'> & Partial<Pick<ApiPerson, 'fecha_nacimiento' | 'id_pais_nacionalidad' | 'email' | 'telefono'>>;
 export type PersonUpdate = Partial<PersonCreate>;
 export type ApiServiceCategory = { id_categoria_servicio: number; nombre: string; descripcion: string | null };
 export type ApiService = { id_servicio: number; id_categoria_servicio: number; categoria: string; nombre: string; descripcion: string | null };
