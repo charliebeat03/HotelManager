@@ -8,7 +8,7 @@ Sistema web académico para la administración de una cadena hotelera con múlti
 - Backend: FastAPI + psycopg 3, con endpoints validados para salud, hoteles, habitaciones, monedas, reservas y alta/listado/búsqueda/detalle inicial de clientes persona y empresa; incluye transacciones y pruebas de concurrencia de reservas.
 - API versionada en /api/v1; documentación interactiva en /docs.
 - CI validó esquema, datos, consultas y pruebas negativas; 36 pruebas Python pasaron en la ejecución registrada. La API incluye alta/listado/búsqueda/detalle inicial de clientes persona y empresa. No hay autenticación/autorización. No desplegar públicamente.
-- Se revisó la actividad del repositorio el 2026-12-05: solo se encontró la rama main y no aparecieron Pull Requests. No se encontraron aportes de compañeros posteriores al 2026-12-01; los commits posteriores corresponden a la documentación creada por el responsable principal.
+- La entrega frontend inicial de Jorge fue recuperada selectivamente y fusionada mediante PR #5; la API inicial de tarifas de habitaciones se integró mediante PR #4. La rama original de frontend se conserva como referencia y no se fusionó directamente por su historial divergente.
 
 ## Puesta en marcha
 
