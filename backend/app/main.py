@@ -11,7 +11,9 @@ from fastapi.responses import JSONResponse
 
 from .api.v1.router import api_router
 from .core.config import settings
-from .db import lifespan_pool
+from .db import lifespan_pool, pool
+from .modules.auth import service as auth_service
+from .modules.auth.context import current_auth_context
 
 
 class JsonLogFormatter(logging.Formatter):
@@ -67,6 +69,86 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["Accept", "Authorization", "Content-Type", "X-Requested-With"],
 )
+
+
+
+def _role_can_access(method: str, path: str, role: str) -> bool:
+    if role in {"ADMIN_CADENA", "ADMIN_HOTEL"}:
+        return True
+    prefix = settings.api_v1_prefix
+    relative = path[len(prefix):] if path.startswith(prefix) else path
+    read = method in {"GET", "HEAD"}
+
+    if relative.startswith("/dashboard"):
+        return True
+    if relative.startswith(("/invoices", "/payments", "/payment-methods")):
+        return role == "FINANZAS"
+    if relative.startswith(("/facilities", "/equipment", "/incidents", "/maintenance-interventions")):
+        return role == "MANTENIMIENTO"
+    if relative.startswith(("/employees",)):
+        return role == "MANTENIMIENTO" and read
+    if relative.startswith(("/reservations", "/clients", "/people")):
+        return role in {"RECEPCION", "FINANZAS"} and (role == "RECEPCION" or read)
+    if relative.startswith(("/service-requests",)):
+        return role == "RECEPCION"
+    if relative.startswith(("/services",)):
+        return role == "RECEPCION" and read
+    if relative.startswith(("/hotels",)):
+        return read and role in {"RECEPCION", "FINANZAS", "MANTENIMIENTO"}
+    if relative.startswith(("/cities", "/hotel-categories", "/currencies", "/room-types")):
+        return read and role in {"RECEPCION", "FINANZAS", "MANTENIMIENTO"}
+    if relative.startswith(("/service-categories",)):
+        return role == "RECEPCION" and read
+    return False
+
+
+@app.middleware("http")
+async def authentication_and_authorization(request: Request, call_next):
+    path = request.url.path
+    public_paths = {
+        f"{settings.api_v1_prefix}/health",
+        f"{settings.api_v1_prefix}/auth/login",
+    }
+    if request.method == "OPTIONS" or path in public_paths or not path.startswith(settings.api_v1_prefix):
+        return await call_next(request)
+
+    authorization = request.headers.get("authorization", "")
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not token.strip():
+        return JSONResponse(
+            status_code=401,
+            headers={"WWW-Authenticate": "Bearer"},
+            content={"detail": "Autenticación requerida.", "error": {"code": "AUTH_REQUIRED"}},
+        )
+
+    try:
+        with pool.connection() as connection:
+            auth = auth_service.authenticate(connection, token.strip())
+    except Exception:
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "No se pudo validar la sesión.", "error": {"code": "AUTH_UNAVAILABLE"}},
+        )
+
+    if auth is None:
+        return JSONResponse(
+            status_code=401,
+            headers={"WWW-Authenticate": "Bearer"},
+            content={"detail": "La sesión no existe, expiró o fue revocada.", "error": {"code": "SESSION_INVALID"}},
+        )
+
+    if not _role_can_access(request.method, path, auth["rol"]):
+        return JSONResponse(
+            status_code=403,
+            content={"detail": "Su rol no tiene permiso para esta operación.", "error": {"code": "ROLE_FORBIDDEN"}},
+        )
+
+    request.state.auth = auth
+    context_token = current_auth_context.set(auth)
+    try:
+        return await call_next(request)
+    finally:
+        current_auth_context.reset(context_token)
 
 
 @app.middleware("http")
