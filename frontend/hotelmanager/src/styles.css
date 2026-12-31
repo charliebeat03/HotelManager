@@ -146,3 +146,24 @@ tbody tr:hover{background:rgba(22,139,140,.045)}
 .reservation-stat b{font-size:18px}
 @media(max-width:900px){.live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.live-metrics{grid-template-columns:1fr}.dashboard-live-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Autenticación local y selección de hotel */
+.auth-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 10%,rgba(28,161,157,.16),transparent 34rem),radial-gradient(ellipse at 90% 85%,rgba(76,117,174,.12),transparent 32rem),#f1f5f9}
+.auth-card{width:min(100%,440px);padding:34px;border:1px solid rgba(255,255,255,.92);border-radius:20px;background:rgba(255,255,255,.84);backdrop-filter:blur(24px) saturate(150%);box-shadow:0 28px 80px rgba(20,40,65,.14)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:34px;color:var(--hm-ink)}
+.auth-brand .brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:white}
+.auth-brand b{font-size:20px;letter-spacing:-.04em}
+.auth-brand b span{font-weight:400;color:var(--hm-accent)}
+.auth-brand small{display:block;margin-top:3px;font-size:9px;letter-spacing:.16em;color:var(--hm-muted)}
+.auth-heading{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.auth-heading h1,.auth-card h1{margin:0;font-size:24px;letter-spacing:-.04em;color:var(--hm-ink)}
+.auth-heading p,.auth-card>p{margin:5px 0 0;color:var(--hm-muted);font-size:14px}
+.auth-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:13px;background:var(--hm-accent-soft);color:var(--hm-accent)}
+.auth-form{display:grid;gap:16px;margin-top:22px}
+.auth-form label{display:grid;gap:7px;color:var(--hm-muted);font-size:13px;font-weight:650}
+.auth-form input{height:44px;width:100%;border:1px solid #dbe3eb;border-radius:9px;padding:10px 12px;background:rgba(255,255,255,.92);color:var(--hm-ink);font:inherit}
+.auth-form .primary{width:100%;justify-content:center;min-height:44px;margin-top:5px}
+.auth-foot{display:flex;align-items:center;gap:7px;margin-top:22px;color:var(--hm-muted);font-size:12px}
+.hotel-switch{max-width:190px;height:36px;border:1px solid var(--hm-line);border-radius:8px;padding:0 9px;background:rgba(255,255,255,.78);color:var(--hm-ink);font:inherit;font-size:12px}
+@media(max-width:560px){.auth-screen{padding:14px}.auth-card{padding:25px 20px;border-radius:16px}.hotel-switch{max-width:130px}}
