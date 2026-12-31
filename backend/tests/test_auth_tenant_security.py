@@ -1,3 +1,4 @@
+import hashlib
 from uuid import uuid4
 
 from app.db import pool
@@ -97,8 +98,8 @@ def test_logout_and_expired_sessions_are_rejected(api_client):
     _, _, expired_token = _create_account(api_client, "FINANZAS", [hotel_id])
     with pool.connection() as conn:
         conn.execute(
-            "UPDATE sesion_usuario SET expira_en = now() - interval '1 minute' WHERE token_hash = encode(digest(%s, 'sha256'), 'hex')",
-            (expired_token,),
+            "UPDATE sesion_usuario SET expira_en = now() - interval '1 minute' WHERE token_hash = %s",
+            (hashlib.sha256(expired_token.encode("utf-8")).hexdigest(),),
         )
     assert api_client.get(
         "/api/v1/auth/me", headers={"Authorization": f"Bearer {expired_token}"}
@@ -106,7 +107,9 @@ def test_logout_and_expired_sessions_are_rejected(api_client):
 
 
 def test_password_change_invalidates_old_password(api_client):
-    email, password, token = _create_account(api_client, "FINANZAS", [1])
+    with pool.connection() as conn:
+        hotel_id = conn.execute("SELECT id_hotel FROM hotel ORDER BY id_hotel LIMIT 1").fetchone()["id_hotel"]
+    email, password, token = _create_account(api_client, "FINANZAS", [hotel_id])
     headers = {"Authorization": f"Bearer {token}"}
     new_password = "changed-" + uuid4().hex + "A!"
     changed = api_client.post(
