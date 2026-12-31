@@ -41,7 +41,7 @@
 
 ## Evidencia CI final de Etapa 2 (rama PR #8)
 
-- Backend PostgreSQL 16: **152 pruebas aprobadas**.
+- Backend PostgreSQL 16: **153 pruebas aprobadas**.
 - Validador OpenAPI: **117 operaciones HTTP** coinciden con el inventario.
 - Frontend: typecheck, **5 pruebas Vitest** y build aprobados.
 - CI no sustituye las pruebas visuales/manuales locales de la Fase 13.
