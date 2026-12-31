@@ -1,5 +1,7 @@
 # TODO general del proyecto HotelManager
 
+> **Estado vigente 2026-12-31:** Etapas 1 y 2 completadas e integradas en main. PR #7 de Nelson y PR #8 de Etapa 2 están fusionados. CI final de Etapa 2: 152 pruebas PostgreSQL, 117 operaciones OpenAPI, frontend typecheck, 5 Vitest y build. Próxima etapa: Etapa 3 (Fases 8–11).
+
 Este documento es la lista maestra de trabajo. No sustituye los documentos técnicos de cada módulo. Actualizar las casillas al cerrar tareas y registrar decisiones o cambios relevantes en docs/HISTORIAL_TRABAJO.md.
 
 ## Cómo interpretar los estados
@@ -91,11 +93,13 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Endpoint inicial de monedas habilitadas por hotel.
 - [x] Ejecutar en PostgreSQL real los listados/detalles de hoteles, habitaciones, monedas y reservas.
 - [x] Devolver 404 para hotel inexistente y `[]` para colección vacía de hotel existente.
-- [ ] Añadir CRUD de categorías/tipos de habitación si el alcance de la interfaz lo requiere.
+- [x] Añadir CRUD de tipos de habitación y catálogos de referencia para formularios.
 - [x] Añadir lectura y alta inicial de tarifas por hotel/tipo/moneda/fecha (cinco pruebas PostgreSQL en CI aprobadas en PR #3; repetir CI en rama sincronizada).
 - [x] Aplicar la vigencia inclusiva y la exclusión de solapamientos ya definida por el SQL original; confirmar reglas adicionales solo si el equipo lo requiere.
 - [x] Añadir filtros, paginación y ordenación documentados para tarifas de habitaciones.
-- [x] Añadir pruebas de lectura de hoteles, reservas y flujo transaccional; ampliar filtros y casos de borde pendientes.
+- [x] Completar alta/edición de hoteles, habitaciones, monedas por hotel y tarifas; gestionar moneda principal.
+- [x] Añadir disponibilidad por fecha y capacidad; bloquear habitaciones fuera de servicio.
+- [x] Añadir pruebas de relaciones, capacidad, monedas principales, tarifas solapadas y catálogos de referencia.
 
 ## 4. Backend módulo 2: personas, clientes y reservas
 
@@ -110,15 +114,17 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [ ] Implementar actualización y borrado de clientes si el alcance lo requiere; respetar FK RESTRICT.
 - [x] Validar duplicados de huéspedes/habitaciones y pertenencia de asignaciones en payload Pydantic.
 - [x] Rechazar habitación de otro hotel en reserva.
-- [ ] Validar capacidad máxima de habitación según decisión PD-06.
+- [x] Validar capacidad máxima de habitación según decisión PD-06 al crear/asignar huéspedes y en check-in.
 - [x] Verificar conflictos de disponibilidad concurrentes en PostgreSQL real con dos conexiones simultáneas.
-- [ ] Aclarar estados y ciclo de vida de una reserva.
-- [ ] Implementar modificación/cancelación de reservas con reglas auditables.
-- [ ] Resolver decisiones PD-01 y PD-08 antes de cambiar el modelo de fechas/tramos.
+- [x] Aclarar estados y ciclo de vida de una reserva según las decisiones aprobadas.
+- [x] Implementar modificación/cancelación de reservas, confirmación, check-in, check-out y NO_SHOW.
+- [x] Resolver y aplicar PD-01 y PD-08: fechas independientes por habitación y sin repetir habitación dentro de una reserva.
 - [x] Añadir pruebas de integración de creación, detalle, solapamiento y rollback.
 - [x] Añadir prueba concurrente real con dos conexiones intentando reservar la misma habitación; solo una transacción puede confirmarse.
 - [x] Revisar códigos HTTP y mensajes de error en los flujos probados; ampliar casos de error por módulo.
-- [x] Actualizar `docs/CONTRATO_API_FRONTEND.md` para hoteles, reservas y clientes validados en CI.
+- [x] Añadir directorio de personas reutilizable por clientes y huéspedes; vincular persona existente como cliente.
+- [x] Añadir gestión de habitaciones/huéspedes y asignaciones en reserva, con límites y transacciones.
+- [x] Actualizar `docs/CONTRATO_API_FRONTEND.md` para los módulos 1–4 y validar OpenAPI.
 
 ## 5. Backend módulo 3: empleados y organización (compañero backend)
 
@@ -130,18 +136,19 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Añadir filtros, paginación y validaciones.
 - [x] Añadir schemas, servicios/repositorios y pruebas.
 - [x] Documentar endpoints y payloads en `backend/app/modules/employees/README.md`.
-- [x] Abrir PR hacia main: https://github.com/charliebeat03/HotelManager/pull/7 (rama `feat/nelson-employees-maintenance` en fork `Z4P0T3/HotelManager`).
-- [ ] Revisar PR y resolver conflictos antes de integrar.
+- [x] Abrir PR #7 desde el fork de Nelson.
+- [x] Revisar e integrar PR #7 en main (merge commit `5f9408945ae5ae6d199e4600bfc23bf292b956d3`); routers incluidos en la API central y OpenAPI actualizado.
+- [x] Conectar pantalla inicial de departamentos, cargos, empleados y horarios.
 
 ## 6. Backend módulo 4: servicios y tarifas (responsable principal)
 
-- [ ] Revisar tablas categoria_servicio, servicio, hotel_servicio, tarifa_servicio, solicitud_servicio.
-- [ ] Implementar catálogo de categorías y servicios.
-- [ ] Implementar disponibilidad de servicios por hotel.
-- [ ] Implementar tarifas y vigencias.
-- [ ] Implementar solicitudes de servicios vinculadas a huésped/reserva.
-- [ ] Definir estados, cancelación y cobro de solicitudes.
-- [ ] Añadir pruebas y documentación API.
+- [x] Revisar tablas categoria_servicio, servicio, hotel_servicio, tarifa_servicio, solicitud_servicio.
+- [x] Implementar catálogo de categorías y servicios.
+- [x] Implementar oferta de servicios por hotel.
+- [x] Implementar tarifas y vigencias con control de solapamiento.
+- [x] Implementar solicitudes ligadas a reserva, habitación opcional y empleado opcional; capturar snapshot de precio/unidad.
+- [x] Definir estados, cancelación y cumplimiento de solicitudes; cobro queda para facturación (Fase 8).
+- [x] Añadir pruebas PostgreSQL, documentación API y pantalla de servicios.
 
 ## 7. Backend módulo 5: facturación y pagos (responsable principal)
 
@@ -168,23 +175,23 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 - [x] Validar exclusividad de ubicación y elemento afectado.
 - [x] Añadir schemas, servicios/repositorios y pruebas.
 - [x] Documentar endpoints y payloads en `backend/app/modules/maintenance/README.md`.
-- [x] Abrir PR hacia main: https://github.com/charliebeat03/HotelManager/pull/7 (rama `feat/nelson-employees-maintenance` en fork `Z4P0T3/HotelManager`).
-- [ ] Revisar PR y resolver conflictos antes de integrar.
+- [x] Abrir PR #7 desde el fork de Nelson.
+- [x] Revisar e integrar PR #7 en main (merge commit `5f9408945ae5ae6d199e4600bfc23bf292b956d3`).
 
 ## 9. Frontend (compañero frontend)
 
 - [ ] Confirmar framework, estructura y comandos del frontend.
 - [ ] Configurar VITE_API_BASE_URL por entorno.
 - [ ] Crear cliente HTTP común y manejo central de errores.
-- [ ] Implementar navegación y layout general.
-- [ ] Implementar selección de hotel/contexto de hotel.
-- [ ] Implementar vistas de hoteles, habitaciones y monedas.
-- [ ] Implementar gestión de clientes/personas.
-- [ ] Implementar flujo de reservas y disponibilidad.
-- [ ] Implementar servicios y solicitudes.
-- [ ] Implementar facturación y pagos.
-- [ ] Implementar empleados y horarios.
-- [ ] Implementar instalaciones, equipos e incidencias.
+- [x] Implementar navegación y layout general.
+- [x] Implementar selección de hotel/contexto de hotel en las pantallas operativas.
+- [x] Implementar vistas API de hoteles, habitaciones, monedas y tarifas.
+- [x] Implementar gestión inicial de clientes/personas y directorio de huéspedes.
+- [x] Implementar flujo de reservas multi-habitación, disponibilidad, asignaciones y estados.
+- [x] Implementar catálogo, tarifas y solicitudes de servicios.
+- [ ] Implementar facturación y pagos (Fase 8).
+- [x] Implementar vista inicial de empleados y horarios.
+- [ ] Implementar instalaciones, equipos e incidencias (Fase 9).
 - [ ] Implementar estados de carga, vacío, error y confirmación.
 - [ ] Mantener nombres de campos compatibles con OpenAPI; no inventar campos.
 - [ ] Probar diseño responsive y accesibilidad básica.
@@ -207,9 +214,9 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 ## 11. Integración, calidad y entrega
 
-- [ ] Integrar módulos 3 y 6 tras revisión de PR.
-- [ ] Integrar frontend con backend validado.
-- [ ] Ejecutar suite completa de pruebas con PostgreSQL real.
+- [x] Integrar módulo 3 y backend del módulo 6 mediante PR #7.
+- [x] Integrar frontend API de módulos 1–4 con backend validado.
+- [x] Ejecutar suite de Etapa 2 con PostgreSQL 16: 152 pruebas aprobadas y 117 operaciones OpenAPI.
 - [ ] Probar flujos completos: alta cliente, reserva, estancia, servicios, factura y pago.
 - [ ] Probar casos negativos y concurrencia.
 - [ ] Revisar rendimiento de consultas e índices.
@@ -225,26 +232,24 @@ No marcar como completado algo que solo esté escrito o generado: debe existir e
 
 Resolver y registrar en docs/DECISIONES_PENDIENTES.md:
 
-- [ ] PD-01: fechas comunes o independientes por habitación en una reserva.
-- [ ] PD-02: anticipos, sobrepagos, propinas y política de cobro.
-- [ ] PD-03: impuestos y tasas turísticas.
-- [ ] PD-04: fuente y política histórica del tipo de cambio.
-- [ ] PD-05: inmutabilidad de facturas emitidas.
-- [ ] PD-06: capacidad de habitación y excepciones.
-- [ ] PD-07: inclusión o exclusión de nóminas/salarios.
-- [ ] PD-08: repetir una habitación en distintos tramos de una reserva.
+- [x] PD-01: fechas independientes por habitación en una reserva.
+- [x] PD-02: pagos parciales permitidos; no anticipos ni sobrepagos.
+- [x] PD-03: impuestos y tasas fuera de alcance de esta versión.
+- [x] PD-04: tipo de cambio manual y explícito según decisión aprobada.
+- [x] PD-05: factura emitida inmutable, con anulación/rectificación.
+- [x] PD-06: capacidad máxima de habitación no puede excederse.
+- [x] PD-07: nóminas/salarios fuera de alcance.
+- [x] PD-08: una misma habitación no se repite en una reserva.
 
 También confirmar: reservas entre hoteles, pagos en moneda distinta, varias facturas por reserva, numeración de factura, instalaciones cobrables, clientes persona/empresa, historial de cambios de habitación y contactos múltiples.
 
 ## Próxima prioridad recomendada
 
-1. Conseguir/adjuntar el ZIP original y validar el SQL en PostgreSQL real.
-2. Corregir las consultas y contratos backend con el esquema ya ejecutado.
-3. Crear pruebas automatizadas y validar el arranque.
-4. Completar personas/clientes y reservas.
-5. Avanzar servicios y facturación.
-6. Integrar por PR los módulos 3 y 6 y el frontend.
-7. Implementar seguridad antes de cualquier despliegue público.
+1. Iniciar Etapa 3 por Fase 8: completar facturación y pagos según PD-02 a PD-05.
+2. Continuar Fase 9: completar UI operativa de mantenimiento (el backend de Nelson ya está integrado).
+3. Completar Fase 10: dashboard API real, diseño visual integral, responsive, accesibilidad y animaciones justificadas.
+4. Ejecutar Fase 11: autenticación, autorización, roles y aislamiento multi-hotel.
+5. Mantener pruebas visuales locales en PC para Fase 13; no afirmar que se realizaron por CI.
 
 
 ## Actualización de recuperación frontend y plan de cierre (2026-12-31)
@@ -261,7 +266,7 @@ También confirmar: reservas entre hoteles, pagos en moneda distinta, varias fac
 - [ ] Completar integración automatizada, manuales y paquete académico.
 - [ ] Ejecutar las pruebas visuales y funcionales locales en PC; no se consideran realizadas por CI.
 
-La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO_FINALIZACION.md`. El frontend recuperado ya está integrado en main. Las pruebas visuales locales y la ampliación funcional siguen pendientes.
+La hoja de ruta detallada está en `docs/PLAN_MAESTRO_FINALIZACION.md`. Las fases 4–7 ya están cerradas e integradas en main. Dashboard API real, facturación, pantallas de mantenimiento, seguridad y pruebas visuales locales siguen pendientes.
 
 
 ## Etapa 1 — Cimientos y reglas (Fases 0–3)
@@ -297,3 +302,14 @@ La hoja de ruta detallada y sus criterios de salida están en `docs/PLAN_MAESTRO
 - [x] Obtener CI verde para todas las pruebas y validar apagado del pool incluso si la apertura falla (57 pruebas Python).
 
 **Etapa 1 completada e integrada:** PR #6 fusionado en main mediante squash, commit `6cfe0ce1ebbe7ece42e59efa1c7e210976394ad2`. CI PostgreSQL y Frontend checks del último SHA terminaron en success. Las pruebas visuales locales quedan reservadas para Fase 13. La siguiente etapa es Etapa 2 (Fases 4–7).
+
+
+## Cierre de Etapa 2 (2026-12-31)
+
+- [x] PR #7 de Nelson integrado: módulos 3 y 6. Merge commit 5f9408945ae5ae6d199e4600bfc23bf292b956d3.
+- [x] PR #8 integrado: módulos 1, 2 y 4, integración central, frontend operativo y documentación.
+- [x] Inventario OpenAPI actualizado a 117 operaciones y validador CI en verde.
+- [x] Backend PostgreSQL 16: 152 pruebas aprobadas en la ejecución final de Etapa 2.
+- [x] Frontend: typecheck, 5 pruebas Vitest y build aprobados.
+- [x] Documentación de módulos, contrato API, plan maestro, estado, historial y continuidad actualizados.
+- [ ] Pruebas visuales y funcionales en PC: reservadas para Fase 13.
