@@ -106,3 +106,32 @@ def list_hotel_currencies(
         _ensure_hotel_exists(conn, hotel_id)
         rows = conn.execute(sql, (hotel_id, limit, offset)).fetchall()
     return [dict(row) for row in rows]
+
+
+@router.get("/{hotel_id}/availability")
+def list_available_rooms(
+    hotel_id: int,
+    fecha_entrada: date,
+    fecha_salida: date,
+    huespedes: int = Query(default=1, ge=1, le=100),
+):
+    if fecha_salida <= fecha_entrada:
+        raise HTTPException(status_code=422, detail="fecha_salida debe ser posterior a fecha_entrada")
+    sql = """SELECT hab.id_habitacion,hab.numero,hab.piso,hab.estado,
+                    tih.id_tipo_habitacion,tih.nombre AS tipo,tih.capacidad_maxima
+             FROM habitacion hab
+             JOIN tipo_habitacion tih ON tih.id_tipo_habitacion=hab.id_tipo_habitacion
+             WHERE hab.id_hotel=%s AND hab.estado='DISPONIBLE'
+               AND tih.capacidad_maxima >= %s
+               AND NOT EXISTS (
+                   SELECT 1 FROM reserva_habitacion rh
+                   WHERE rh.id_habitacion=hab.id_habitacion
+                     AND rh.estado_asignacion='ACTIVA'
+                     AND daterange(rh.fecha_entrada,rh.fecha_salida,'[)')
+                         && daterange(%s,%s,'[)')
+               )
+             ORDER BY tih.nombre,hab.numero,hab.id_habitacion"""
+    with pool.connection() as conn:
+        _ensure_hotel_exists(conn, hotel_id)
+        rows = conn.execute(sql, (hotel_id,huespedes,fecha_entrada,fecha_salida)).fetchall()
+    return [dict(row) for row in rows]
