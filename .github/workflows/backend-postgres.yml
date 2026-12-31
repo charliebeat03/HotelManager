@@ -9,14 +9,21 @@ on:
       - "scripts/**"
       - ".agents/**"
       - "AGENTS.md"
-      - "docs/agent-profiles/**"
-      - "docs/CONTEXT_PROMPT_*"
-      - ".github/workflows/backend-postgres.yml"
+      - "docs/**"
+      - "README.md"
+      - ".github/workflows/**"
+      - "frontend/hotelmanager/**"
   pull_request:
     paths:
       - "backend/**"
       - "database/**"
-      - ".github/workflows/backend-postgres.yml"
+      - "scripts/**"
+      - ".agents/**"
+      - "AGENTS.md"
+      - "docs/**"
+      - "README.md"
+      - "frontend/hotelmanager/**"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 jobs:
