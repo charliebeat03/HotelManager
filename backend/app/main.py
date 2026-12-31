@@ -125,6 +125,7 @@ async def authentication_and_authorization(request: Request, call_next):
         with pool.connection() as connection:
             auth = auth_service.authenticate(connection, token.strip())
     except Exception:
+        logger.exception("auth_session_validation_failed", extra={"request_path": path})
         return JSONResponse(
             status_code=503,
             content={"detail": "No se pudo validar la sesión.", "error": {"code": "AUTH_UNAVAILABLE"}},
