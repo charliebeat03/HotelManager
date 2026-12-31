@@ -1,16 +1,26 @@
-# Decisiones de negocio pendientes de confirmación
+# Registro de decisiones pendientes
 
-Estas alternativas aparecen en el informe de diseño entregado. El backend no debe tratarlas como decisiones confirmadas.
+<badge>Estado: resueltas</badge>
 
-| ID | Tema | Alternativa actualmente codificada en el SQL | Pendiente de confirmar |
+Las decisiones PD-01 a PD-08 fueron delegadas expresamente a la IA coordinadora por el responsable del proyecto el 2026-12-31. Las alternativas elegidas, sus impactos y pruebas se documentan en:
+
+- `docs/decisions/DECISIONES_NEGOCIO_APROBADAS.md`
+
+No queda ninguna de las ocho decisiones pendiente. El documento aprobado es la fuente operativa para los módulos que se implementen a continuación.
+
+| ID | Tema | Estado | Decisión |
 |---|---|---|---|
-| PD-01 | Fechas de habitaciones en una reserva | Fechas por habitación | Si todas deben compartir fechas |
-| PD-02 | Pagos, anticipos, sobrepagos y propinas | No sobrepasar saldo; factura debe estar emitida | Política definitiva de cobros y anticipos |
-| PD-03 | Impuestos y tasas turísticas | No modelados | Si se aplican y cómo se calculan |
-| PD-04 | Tipo de cambio | Tasa manual registrada en cada pago | Fuente y política histórica |
-| PD-05 | Facturas emitidas | No hay bloqueo de inmutabilidad en BD | Si se prohíbe editar una factura emitida |
-| PD-06 | Capacidad de habitación | Validación prevista en aplicación | Confirmar regla y excepciones |
-| PD-07 | Nóminas y salarios | Fuera del alcance del esquema | Confirmar que quedan fuera del proyecto |
-| PD-08 | Repetir habitación en varios tramos de una reserva | UNIQUE reserva-habitación, no permite repetir | Confirmar si se necesitan tramos separados |
+| PD-01 | Fechas por habitación | Resuelta | Independientes por habitación |
+| PD-02 | Anticipos, pagos parciales, sobrepagos, propinas y devoluciones | Resuelta | Parciales permitidos; solo factura emitida; sin sobrepago ni propina; anulaciones conservan historial; reembolsos fuera de alcance |
+| PD-03 | Impuestos y tasas turísticas | Resuelta | Fuera del alcance; total igual a suma de líneas |
+| PD-04 | Tipo de cambio | Resuelta | Manual por pago, unidades de moneda de factura por unidad de moneda de pago; histórico |
+| PD-05 | Inmutabilidad de facturas emitidas | Resuelta | Inmutables; anulación y reemisión trazable |
+| PD-06 | Capacidad de habitación | Resuelta | Capacidad máxima estricta, sin excepciones por edad |
+| PD-07 | Nóminas y salarios | Resuelta | Fuera del alcance |
+| PD-08 | Repetir habitación en una reserva | Resuelta | No; periodos separados requieren reservas distintas |
 
-Importante: que una alternativa esté codificada en `schema.sql` no significa que el equipo haya aprobado la regla. Registrar acuerdos antes de cambiar SQL o lógica de aplicación.
+Las reglas complementarias de estados, cancelaciones, check-in/out, hoteles, numeración de facturas, facturas múltiples, monedas, instalaciones facturables y contactos están en el mismo registro de decisiones.
+
+## Control de cambios
+
+Una nueva necesidad no modifica silenciosamente estas decisiones. Debe añadirse una decisión sustitutiva con fecha, responsable, impacto en SQL/API/UI y pruebas requeridas. Los cambios estructurales se implementarán mediante migraciones, nunca editando el SQL original.
